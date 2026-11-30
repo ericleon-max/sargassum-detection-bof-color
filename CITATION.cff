@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Detecting Sargassum in Beach Images with a Visual Bag of Features and Color Descriptors"
+type: software
+authors:
+  - family-names: "Leon Gonzalez"
+    given-names: "Eric Daniel"
+    email: "eric.leon@uabc.edu.mx"
+    affiliation: "Universidad Autónoma de Baja California (UABC)"
+  - family-names: "Aguirre Castro"
+    given-names: "Oscar Adrián"
+    affiliation: "Universidad Autónoma de Baja California (UABC)"
+  - family-names: "Inzunza González"
+    given-names: "Everardo"
+    affiliation: "Universidad Autónoma de Baja California (UABC)"
+version: "1.0"
+date-released: "2026-12-02"
+license: MIT
+keywords:
+  - sargassum
+  - SURF
+  - bag of features
+  - color histogram
+  - random forest
+  - MATLAB

@@ -1,0 +1,11 @@
+# Images: download from figshare (see dataset/README.md)
+dataset/*
+!dataset/README.md
+
+# MATLAB intermediate files
+*.mat
+*.asv
+*.m~
+
+# macOS
+.DS_Store
