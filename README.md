@@ -50,7 +50,9 @@ Speed: about 18.5 ms per image (≈ 54 images/s) on an Intel Core i7-8750H CPU, 
 
 ## Data and license
 
-- Code: MIT License (see [LICENSE](LICENSE)). The script is adapted from the MathWorks example "Real-time Car Identification Using Image Data" (2015).
+- Code: adapted from the MathWorks File Exchange submission "Machine Learning Made Easy"
+  (S. Prasanna, 2016); distributed under its BSD-style license, which limits use to
+  MathWorks products (see LICENSE).
 - Data: Collective View sargassum dataset, J. Arellano-Verdejo and H. E. Lazcano-Hernandez, figshare, doi: [10.6084/m9.figshare.13256174.v5](https://doi.org/10.6084/m9.figshare.13256174.v5), CC BY 4.0. Some figures show images from this dataset.
 
 ## How to cite
