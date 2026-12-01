@@ -79,6 +79,7 @@ SargazoTrain.tipo = imdsTrain.Labels;
 SargazoTest  = array2table(Xtest, 'VariableNames', nombres);
 SargazoTest.tipo  = imdsTest.Labels;
 save('sargazo_caracteristicas.mat', 'SargazoTrain', 'SargazoTest', 'bag')
+fprintf('Fin de 4\n')
 
 %% 5A. Opción de la Práctica 1: Classification Learner (interactivo)
 % Ejecute el script POR SECCIONES (Run Section / Cmd+Enter), no todo de corrido.
@@ -676,32 +677,32 @@ saveas(gcf, 'F15_puntos_surf.png')
 
 % (b) Palabras visuales: qué zonas de las fotos agrupa cada "palabra" del
 %     vocabulario de 200. Se muestran las 3 palabras más frecuentes en fotos
-%     con sargazo y las 3 más frecuentes en fotos sin sargazo (por fila: los
-%     6 recortes más parecidos al centro de esa palabra, de 200 fotos al azar).
+%     con sargazo y las 3 más frecuentes en fotos sin sargazo (por fila:
+%     6 recortes de 48 × 48 píxeles, cada uno de una foto distinta, de 200
+%     fotos de entrenamiento al azar). En R2021b el vocabulario no es
+%     accesible, así que se usa la asignación que hace encode.
 ySarg = string(SargazoTrain.tipo) == "sargassum";
 dif = mean(Xtrain(ySarg, :), 1) - mean(Xtrain(~ySarg, :), 1);
 [~, ord] = sort(dif);
 palabras = [ord(end:-1:end-2), ord(1:3)];
 etiqP = [repmat("más con sargazo", 1, 3), repmat("más sin sargazo", 1, 3)];
 rng(5); muestra = randperm(numel(imdsTrain.Files), 200);
-cand = zeros(0, 6);                     % [foto, x, y, escala, palabra, distancia]
+cand = zeros(0, 4);                     % [foto, x, y, palabra]
 for i = muestra
-    G = rgb2gray(leerImagen(imdsTrain.Files{i}));
-    pts = detectSURFFeatures(G);
-    [f, vpts] = extractFeatures(G, pts, 'Upright', true);
-    if isempty(f), continue, end
-    [w, dist] = knnsearch(bag.Vocabulary, double(f));
+    I = leerImagen(imdsTrain.Files{i});
+    [~, words] = encode(bag, I, 'Verbose', false);
+    w = double(words.WordIndex(:));
     k = find(ismember(w, palabras));
-    cand = [cand; repmat(i, numel(k), 1), double(vpts.Location(k, :)), ...
-            double(vpts.Scale(k)), w(k), dist(k)]; %#ok<AGROW>
+    cand = [cand; repmat(i, numel(k), 1), double(words.Location(k, :)), w(k)]; %#ok<AGROW>
 end
+r = 24;                                 % recorte fijo de 48 × 48 píxeles
 figure('Name', 'Palabras visuales', 'Position', [50 50 1100 1100])
 for p = 1:6
-    c = cand(cand(:, 5) == palabras(p), :);
-    [~, o] = sort(c(:, 6)); c = c(o(1:min(6, end)), :);
+    c = cand(cand(:, 4) == palabras(p), :);
+    [~, u] = unique(c(:, 1), 'stable');  % una sola zona por foto
+    c = c(u(1:min(6, end)), :);
     for j = 1:size(c, 1)
         I = leerImagen(imdsTrain.Files{c(j, 1)});
-        r = 10 * c(j, 4);              % la ventana del descriptor SURF mide 20 × escala
         parche = imcrop(I, [c(j, 2) - r, c(j, 3) - r, 2 * r, 2 * r]);
         subplot(6, 6, (p - 1) * 6 + j); imshow(imresize(parche, [64 64]))
         if j == 1
@@ -711,11 +712,12 @@ for p = 1:6
 end
 saveas(gcf, 'F16_palabras_visuales.png')
 
-%% 14. SOLO COLOR con la rejilla completa (opcional, para una comparación justa)
-% La prueba extra de la sección 9 usó las perillas por defecto de la 5B.
-% Aquí se buscan las 55 combinaciones con los mismos pliegues y se reportan
-% las 5 métricas en validación cruzada. No se usa la prueba.
+%% 14. SOLO COLOR con la rejilla completa (para una comparación justa)
+% Requisito: secciones 5B, 5C y 8 (cvp, rejilla, nombresM, colorTrain).
+% Busca las 55 combinaciones con los mismos pliegues y reporta las 5 métricas
+% en validación cruzada. No usa la prueba. Tarda unos minutos.
 positiva = 'sargassum'; ytrain = SargazoTrain.tipo;
+nombresM = unique(rejilla(:, 1), 'stable');
 [F1o, DEo, EXo] = evaluarRejilla(rejilla(:, 3), colorTrain, ytrain, cvp, positiva, rejilla(:, 1:2));
 filasO = zeros(numel(nombresM), 1);
 for m = 1:numel(nombresM)
