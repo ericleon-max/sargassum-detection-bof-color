@@ -19,8 +19,10 @@
 
 clear; clc; close all
 rng(42)                                   % semilla: mismos resultados cada vez
+fprintf('==== Inicio: memoria limpia y semilla rng(42) fijada (%s) ====\n', datestr(now, 'HH:MM:SS'))
 
 %% 1-2. Cargar las fotos: entrenamiento (train) y prueba (validation)
+tSeccion = tic; fprintf('\n>>>> Sección 1-2: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % La etiqueta sale del nombre de la carpeta: sargassum / nosargassum.
 % En el original se usaba imageSet; imageDatastore es la versión moderna y
 % permite reducir cada foto al leerla (las fotos de celular son grandes).
@@ -59,8 +61,227 @@ if any(~conservar)
     disp('Entrenamiento sin repetidas · fotos por clase:')
     disp(countEachLabel(imdsTrain))                                              % ← Anote
 end
+fprintf('==== Sección 1-2 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 2A. Casi duplicados (1 de 2): buscar candidatos y generar figuras para revisarlos
+tSeccion = tic; fprintf('\n>>>> Sección 2A: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% El MD5 sólo detecta archivos idénticos byte por byte. Una misma foto
+% guardada con otra compresión o con otro tamaño tiene otra huella y se escapa.
+% Aquí cada foto se reduce a una MINIATURA de 32 × 32 píxeles a color y se
+% compara con las demás: la distancia es la diferencia absoluta media entre
+% miniaturas (0 = iguales; 1 = blanco contra negro). Una misma foto
+% recomprimida o reescalada queda muy cerca de 0; dos fotos distintas de mar
+% o de cielo quedan más lejos porque cambian el encuadre, los colores o la luz.
+% No usa etiquetas ni aprende nada de los datos; la prueba sólo se compara.
+% Se listan como CANDIDATAS las parejas más parecidas (distancia <= umbralRevision,
+% y como máximo maxRevision parejas, las de menor distancia):
+%   tipo "entrenamiento-prueba"        (una foto de train y una de validation)
+%   tipo "entrenamiento-entrenamiento" (dos fotos de train)
+% Cada pareja recibe un número (#) y se dibuja en las figuras
+% F0_revision_casi_duplicados_NN.png para revisarla a ojo (sección 2B).
+umbralRevision = 0.06;                     % distancia máxima para revisar
+maxRevision    = 180;                      % como máximo 15 figuras de 12 parejas
+delete('F0_revision_casi_duplicados_*.png')     % borra las figuras de corridas anteriores
+tic
+Mtr = cell2mat(cellfun(@(f) miniatura(leerImagen(f)), imdsTrain.Files, 'UniformOutput', false));
+Mte = cell2mat(cellfun(@(f) miniatura(leerImagen(f)), imdsTest.Files,  'UniformOutput', false));
+fprintf('Miniaturas calculadas en %.0f s\n', toc)
+Dte = pdist2(Mtr, Mte, 'cityblock') / size(Mtr, 2);         % [train x prueba]
+Dtr = squareform(pdist(Mtr, 'cityblock')) / size(Mtr, 2);   % [train x train]
+[aT, bT] = find(Dte <= umbralRevision);
+[aC, bC] = find(triu(Dtr <= umbralRevision, 1));             % sólo parejas a < b
+etqTr = string(imdsTrain.Labels); etqTe = string(imdsTest.Labels);
+tipo  = [repmat("entrenamiento-prueba", numel(aT), 1); repmat("entrenamiento-entrenamiento", numel(aC), 1)];
+idxA  = [aT; aC];                                            % siempre una foto de train
+idxB  = [bT; bC];                                            % de prueba o de train
+archA = string(imdsTrain.Files(idxA));
+archB = [string(imdsTest.Files(bT)); string(imdsTrain.Files(bC))];
+claseA = etqTr(idxA); claseB = [etqTe(bT); etqTr(bC)];
+dist  = [Dte(sub2ind(size(Dte), aT, bT)); Dtr(sub2ind(size(Dtr), aC, bC))];
+candidatos = table(tipo, idxA, idxB, archA, archB, claseA, claseB, dist, ...
+    'VariableNames', {'tipo', 'idxA', 'idxB', 'archivoA', 'archivoB', 'claseA', 'claseB', 'distancia'});
+candidatos = sortrows(candidatos, 'distancia');
+for u = [0.01 0.02 0.03 0.04 0.05 0.06]
+    fprintf('   distancia <= %.2f: %d parejas\n', u, sum(candidatos.distancia <= u))   % ← Anote
+end
+if height(candidatos) > maxRevision
+    fprintf('Hay %d parejas; se revisan las %d más parecidas (distancia <= %.4f)\n', ...
+        height(candidatos), maxRevision, candidatos.distancia(maxRevision))           % ← Anote
+    candidatos = candidatos(1:maxRevision, :);
+end
+candidatos.id = (1:height(candidatos))';
+candidatos = movevars(candidatos, 'id', 'Before', 1);
+fprintf('Parejas candidatas a revisar: %d · entrenamiento-prueba: %d · entrenamiento-entrenamiento: %d · etiqueta distinta: %d\n', ...
+    height(candidatos), sum(candidatos.tipo == "entrenamiento-prueba"), ...
+    sum(candidatos.tipo == "entrenamiento-entrenamiento"), sum(candidatos.claseA ~= candidatos.claseB))  % ← Anote
+tablaCand = candidatos; tablaCand.archivoA = rutaRelativa(tablaCand.archivoA);
+tablaCand.archivoB = rutaRelativa(tablaCand.archivoB);
+writetable(removevars(tablaCand, {'idxA', 'idxB'}), 'casi_duplicados_candidatos.csv')
+% Figuras para revisar: 12 parejas por figura (3 por fila), ordenadas de la
+% más parecida a la menos parecida. Título: # · tipo · distancia.
+porFig = 12; nFig = ceil(height(candidatos) / porFig);
+for g = 1:nFig
+    figure('Name', sprintf('Revisión de casi duplicados %d de %d', g, nFig), ...
+        'Position', [40 40 1500 1000], 'Visible', 'off')
+    filas = (g - 1) * porFig + 1 : min(g * porFig, height(candidatos));
+    for k = 1:numel(filas)
+        c = candidatos(filas(k), :);
+        if c.tipo == "entrenamiento-prueba", parte = 'prueba'; else, parte = 'train'; end
+        subplot(4, 6, 2 * k - 1); imshow(leerImagen(char(c.archivoA)))
+        title({sprintf('#%d · train-%s · d = %.3f', c.id, parte, c.distancia), ...
+               sprintf('train · %s', c.claseA)}, 'FontSize', 8, 'Interpreter', 'none')
+        subplot(4, 6, 2 * k); imshow(leerImagen(char(c.archivoB)))
+        title({sprintf('#%d', c.id), sprintf('%s · %s', parte, c.claseB)}, 'FontSize', 8, 'Interpreter', 'none')
+    end
+    sgtitle(sprintf('Parejas candidatas %d a %d de %d (d = diferencia media entre miniaturas; 0 = iguales)', ...
+        filas(1), filas(end), height(candidatos)))
+    saveas(gcf, sprintf('F0_revision_casi_duplicados_%02d.png', g)); close(gcf)
+end
+fprintf('Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _%02d.png\n', nFig)  % ← Anote
+
+% Imágenes VACÍAS (casi sin contenido): por ejemplo fotos totalmente negras.
+% Se mide qué tanto varía el brillo dentro de la miniatura (desviación
+% estándar de sus 3,072 valores): una foto negra o de un solo color tiene
+% desviación ~0; una foto normal, de 0.1 en adelante. Se listan las que
+% quedan por debajo de umbralVacia, con su versión aclarada al lado para
+% ver si tienen algo. Se deciden a ojo en la sección 2B (imagenesInvalidas).
+umbralVacia = 0.03;
+delete('F0_revision_imagenes_vacias*.png')
+archV  = [string(imdsTrain.Files); string(imdsTest.Files)];
+parteV = [repmat("train", numel(imdsTrain.Files), 1); repmat("prueba", numel(imdsTest.Files), 1)];
+claseV = [string(imdsTrain.Labels); string(imdsTest.Labels)];
+Mv = [Mtr; Mte];
+desv = std(Mv, 0, 2); brilloMedio = mean(Mv, 2);
+vacia = find(desv < umbralVacia);
+[~, orden] = sort(desv(vacia)); vacia = vacia(orden);
+vacias = table(parteV(vacia), rutaRelativa(archV(vacia)), claseV(vacia), brilloMedio(vacia), desv(vacia), ...
+    'VariableNames', {'parte', 'archivo', 'clase', 'brillo_medio', 'desviacion'});
+writetable(vacias, 'imagenes_vacias_candidatas.csv')
+fprintf('Imágenes casi vacías (desviación < %.2f): %d · en train: %d · en prueba: %d\n', umbralVacia, ...
+    height(vacias), sum(vacias.parte == "train"), sum(vacias.parte == "prueba"))   % ← Anote
+porFigV = 8;
+for g = 1:ceil(height(vacias) / porFigV)
+    figure('Position', [40 40 1500 1000], 'Visible', 'off')
+    filas = (g - 1) * porFigV + 1 : min(g * porFigV, height(vacias));
+    for k = 1:numel(filas)
+        v = vacias(filas(k), :);
+        I = leerImagen(char(archV(vacia(filas(k)))));
+        [~, nom, ext] = fileparts(v.archivo);
+        subplot(4, 4, 2 * k - 1); imshow(I)
+        title({sprintf('%s%s', nom, ext), sprintf('%s · %s · desv = %.3f', v.parte, v.clase, v.desviacion)}, ...
+            'FontSize', 8, 'Interpreter', 'none')
+        subplot(4, 4, 2 * k); imshow(imadjust(I, stretchlim(I, 0), []))
+        title('aclarada', 'FontSize', 8)
+    end
+    sgtitle('Imágenes casi vacías: original (izquierda) y aclarada (derecha)')
+    saveas(gcf, sprintf('F0_revision_imagenes_vacias_%02d.png', g)); close(gcf)
+end
+fprintf('==== Sección 2A TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 2B. Casi duplicados (2 de 2): quitar del entrenamiento las parejas confirmadas
+tSeccion = tic; fprintf('\n>>>> Sección 2B: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% ANTES de correr esta sección, revise las figuras F0_revision_casi_duplicados_NN.png
+% y escriba en paresDistintos los números (#) de las parejas que NO son la
+% misma foto (vistas distintas de una playa, mar abierto parecido, etc.).
+% Se pueden usar rangos: por ejemplo [37 41 60:180] si de la 60 en adelante
+% ninguna es la misma foto.
+% Todas las demás parejas candidatas se tratan como la misma foto y se quita
+% de train (la prueba no se toca):
+%   entrenamiento-prueba:        la foto de train
+%   entrenamiento-entrenamiento: la segunda foto de la pareja
+% Revisión visual (dic 2026): 32 parejas son la misma foto (copia con otro
+% tamaño, compresión, recorte o color): #1-22, 34, 35, 36, 52, 54, 61, 79,
+% 80, 103 y 175. Las demás son fotos distintas (series del mismo lugar,
+% ráfagas con segundos de diferencia, o fotos de noche parecidas).
+mismaFoto = [1:22 34 35 36 52 54 61 79 80 103 175];
+paresDistintos = setdiff(1:180, mismaFoto);   % ← # que NO son la misma foto
+if ~exist('candidatos', 'var'), error('Corra antes la sección 2A.'); end
+
+% Imágenes inválidas (sin contenido útil), vistas en las figuras
+% F0_revision_imagenes_vacias_NN.png. Se quitan de train y también de la
+% prueba (una foto vacía no sirve para evaluar); se reporta cuántas.
+% Escriba la ruta como aparece en imagenes_vacias_candidatas.csv.
+imagenesInvalidas = ["dataset/train/sargassum/sargassum_699.jpg", ...      % ← totalmente negra
+                     "dataset/train/nosargassum/nosargassum_219.jpg"];     % ← subexpuesta, ilegible
+noExiste = setdiff(imagenesInvalidas, rutaRelativa([imdsTrain.Files; imdsTest.Files]));
+if ~isempty(noExiste), error('No se encontró: %s', strjoin(noExiste, ', ')); end
+invTr = ismember(rutaRelativa(imdsTrain.Files), imagenesInvalidas);
+invTe = ismember(rutaRelativa(imdsTest.Files),  imagenesInvalidas);
+fprintf('Imágenes inválidas que se quitan · train: %d · prueba: %d\n', sum(invTr), sum(invTe))   % ← Anote
+
+% Copias que encontró la segunda revisión (sección 11B, histogramas SURF):
+% la misma foto recortada con otra proporción. Se escribe la foto de TRAIN
+% que se quita (en las parejas entrenamiento-prueba, la de train; en las
+% entrenamiento-entrenamiento, la segunda).
+% Revisión visual (dic 2026), 1a ronda: 18 parejas SURF son la misma foto (S1, S2, S6,
+% S9, S10, S11, S16, S26, S33, S35, S36, S37, S40, S48, S49, S54, S55, S64);
+% 6 de ellas son entrenamiento-prueba (S6, S16, S26, S35, S37, S49).
+% S2, S10 y S11 son una misma foto en tres archivos: se quitan 48 y 188.
+% 2a ronda (todas las fotos de train cercanas a cada foto de prueba): 37
+% parejas nuevas; 2 son la misma foto (S16 y S21, ambas entrenamiento-prueba).
+copiasExtra = [ ...
+    "dataset/train/nosargassum/nosargassum_26.jpg"     % S6  (gemela en validation)
+    "dataset/train/nosargassum/nosargassum_828.jpg"    % S33
+    "dataset/train/sargassum/sargassum_169.jpg"        % S49 (gemela en validation)
+    "dataset/train/sargassum/sargassum_188.jpg"        % S11
+    "dataset/train/sargassum/sargassum_237.jpg"        % S1
+    "dataset/train/sargassum/sargassum_266.jpg"        % S35 (gemela en validation)
+    "dataset/train/sargassum/sargassum_354.jpg"        % S16 (gemela en validation)
+    "dataset/train/sargassum/sargassum_43.jpg"         % S9
+    "dataset/train/sargassum/sargassum_461.jpg"        % S64
+    "dataset/train/sargassum/sargassum_470.jpg"        % S48
+    "dataset/train/sargassum/sargassum_48.jpeg"        % S2 y S10
+    "dataset/train/sargassum/sargassum_50.jpg"         % S55
+    "dataset/train/sargassum/sargassum_599.png"        % S36
+    "dataset/train/sargassum/sargassum_653.jpg"        % S54
+    "dataset/train/sargassum/sargassum_740.jpg"        % S26 (gemela en validation)
+    "dataset/train/sargassum/sargassum_919.jpg"        % S37 (gemela en validation)
+    "dataset/train/sargassum/sargassum_951.png"        % S40
+    "dataset/train/sargassum/sargassum_131.jpg"        % 2a revisión S16 (gemela en validation)
+    "dataset/train/sargassum/sargassum_861.jpg"];      % 2a revisión S21 (gemela en validation)
+noExiste = setdiff(copiasExtra, rutaRelativa(imdsTrain.Files));
+if ~isempty(noExiste), error('No se encontró en train: %s', strjoin(noExiste, ', ')); end
+extraTr = ismember(rutaRelativa(imdsTrain.Files), copiasExtra);
+fprintf('Copias de la revisión SURF que se quitan de train: %d\n', sum(extraTr))   % ← Anote
+if any(invTe)
+    imdsTest = imageDatastore(imdsTest.Files(~invTe), 'LabelSource', 'foldernames');
+    imdsTest.ReadFcn = @leerImagen;
+    disp('Prueba sin imágenes inválidas · fotos por clase:')
+    disp(countEachLabel(imdsTest))                                               % ← Anote
+end
+desconocidos = setdiff(paresDistintos, candidatos.id);
+if ~isempty(desconocidos), error('Estos # no existen en la 2A: %s', mat2str(desconocidos)); end
+confirmada = ~ismember(candidatos.id, paresDistintos);
+conf = candidatos(confirmada, :);
+quitar = false(numel(imdsTrain.Files), 1);
+esTP = conf.tipo == "entrenamiento-prueba";
+quitar(conf.idxA(esTP))  = true;           % gemela de una foto de prueba
+quitar(conf.idxB(~esTP)) = true;           % segunda foto de una pareja dentro de train
+fprintf('Parejas candidatas: %d · confirmadas como la misma foto: %d · descartadas en la revisión: %d\n', ...
+    height(candidatos), height(conf), sum(~confirmada))                           % ← Anote
+fprintf('  confirmadas entrenamiento-prueba: %d (fotos de prueba distintas: %d)\n', ...
+    sum(esTP), numel(unique(conf.idxB(esTP))))                                     % ← Anote
+fprintf('  confirmadas entrenamiento-entrenamiento: %d\n', sum(~esTP))             % ← Anote
+fprintf('  confirmadas con etiqueta distinta: %d\n', sum(conf.claseA ~= conf.claseB))   % ← Anote
+motivo = repmat("copia dentro de train", numel(quitar), 1);
+motivo(conf.idxA(esTP)) = "gemela en validation";
+motivo(extraTr & ~quitar) = "copia recortada (revisión SURF)";
+motivo(invTr) = "imagen inválida";
+fprintf('  fotos que se quitan de train: %d (casi duplicadas: %d · revisión SURF: %d · inválidas: %d)\n', ...
+    sum(quitar | invTr | extraTr), sum(quitar), sum(extraTr & ~quitar), sum(invTr & ~quitar & ~extraTr))  % ← Anote
+quitar = quitar | invTr | extraTr;
+tablaCasi = table(rutaRelativa(imdsTrain.Files(quitar)), string(imdsTrain.Labels(quitar)), motivo(quitar), ...
+    'VariableNames', {'archivo', 'clase', 'motivo'});
+writetable(tablaCasi, 'tabla_casi_duplicados_quitados.csv')
+imdsTrain = imageDatastore(imdsTrain.Files(~quitar), 'LabelSource', 'foldernames');
+imdsTrain.ReadFcn = @leerImagen;
+disp('Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:')
+disp(countEachLabel(imdsTrain))                                                  % ← Anote
+clear Mtr Mte Dte Dtr
+fprintf('==== Sección 2B TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 3. Extracción de características: bolsa de características visuales
+tSeccion = tic; fprintf('\n>>>> Sección 3: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Igual que con los carros: se detectan puntos de interés (SURF) en cada
 % foto y se agrupan en un "vocabulario" de 200 palabras visuales. Cada foto
 % se describe con un histograma de 200 números: cuántas veces aparece cada
@@ -71,17 +292,20 @@ bag = bagOfFeatures(imdsTrain, 'VocabularySize', 200, ...
 Xtrain = double(encode(bag, imdsTrain));   % [fotos de entrenamiento x 200]
 Xtest  = double(encode(bag, imdsTest));    % [fotos de prueba x 200]
 fprintf('Características extraídas en %.0f s\n', toc)   % ← Anote
+fprintf('==== Sección 3 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 4. Crear las tablas (mismos nombres de columnas en entrenamiento y prueba)
+tSeccion = tic; fprintf('\n>>>> Sección 4: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 nombres = cellstr(compose('f%d', 1:size(Xtrain, 2)));
 SargazoTrain = array2table(Xtrain, 'VariableNames', nombres);
 SargazoTrain.tipo = imdsTrain.Labels;
 SargazoTest  = array2table(Xtest, 'VariableNames', nombres);
 SargazoTest.tipo  = imdsTest.Labels;
 save('sargazo_caracteristicas.mat', 'SargazoTrain', 'SargazoTest', 'bag')
-fprintf('Fin de 4\n')
+fprintf('==== Sección 4 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 5A. Opción de la Práctica 1: Classification Learner (interactivo)
+tSeccion = tic; fprintf('\n>>>> Sección 5A: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Ejecute el script POR SECCIONES (Run Section / Cmd+Enter), no todo de corrido.
 % 1) New Session > From Workspace > Data Set Variable: SargazoTrain
 %    Response: tipo · Validation: Cross-Validation, 5 folds > Start Session
@@ -90,8 +314,10 @@ fprintf('Fin de 4\n')
 % 3) Exporte el mejor: Export Model > Export Model > nombre "trainedModel".
 % 4) Ejecute la sección 6 para evaluarlo en la prueba.
 classificationLearner
+fprintf('==== Sección 5A TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 5B. Opción por código: los 5 clasificadores con validación cruzada (k = 5)
+tSeccion = tic; fprintf('\n>>>> Sección 5B: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Hace lo mismo que la opción A pero sin clics, para que el reporte sea
 % reproducible. Métrica principal: F1 de la clase sargassum (con sargazo).
 positiva = 'sargassum';               % clase positiva (carpeta de fotos con sargazo)
@@ -130,8 +356,10 @@ errorbar(1:nM, tablaCV.F1_media, tablaCV.F1_DE, 'k.', 'LineWidth', 1)
 set(gca, 'XTickLabel', tablaCV.clasificador); ylim([0 1.05])
 ylabel('F1 (validación cruzada, k = 5)'); title('Comparación de clasificadores')
 saveas(gcf, 'F1_comparacion_cv.png')
+fprintf('==== Sección 5B TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 5C. Ajuste de hiperparámetros: búsqueda en rejilla (como GridSearchCV en los vinos)
+tSeccion = tic; fprintf('\n>>>> Sección 5C: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Cada combinación se califica con los MISMOS 5 pliegues de la 5B (cvp), sólo
 % con fotos de entrenamiento. La prueba no se toca. Corra la 5B antes.
 % Tarda unos minutos: son 55 combinaciones × 5 pliegues = 275 entrenamientos.
@@ -223,8 +451,10 @@ end
 set(gca, 'XTickLabel', tablaAjuste.clasificador); ylim([0 1.05])
 ylabel('F1 (validación cruzada, k = 5)'); title('Antes y después del ajuste')
 saveas(gcf, 'F4_ajuste_hiperparametros.png')
+fprintf('==== Sección 5C TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 6. Evaluación final en la prueba (una sola vez)
+tSeccion = tic; fprintf('\n>>>> Sección 6: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Se reentrena el mejor de la validación cruzada con TODO el entrenamiento y
 % se evalúa en las fotos de prueba. Si corrió la 5C, compiten los modelos
 % ajustados; si no, los de la 5B. Si exportó "trainedModel" desde
@@ -257,8 +487,10 @@ if exist('trainedModel', 'var')
     fprintf('Modelo de Classification Learner en prueba: exactitud = %.3f · F1 = %.3f\n', ...
         rApp.exactitud, rApp.F1)                                           % ← Anote
 end
+fprintf('==== Sección 6 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 7. Ver los dos tipos de error (para la discusión del reporte)
+tSeccion = tic; fprintf('\n>>>> Sección 7: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Fila de arriba: 6 falsas alarmas (FP: sin sargazo, el modelo dijo sargazo).
 % Fila de abajo: 6 sargazos no detectados (FN: con sargazo, el modelo dijo sin).
 % Se eligen al azar (con semilla fija) para no ver sólo los primeros del
@@ -290,11 +522,13 @@ sgtitle('Arriba: falsas alarmas (FP) · Abajo: sargazo no detectado (FN)')
 saveas(gcf, 'F3_errores.png')
 
 % Lista completa de errores (archivo, real, predicho) para revisarlos con calma
-tablaErrores = table(imdsTest.Files([FPidx; FNidx]), yReal([FPidx; FNidx]), ...
+tablaErrores = table(rutaRelativa(imdsTest.Files([FPidx; FNidx])), yReal([FPidx; FNidx]), ...
     yPred([FPidx; FNidx]), 'VariableNames', {'archivo', 'real', 'predicho'});
 writetable(tablaErrores, 'tabla_errores_prueba.csv')
+fprintf('==== Sección 7 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 8. EXPERIMENTO 2 · Características de color (48 números por foto)
+tSeccion = tic; fprintf('\n>>>> Sección 8: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % SURF trabaja en gris: el color café/dorado del sargazo se pierde. Aquí se
 % calculan 48 números de color por foto y se pegan a los 200 de SURF
 % (248 por foto). Los resultados del experimento 1 (gris) NO se borran.
@@ -313,8 +547,8 @@ toc
 nombresColor = [compose('c_media_%s', ["R" "G" "B"]), compose('c_de_%s', ["R" "G" "B"]), ...
                 compose('c_media_%s', ["H" "S" "V"]), compose('c_de_%s', ["H" "S" "V"]), ...
                 compose('c_hist%02d', 1:36)];
-Xtrain2 = [Xtrain colorTrain];                % 1,873 × 248
-Xtest2  = [Xtest  colorTest];                 %   480 × 248
+Xtrain2 = [Xtrain colorTrain];                % fotos de train × 248
+Xtest2  = [Xtest  colorTest];                 % 480 × 248
 SargazoTrain2 = [array2table(Xtrain2, 'VariableNames', [nombres cellstr(nombresColor)]), ...
                  table(SargazoTrain.tipo, 'VariableNames', {'tipo'})];
 SargazoTest2  = [array2table(Xtest2,  'VariableNames', [nombres cellstr(nombresColor)]), ...
@@ -322,8 +556,10 @@ SargazoTest2  = [array2table(Xtest2,  'VariableNames', [nombres cellstr(nombresC
 save('sargazo_caracteristicas_color.mat', 'SargazoTrain2', 'SargazoTest2')
 fprintf('Características por foto: %d (SURF) + %d (color) = %d\n', ...
     size(Xtrain, 2), size(colorTrain, 2), size(Xtrain2, 2))          % ← Anote
+fprintf('==== Sección 8 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 9. EXPERIMENTO 2 · Misma rejilla de la 5C con SURF + color (mismos pliegues)
+tSeccion = tic; fprintf('\n>>>> Sección 9: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Sólo entrenamiento. Mismas 55 combinaciones y mismos 5 pliegues (cvp) que
 % el experimento 1, para que la comparación sea justa. Tarda unos minutos.
 positiva = 'sargassum'; ytrain = SargazoTrain.tipo;
@@ -363,8 +599,10 @@ legend({'SURF en gris (exp. 1)', 'SURF + color (exp. 2)'}, 'Location', 'southeas
 set(gca, 'XTickLabel', tablaAjuste2.clasificador); ylim([0 1.05])
 ylabel('F1 (validación cruzada, k = 5)'); title('Efecto de agregar color (ya ajustados)')
 saveas(gcf, 'F5_gris_vs_color_cv.png')
+fprintf('==== Sección 9 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 10. EXPERIMENTO 2 · Evaluación en la prueba (UNA sola vez)
+tSeccion = tic; fprintf('\n>>>> Sección 10: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 [~, mejor2] = max(tablaAjuste2.F1_media);
 mdlColor  = modelosColor{mejor2, 2}(Xtrain2, ytrain);
 predTest2 = predict(mdlColor, Xtest2);
@@ -414,8 +652,10 @@ for i = 1:numel(muestra)
 end
 sgtitle('Las 12 fotos de F3 con el modelo SURF + color')
 saveas(gcf, 'F7_errores_F3_con_color.png')
+fprintf('==== Sección 10 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 11. ANÁLISIS EXPLORATORIO (EDA) PARA EL MANUSCRITO
+tSeccion = tic; fprintf('\n>>>> Sección 11: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Requisito: haber corrido las secciones 1 a 10 (usa imdsTrain, imdsTest,
 % Xtrain, Xtest y SargazoTrain2). No entrena ni elige nada.
 % (a) y (d) son auditoría de integridad de TODO el dataset (permitido por la
@@ -439,7 +679,7 @@ for i = 1:nT
     end
 end
 megapixeles = ancho .* alto / 1e6;
-tablaImagenes = table(archivosTodos, particion, clase, formato, tipoColor, ancho, alto, ...
+tablaImagenes = table(rutaRelativa(archivosTodos), particion, clase, formato, tipoColor, ancho, alto, ...
     megapixeles, kB, 'VariableNames', {'archivo', 'particion', 'clase', 'formato', ...
     'tipo_color', 'ancho', 'alto', 'megapixeles', 'kB'});
 writetable(tablaImagenes, 'eda_imagenes.csv')
@@ -509,7 +749,9 @@ fprintf('Histogramas SURF: %.1f%% de las 200 casillas valen 0 (en promedio por f
 
 % (d) Casi duplicados: fotos distintas en bytes pero casi iguales en contenido
 % (recortes, recompresiones). Se mide la distancia coseno entre histogramas
-% SURF: 0 = idénticos. No se quita nada; se reporta (limitación).
+% SURF: 0 = idénticos. Las casi duplicadas ya se quitaron en las secciones
+% 2A y 2B (hash perceptual + revisión a ojo); aquí sólo se verifica qué tan
+% parecidas son las parejas más cercanas que quedan.
 Dte = pdist2(Xtest, Xtrain, 'cosine');                % prueba contra entrenamiento
 [dTe, jTe] = min(Dte, [], 2);
 Dtr = squareform(pdist(Xtrain, 'cosine'));            % entrenamiento contra sí mismo
@@ -548,8 +790,73 @@ for i = 1:4
 end
 sgtitle('Arriba: prueba vs. entrenamiento · Abajo: entrenamiento vs. entrenamiento (4 parejas más cercanas)')
 saveas(gcf, 'F13_eda_casi_duplicados_parejas.png')
+fprintf('==== Sección 11 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 11B. Casi duplicados con SURF: segunda revisión a ojo (recortes que la miniatura no ve)
+tSeccion = tic; fprintf('\n>>>> Sección 11B: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% La miniatura de 32 × 32 de la sección 2A deforma la foto a un cuadrado, así
+% que una misma foto RECORTADA con otra proporción (más ancha o más alta)
+% puede quedar lejos y escaparse. Los histogramas SURF no dependen de la
+% proporción, por eso aquí se listan las parejas con distancia coseno
+% < umbralSurf para revisarlas a ojo:
+%   tipo "entrenamiento-prueba":        cada foto de prueba con su foto de train más cercana
+%   tipo "entrenamiento-entrenamiento": todas las parejas de train por debajo del umbral
+% Requisito: secciones 1 a 11 (Xtrain, Xtest, imdsTrain, imdsTest).
+% Las que sean la misma foto se agregan a copiasExtra en la sección 2B y se
+% corre todo otra vez desde el inicio.
+if ~exist('Xtrain', 'var') || ~exist('Xtest', 'var'), error('Corra antes las secciones 1 a 11.'); end
+umbralSurf = 0.10;
+delete('F0_revision_surf_*.png')
+DteS = pdist2(Xtest, Xtrain, 'cosine');                      % [prueba x train]
+[bTe, aTe] = find(DteS < umbralSurf);                        % TODAS las fotos de train cercanas a cada foto de prueba
+DtrS = squareform(pdist(Xtrain, 'cosine'));
+[aC, bC] = find(triu(DtrS < umbralSurf, 1));
+etqTr = string(imdsTrain.Labels); etqTe = string(imdsTest.Labels);
+tipo  = [repmat("entrenamiento-prueba", numel(bTe), 1); repmat("entrenamiento-entrenamiento", numel(aC), 1)];
+archA = [string(imdsTrain.Files(aTe)); string(imdsTrain.Files(aC))];   % siempre de train
+archB = [string(imdsTest.Files(bTe));  string(imdsTrain.Files(bC))];
+claseA = [etqTr(aTe); etqTr(aC)]; claseB = [etqTe(bTe); etqTr(bC)];
+distS = [DteS(sub2ind(size(DteS), bTe, aTe)); DtrS(sub2ind(size(DtrS), aC, bC))];
+candS = table(tipo, archA, archB, claseA, claseB, distS, ...
+    'VariableNames', {'tipo', 'archivoA', 'archivoB', 'claseA', 'claseB', 'distancia'});
+% Parejas que ya se revisaron a ojo y son fotos DISTINTAS: no se vuelven a mostrar
+if isfile('casi_duplicados_surf_revisados.csv')
+    rev = readtable('casi_duplicados_surf_revisados.csv', 'TextType', 'string', 'Delimiter', ',');
+    clave = @(a, b) join(sort([a b], 2), "|", 2);
+    yaVista = ismember(clave(rutaRelativa(candS.archivoA), rutaRelativa(candS.archivoB)), ...
+                       clave(rev.archivoA, rev.archivoB));
+    fprintf('Parejas SURF ya revisadas como distintas (no se muestran): %d\n', sum(yaVista))   % ← Anote
+    candS = candS(~yaVista, :);
+end
+candS = sortrows(candS, 'distancia');
+candS.id = (1:height(candS))'; candS = movevars(candS, 'id', 'Before', 1);
+fprintf('Parejas SURF NUEVAS a revisar (coseno < %.2f): %d · entrenamiento-prueba: %d · entrenamiento-entrenamiento: %d\n', ...
+    umbralSurf, height(candS), sum(candS.tipo == "entrenamiento-prueba"), sum(candS.tipo == "entrenamiento-entrenamiento"))                            % ← Anote
+tablaS = candS; tablaS.archivoA = rutaRelativa(tablaS.archivoA); tablaS.archivoB = rutaRelativa(tablaS.archivoB);
+writetable(tablaS, 'casi_duplicados_surf_candidatos.csv')
+porFig = 12;
+for g = 1:ceil(height(candS) / porFig)
+    figure('Position', [40 40 1500 1000], 'Visible', 'off')
+    filas = (g - 1) * porFig + 1 : min(g * porFig, height(candS));
+    for k = 1:numel(filas)
+        c = candS(filas(k), :);
+        if c.tipo == "entrenamiento-prueba", parte = 'prueba'; else, parte = 'train'; end
+        subplot(4, 6, 2 * k - 1); imshow(leerImagen(char(c.archivoA)))
+        title({sprintf('S%d · train-%s · d = %.3f', c.id, parte, c.distancia), ...
+               sprintf('train · %s', c.claseA)}, 'FontSize', 8, 'Interpreter', 'none')
+        subplot(4, 6, 2 * k); imshow(leerImagen(char(c.archivoB)))
+        title({sprintf('S%d', c.id), sprintf('%s · %s', parte, c.claseB)}, 'FontSize', 8, 'Interpreter', 'none')
+    end
+    sgtitle(sprintf('Parejas SURF %d a %d de %d (d = distancia coseno entre histogramas SURF; 0 = iguales)', ...
+        filas(1), filas(end), height(candS)))
+    saveas(gcf, sprintf('F0_revision_surf_%02d.png', g)); close(gcf)
+end
+fprintf('Figuras guardadas: F0_revision_surf_01 a _%02d.png\n', ceil(height(candS) / porFig))   % ← Anote
+clear DteS DtrS
+fprintf('==== Sección 11B TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 12. MÉTRICAS COMPLETAS (k-fold y prueba), CURVAS ROC Y TIEMPOS
+tSeccion = tic; fprintf('\n>>>> Sección 12: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Aquí NO se elige nada: los hiperparámetros son los que ya eligió la
 % validación cruzada (5C y 9). Sólo se reportan, para las Tablas 8 y 9.
 % Cada modelo se reentrena con rng(42) para que sea reproducible; por el
@@ -657,8 +964,10 @@ end
 fprintf(fid, '%s', evalc('ver'));
 fclose(fid);
 type('entorno_matlab.txt')                                       % ← Anote (Table 7)
+fprintf('==== Sección 12 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 13. EJEMPLOS DE CARACTERÍSTICAS DE FORMA (SURF) para la exposición y el manuscrito
+tSeccion = tic; fprintf('\n>>>> Sección 13: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Requisito: secciones 1 a 4 (imdsTrain, bag, Xtrain, SargazoTrain) en memoria.
 % (a) Puntos SURF sobre una foto con sargazo y otra sin sargazo.
 %     Círculo = tamaño (escala) de la zona descrita; línea = orientación.
@@ -711,8 +1020,10 @@ for p = 1:6
     end
 end
 saveas(gcf, 'F16_palabras_visuales.png')
+fprintf('==== Sección 13 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% 14. SOLO COLOR con la rejilla completa (para una comparación justa)
+tSeccion = tic; fprintf('\n>>>> Sección 14: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Requisito: secciones 5B, 5C y 8 (cvp, rejilla, nombresM, colorTrain).
 % Busca las 55 combinaciones con los mismos pliegues y reporta las 5 métricas
 % en validación cruzada. No usa la prueba. Tarda unos minutos.
@@ -740,6 +1051,7 @@ tablaSoloColor5 = cell2table(filasCVo, 'VariableNames', ...
      strcat({'exactitud','precision','sensibilidad','F1','MCC'}, '_DE')], 1, [])]);
 disp(tablaSoloColor5)                                            % ← Anote
 writetable(tablaSoloColor5, 'tabla_solo_color_5metricas.csv')
+fprintf('==== Sección 14 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% Funciones locales
 function I = leerImagen(archivo)
@@ -830,4 +1142,15 @@ for j = 1:n
     fprintf('[%2d/%d] %-20s %-34s F1 = %.3f ± %.3f\n', j, n, etiquetas{j, 1}, ...
         etiquetas{j, 2}, F1m(j), F1de(j))
 end
+end
+
+function r = rutaRelativa(archivos)
+% Ruta relativa a la carpeta del script (no guarda el usuario ni las carpetas
+% personales de la computadora en los CSV)
+r = erase(string(archivos), string(pwd) + filesep);
+end
+
+function m = miniatura(I)
+% Miniatura de 32 × 32 píxeles a color, como un vector de 3,072 valores en [0, 1]
+m = reshape(imresize(im2double(I), [32 32]), 1, []);
 end

@@ -1,3 +1,3 @@
 experimento,clasificador,combinacion,num_caracteristicas,F1_VC,F1_prueba,exactitud_prueba,precision_prueba,sensibilidad_prueba,FP,FN
-1: SURF en gris,SVM (RBF),C = 1 · escala = auto,200,0.800420343886114,0.805725971370143,0.802083333333333,0.791164658634538,0.820833333333333,52,43
-2: SURF + color,Random Forest,hoja = 5 · variables = 50,248,0.896785885155237,0.860169491525424,0.8625,0.875,0.845833333333333,29,37
+1: SURF en gris,Red neuronal (MLP),capas = [128   64] · Lambda = 0.001,200,0.78966027525401,0.793522267206478,0.7875,0.771653543307087,0.816666666666667,58,44
+2: SURF + color,Random Forest,hoja = 1 · variables = 50,248,0.894046333295206,0.867368421052632,0.86875,0.876595744680851,0.858333333333333,29,34

@@ -1,0 +1,52 @@
+archivo,clase,motivo
+dataset/train/nosargassum/nosargassum_219.jpg,nosargassum,imagen inválida
+dataset/train/nosargassum/nosargassum_26.jpg,nosargassum,copia recortada (revisión SURF)
+dataset/train/nosargassum/nosargassum_315.jpg,nosargassum,gemela en validation
+dataset/train/nosargassum/nosargassum_426.jpg,nosargassum,copia dentro de train
+dataset/train/nosargassum/nosargassum_515.jpg,nosargassum,copia dentro de train
+dataset/train/nosargassum/nosargassum_532.jpg,nosargassum,gemela en validation
+dataset/train/nosargassum/nosargassum_828.jpg,nosargassum,copia recortada (revisión SURF)
+dataset/train/nosargassum/nosargassum_926.jpg,nosargassum,copia dentro de train
+dataset/train/nosargassum/nosargassum_93.jpg,nosargassum,gemela en validation
+dataset/train/sargassum/sargassum_115.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_131.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_169.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_188.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_205.jpeg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_237.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_266.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_3.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_321.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_347.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_354.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_43.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_461.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_466.jpeg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_470.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_48.jpeg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_497.jpeg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_50.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_502.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_509.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_51.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_595.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_599.png,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_62.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_620.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_651.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_653.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_655.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_668.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_685.jpeg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_699.jpg,sargassum,imagen inválida
+dataset/train/sargassum/sargassum_718.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_727.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_740.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_80.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_846.png,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_847.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_861.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_87.jpg,sargassum,copia dentro de train
+dataset/train/sargassum/sargassum_902.jpg,sargassum,gemela en validation
+dataset/train/sargassum/sargassum_919.jpg,sargassum,copia recortada (revisión SURF)
+dataset/train/sargassum/sargassum_951.png,sargassum,copia recortada (revisión SURF)

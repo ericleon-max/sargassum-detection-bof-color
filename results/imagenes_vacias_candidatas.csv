@@ -1,0 +1,3 @@
+parte,archivo,clase,brillo_medio,desviacion
+train,dataset/train/sargassum/sargassum_699.jpg,sargassum,0,0
+train,dataset/train/nosargassum/nosargassum_219.jpg,nosargassum,0.0150331611891892,0.0136274543834693

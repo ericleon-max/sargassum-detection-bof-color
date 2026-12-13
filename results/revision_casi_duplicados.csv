@@ -1,0 +1,181 @@
+﻿id,tipo,archivoA,claseA,archivoB,claseB,distancia,veredicto_visual,quitar,nota_escena
+1,entrenamiento-prueba,nosargassum_93.jpg,nosargassum,nosargassum_90.jpg,nosargassum,0.0,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+2,entrenamiento-prueba,sargassum_3.jpg,sargassum,sargassum_171.jpg,sargassum,0.0,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+3,entrenamiento-prueba,sargassum_846.png,sargassum,sargassum_87.png,sargassum,0.0,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+4,entrenamiento-entrenamiento,sargassum_130.jpg,sargassum,sargassum_51.jpg,sargassum,0.0,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+5,entrenamiento-prueba,sargassum_502.jpg,sargassum,sargassum_213.jpg,sargassum,1.02775695585005e-05,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+6,entrenamiento-prueba,sargassum_655.jpg,sargassum,sargassum_194.jpg,sargassum,2.12301725309975e-05,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+7,entrenamiento-prueba,sargassum_651.jpg,sargassum,sargassum_70.jpg,sargassum,0.0003286729682685,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+8,entrenamiento-entrenamiento,sargassum_321.jpg,sargassum,sargassum_62.jpg,sargassum,0.0010642433621381,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+9,entrenamiento-prueba,sargassum_115.jpg,sargassum,sargassum_182.jpg,sargassum,0.001442967947625,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+10,entrenamiento-entrenamiento,sargassum_408.jpg,sargassum,sargassum_727.jpg,sargassum,0.0016035515083638,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+11,entrenamiento-prueba,sargassum_902.jpg,sargassum,sargassum_193.jpg,sargassum,0.0017920852178881,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+12,entrenamiento-entrenamiento,sargassum_155.jpg,sargassum,sargassum_668.jpg,sargassum,0.0019132760247495,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+13,entrenamiento-entrenamiento,sargassum_425.jpeg,sargassum,sargassum_685.jpeg,sargassum,0.0031755284625188,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+14,entrenamiento-entrenamiento,sargassum_297.jpg,sargassum,sargassum_347.jpg,sargassum,0.003203275902713,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+15,entrenamiento-entrenamiento,sargassum_456.jpg,sargassum,sargassum_509.jpg,sargassum,0.0033396318454798,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+16,entrenamiento-entrenamiento,sargassum_546.jpeg,sargassum,sargassum_80.jpg,sargassum,0.0036868492505503,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+17,entrenamiento-prueba,sargassum_718.jpg,sargassum,sargassum_231.jpg,sargassum,0.0043410242456981,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+18,entrenamiento-entrenamiento,sargassum_189.jpg,sargassum,sargassum_62.jpg,sargassum,0.0052105812083136,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+19,entrenamiento-entrenamiento,sargassum_189.jpg,sargassum,sargassum_321.jpg,sargassum,0.0054384353712026,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+20,entrenamiento-entrenamiento,nosargassum_338.jpg,nosargassum,nosargassum_426.jpg,nosargassum,0.0067903582414751,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+21,entrenamiento-entrenamiento,sargassum_296.jpeg,sargassum,sargassum_466.jpeg,sargassum,0.0084425014862513,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+22,entrenamiento-entrenamiento,sargassum_186.jpg,sargassum,sargassum_595.jpg,sargassum,0.010863455914444,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+23,entrenamiento-entrenamiento,nosargassum_219.jpg,nosargassum,sargassum_699.jpg,sargassum,0.0150338764822173,diferente,no,C · ESPECIAL: sargassum_699 totalmente negra (se quita como inválida); nosargassum_219 muy oscura
+24,entrenamiento-entrenamiento,sargassum_0.jpg,sargassum,sargassum_64.jpg,sargassum,0.0167568833241568,diferente,no,"Ráfaga: mismo encuadre, segundos de diferencia (se queda: no es la misma foto)"
+25,entrenamiento-prueba,nosargassum_884.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.0168121464157487,diferente,no,B · serie: arena en primer plano (nosargassum)
+26,entrenamiento-prueba,nosargassum_884.jpg,nosargassum,nosargassum_207.jpg,nosargassum,0.0207903202892184,diferente,no,B · serie: arena en primer plano (nosargassum)
+27,entrenamiento-prueba,nosargassum_642.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.0217288934452825,diferente,no,B · serie: arena en primer plano (nosargassum)
+28,entrenamiento-entrenamiento,nosargassum_642.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0218421869315878,diferente,no,B · serie: arena en primer plano (nosargassum)
+29,entrenamiento-entrenamiento,sargassum_547.jpg,sargassum,sargassum_909.jpg,sargassum,0.0245204757081669,diferente,no,B · otra toma del mismo lugar
+30,entrenamiento-prueba,nosargassum_642.jpg,nosargassum,nosargassum_207.jpg,nosargassum,0.0254024299263594,diferente,no,B · serie: arena en primer plano (nosargassum)
+31,entrenamiento-entrenamiento,nosargassum_560.jpg,nosargassum,nosargassum_594.jpg,nosargassum,0.025469529417732,diferente,no,B · otra toma del mismo lugar
+32,entrenamiento-prueba,sargassum_441.jpg,sargassum,sargassum_204.jpg,sargassum,0.0267931428791187,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+33,entrenamiento-entrenamiento,nosargassum_364.jpg,nosargassum,nosargassum_812.jpg,nosargassum,0.0271826762453882,diferente,no,B · otra toma del mismo lugar
+34,entrenamiento-entrenamiento,nosargassum_289.jpg,nosargassum,nosargassum_926.jpg,nosargassum,0.0272508931024436,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+35,entrenamiento-entrenamiento,sargassum_274.png,sargassum,sargassum_497.jpeg,sargassum,0.0273862395197357,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+36,entrenamiento-prueba,nosargassum_315.jpg,nosargassum,nosargassum_108.jpg,nosargassum,0.0274293296655426,misma foto,sí,A · misma foto (agua verde desde arriba)
+37,entrenamiento-entrenamiento,sargassum_278.jpg,sargassum,sargassum_441.jpg,sargassum,0.027604791712329,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+38,entrenamiento-entrenamiento,nosargassum_371.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0279150937005394,diferente,no,B · serie: arena en primer plano (nosargassum)
+39,entrenamiento-prueba,nosargassum_265.jpg,nosargassum,nosargassum_48.jpg,nosargassum,0.0282181678199531,diferente,no,B · serie: playa con muelle largo (nosargassum)
+40,entrenamiento-entrenamiento,nosargassum_451.jpg,nosargassum,nosargassum_630.jpg,nosargassum,0.028582221419712,diferente,no,B · serie: playa con muelle largo (nosargassum)
+41,entrenamiento-entrenamiento,nosargassum_189.jpg,nosargassum,nosargassum_287.jpg,nosargassum,0.0287169596799359,diferente,no,B · serie: arena en primer plano (nosargassum)
+42,entrenamiento-prueba,nosargassum_265.jpg,nosargassum,nosargassum_72.jpg,nosargassum,0.0287878501003031,diferente,no,B · serie: playa con muelle largo (nosargassum)
+43,entrenamiento-entrenamiento,nosargassum_60.jpg,nosargassum,nosargassum_707.jpg,nosargassum,0.0289185457859763,diferente,no,B · otra toma del mismo lugar (manglar)
+44,entrenamiento-entrenamiento,nosargassum_70.jpg,nosargassum,nosargassum_889.jpg,nosargassum,0.0289942964085437,diferente,no,B · serie: playa con muelle largo (nosargassum)
+45,entrenamiento-entrenamiento,nosargassum_131.jpg,nosargassum,nosargassum_532.jpg,nosargassum,0.0291902336238938,diferente,no,B · serie: agua verde desde arriba (nosargassum)
+46,entrenamiento-prueba,sargassum_771.jpg,sargassum,sargassum_192.jpg,sargassum,0.0299205003207346,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+47,entrenamiento-prueba,nosargassum_265.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.0299514520465942,diferente,no,B · serie: playa con muelle largo (nosargassum)
+48,entrenamiento-entrenamiento,nosargassum_287.jpg,nosargassum,nosargassum_306.jpg,nosargassum,0.0299548424578462,diferente,no,B · serie: arena en primer plano (nosargassum)
+49,entrenamiento-prueba,nosargassum_180.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.030200588414761,diferente,no,B · serie: playa con muelle largo (nosargassum)
+50,entrenamiento-entrenamiento,nosargassum_180.jpg,nosargassum,nosargassum_265.jpg,nosargassum,0.0305238730228938,diferente,no,B · serie: playa con muelle largo (nosargassum)
+51,entrenamiento-prueba,sargassum_278.jpg,sargassum,sargassum_204.jpg,sargassum,0.0307149076216126,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+52,entrenamiento-prueba,sargassum_205.jpeg,sargassum,sargassum_187.jpeg,sargassum,0.0307569862689321,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+53,entrenamiento-prueba,sargassum_771.jpg,sargassum,sargassum_10.jpg,sargassum,0.0307741304972094,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+54,entrenamiento-prueba,nosargassum_532.jpg,nosargassum,nosargassum_108.jpg,nosargassum,0.0309171863682331,misma foto,sí,A · misma foto (agua verde desde arriba)
+55,entrenamiento-prueba,nosargassum_630.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.0309352549391651,diferente,no,B · serie: playa con muelle largo (nosargassum)
+56,entrenamiento-entrenamiento,sargassum_278.jpg,sargassum,sargassum_407.jpg,sargassum,0.0309545791948272,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+57,entrenamiento-prueba,nosargassum_716.jpg,nosargassum,nosargassum_156.jpg,nosargassum,0.0314593573017514,diferente,no,B · serie: puente/agua de noche (nosargassum)
+58,entrenamiento-prueba,nosargassum_180.jpg,nosargassum,nosargassum_72.jpg,nosargassum,0.0315096724605056,diferente,no,B · serie: playa con muelle largo (nosargassum)
+59,entrenamiento-prueba,nosargassum_418.jpg,nosargassum,nosargassum_117.jpg,nosargassum,0.031581176203063,diferente,no,B · serie: muelle / agua desde el muelle (nosargassum)
+60,entrenamiento-prueba,nosargassum_371.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.0316669427026853,diferente,no,B · serie: arena en primer plano (nosargassum)
+61,entrenamiento-entrenamiento,nosargassum_315.jpg,nosargassum,nosargassum_532.jpg,nosargassum,0.0317796090245564,misma foto,sí,A · misma foto (agua verde desde arriba)
+62,entrenamiento-entrenamiento,nosargassum_371.jpg,nosargassum,nosargassum_642.jpg,nosargassum,0.0318674582141669,diferente,no,B · serie: arena en primer plano (nosargassum)
+63,entrenamiento-entrenamiento,sargassum_278.jpg,sargassum,sargassum_481.jpg,sargassum,0.0319124618495836,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+64,entrenamiento-entrenamiento,nosargassum_58.jpg,nosargassum,nosargassum_781.jpg,nosargassum,0.0320423172901035,diferente,no,B · serie: agua somera con bañistas (nosargassum)
+65,entrenamiento-prueba,nosargassum_630.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.032219885501303,diferente,no,B · serie: playa con muelle largo (nosargassum)
+66,entrenamiento-entrenamiento,nosargassum_345.jpg,nosargassum,nosargassum_58.jpg,nosargassum,0.0325323658548802,diferente,no,B · serie: agua somera con bañistas (nosargassum)
+67,entrenamiento-entrenamiento,nosargassum_348.jpg,nosargassum,nosargassum_889.jpg,nosargassum,0.0327560993663027,diferente,no,B · serie: playa con muelle largo (nosargassum)
+68,entrenamiento-entrenamiento,nosargassum_122.jpg,nosargassum,nosargassum_642.jpg,nosargassum,0.0328664653432228,diferente,no,B · serie: arena en primer plano (nosargassum)
+69,entrenamiento-prueba,nosargassum_811.jpg,nosargassum,nosargassum_18.jpg,nosargassum,0.03291859864002,diferente,no,B · serie: muelle / agua desde el muelle (nosargassum)
+70,entrenamiento-prueba,sargassum_941.jpg,sargassum,sargassum_204.jpg,sargassum,0.0329632314114963,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+71,entrenamiento-entrenamiento,sargassum_407.jpg,sargassum,sargassum_898.jpg,sargassum,0.0330499297134762,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+72,entrenamiento-entrenamiento,nosargassum_122.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0331735046625934,diferente,no,B · serie: arena en primer plano (nosargassum)
+73,entrenamiento-prueba,nosargassum_617.jpg,nosargassum,nosargassum_109.jpg,nosargassum,0.0334028782143413,diferente,no,"Ráfaga: mismo encuadre, segundos de diferencia (se queda: no es la misma foto)"
+74,entrenamiento-entrenamiento,sargassum_771.jpg,sargassum,sargassum_841.jpg,sargassum,0.0334779676082322,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+75,entrenamiento-entrenamiento,sargassum_441.jpg,sargassum,sargassum_481.jpg,sargassum,0.0335042407111122,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+76,entrenamiento-prueba,nosargassum_371.jpg,nosargassum,nosargassum_212.jpg,nosargassum,0.033627623619279,diferente,no,B · serie: arena en primer plano (nosargassum)
+77,entrenamiento-prueba,nosargassum_884.jpg,nosargassum,nosargassum_1.jpg,nosargassum,0.0336318426465812,diferente,no,B · serie: arena en primer plano (nosargassum)
+78,entrenamiento-entrenamiento,nosargassum_180.jpg,nosargassum,nosargassum_630.jpg,nosargassum,0.033950913550761,diferente,no,B · serie: playa con muelle largo (nosargassum)
+79,entrenamiento-entrenamiento,nosargassum_398.jpg,nosargassum,nosargassum_515.jpg,nosargassum,0.0340380538453206,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+80,entrenamiento-entrenamiento,sargassum_339.jpg,sargassum,sargassum_620.jpg,sargassum,0.0342691665360609,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+81,entrenamiento-entrenamiento,nosargassum_287.jpg,nosargassum,nosargassum_371.jpg,nosargassum,0.0345080632910828,diferente,no,B · serie: arena en primer plano (nosargassum)
+82,entrenamiento-entrenamiento,sargassum_771.jpg,sargassum,sargassum_958.jpg,sargassum,0.0345240114994674,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+83,entrenamiento-entrenamiento,nosargassum_265.jpg,nosargassum,nosargassum_630.jpg,nosargassum,0.0345589432618957,diferente,no,B · serie: playa con muelle largo (nosargassum)
+84,entrenamiento-prueba,nosargassum_947.jpg,nosargassum,nosargassum_176.jpg,nosargassum,0.0345854599770647,diferente,no,"Ráfaga: mismo encuadre, segundos de diferencia (se queda: no es la misma foto)"
+85,entrenamiento-prueba,nosargassum_642.jpg,nosargassum,nosargassum_1.jpg,nosargassum,0.034640015869295,diferente,no,B · serie: arena en primer plano (nosargassum)
+86,entrenamiento-prueba,nosargassum_122.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.0346539222305401,diferente,no,B · serie: arena en primer plano (nosargassum)
+87,entrenamiento-prueba,sargassum_958.jpg,sargassum,sargassum_10.jpg,sargassum,0.0348022372208938,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+88,entrenamiento-prueba,sargassum_943.jpg,sargassum,sargassum_2.jpg,sargassum,0.0348794753598901,diferente,no,B · otra toma del mismo lugar
+89,entrenamiento-prueba,nosargassum_371.jpg,nosargassum,nosargassum_207.jpg,nosargassum,0.0349433392620889,diferente,no,B · serie: arena en primer plano (nosargassum)
+90,entrenamiento-prueba,nosargassum_808.jpg,nosargassum,nosargassum_156.jpg,nosargassum,0.0349968249718609,diferente,no,B · serie: puente/agua de noche (nosargassum)
+91,entrenamiento-prueba,nosargassum_348.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.035011623127324,diferente,no,B · serie: playa con muelle largo (nosargassum)
+92,entrenamiento-entrenamiento,sargassum_407.jpg,sargassum,sargassum_795.jpg,sargassum,0.0350130570223614,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+93,entrenamiento-entrenamiento,nosargassum_180.jpg,nosargassum,nosargassum_451.jpg,nosargassum,0.0350461964717643,diferente,no,B · serie: playa con muelle largo (nosargassum)
+94,entrenamiento-prueba,nosargassum_122.jpg,nosargassum,nosargassum_207.jpg,nosargassum,0.0352127702634038,diferente,no,B · serie: arena en primer plano (nosargassum)
+95,entrenamiento-entrenamiento,nosargassum_642.jpg,nosargassum,nosargassum_883.jpg,nosargassum,0.0352794989149218,diferente,no,B · serie: arena en primer plano (nosargassum)
+96,entrenamiento-prueba,sargassum_958.jpg,sargassum,sargassum_228.jpg,sargassum,0.0352918423724389,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+97,entrenamiento-prueba,sargassum_771.jpg,sargassum,sargassum_228.jpg,sargassum,0.0354756715119371,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+98,entrenamiento-entrenamiento,nosargassum_883.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0354814109893655,diferente,no,B · serie: arena en primer plano (nosargassum)
+99,entrenamiento-prueba,nosargassum_883.jpg,nosargassum,nosargassum_212.jpg,nosargassum,0.0357053031175978,diferente,no,B · serie: arena en primer plano (nosargassum)
+100,entrenamiento-entrenamiento,sargassum_441.jpg,sargassum,sargassum_898.jpg,sargassum,0.0357374099386816,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+101,entrenamiento-prueba,nosargassum_348.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0358680893169055,diferente,no,B · serie: playa con muelle largo (nosargassum)
+102,entrenamiento-entrenamiento,sargassum_278.jpg,sargassum,sargassum_898.jpg,sargassum,0.0359563692479394,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+103,entrenamiento-entrenamiento,sargassum_272.jpg,sargassum,sargassum_87.jpg,sargassum,0.035976064085989,misma foto,sí,"A · misma foto (copia, otro tamaño/compresión/recorte)"
+104,entrenamiento-entrenamiento,nosargassum_522.jpg,nosargassum,nosargassum_915.jpg,nosargassum,0.036084482134081,diferente,no,B · serie: arena en primer plano (nosargassum)
+105,entrenamiento-prueba,nosargassum_889.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0361062111141675,diferente,no,B · serie: playa con muelle largo (nosargassum)
+106,entrenamiento-prueba,nosargassum_738.jpg,nosargassum,nosargassum_155.jpg,nosargassum,0.0362751844230699,diferente,no,B · serie: puente/agua de noche (nosargassum)
+107,entrenamiento-entrenamiento,sargassum_407.jpg,sargassum,sargassum_441.jpg,sargassum,0.0362767260070847,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+108,entrenamiento-prueba,nosargassum_451.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.036479271096053,diferente,no,B · serie: playa con muelle largo (nosargassum)
+109,entrenamiento-prueba,nosargassum_661.jpg,nosargassum,nosargassum_44.jpg,nosargassum,0.0365697574638878,diferente,no,B · otra toma del mismo lugar
+110,entrenamiento-prueba,nosargassum_70.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.0366121397504163,diferente,no,B · serie: playa con muelle largo (nosargassum)
+111,entrenamiento-prueba,nosargassum_808.jpg,nosargassum,nosargassum_155.jpg,nosargassum,0.0366500717720258,diferente,no,B · serie: puente/agua de noche (nosargassum)
+112,entrenamiento-entrenamiento,nosargassum_522.jpg,nosargassum,nosargassum_768.jpg,nosargassum,0.0367354793415919,diferente,no,B · serie: arena en primer plano (nosargassum)
+113,entrenamiento-prueba,nosargassum_451.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0367524965565424,diferente,no,B · serie: playa con muelle largo (nosargassum)
+114,entrenamiento-prueba,nosargassum_883.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.0367915953348904,diferente,no,B · serie: arena en primer plano (nosargassum)
+115,entrenamiento-prueba,nosargassum_140.jpg,nosargassum,nosargassum_156.jpg,nosargassum,0.0368351187359196,diferente,no,B · serie: puente/agua de noche (nosargassum)
+116,entrenamiento-entrenamiento,nosargassum_287.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0371148900472043,diferente,no,B · serie: arena en primer plano (nosargassum)
+117,entrenamiento-entrenamiento,nosargassum_180.jpg,nosargassum,nosargassum_70.jpg,nosargassum,0.0371717337957259,diferente,no,B · serie: playa con muelle largo (nosargassum)
+118,entrenamiento-entrenamiento,nosargassum_189.jpg,nosargassum,nosargassum_306.jpg,nosargassum,0.0371720120161931,diferente,no,B · serie: arena en primer plano (nosargassum)
+119,entrenamiento-entrenamiento,sargassum_771.jpg,sargassum,sargassum_941.jpg,sargassum,0.0372908392730612,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+120,entrenamiento-prueba,sargassum_140.jpg,sargassum,sargassum_10.jpg,sargassum,0.0373359539803785,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+121,entrenamiento-prueba,nosargassum_265.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0373798115236276,diferente,no,B · serie: playa con muelle largo (nosargassum)
+122,entrenamiento-prueba,sargassum_841.jpg,sargassum,sargassum_192.jpg,sargassum,0.0377089656181402,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+123,entrenamiento-entrenamiento,nosargassum_186.jpg,nosargassum,nosargassum_371.jpg,nosargassum,0.0378090168862251,diferente,no,B · serie: arena en primer plano (nosargassum)
+124,entrenamiento-entrenamiento,nosargassum_267.jpg,nosargassum,nosargassum_664.jpg,nosargassum,0.0378515882669461,diferente,no,B · serie: agua somera con bañistas (nosargassum)
+125,entrenamiento-entrenamiento,sargassum_140.jpg,sargassum,sargassum_808.jpg,sargassum,0.0378624368103937,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+126,entrenamiento-prueba,nosargassum_131.jpg,nosargassum,nosargassum_108.jpg,nosargassum,0.0379436034494959,diferente,no,B · serie: agua verde desde arriba (nosargassum)
+127,entrenamiento-entrenamiento,nosargassum_137.jpg,nosargassum,nosargassum_642.jpg,nosargassum,0.0380114123498646,diferente,no,B · serie: arena en primer plano (nosargassum)
+128,entrenamiento-entrenamiento,nosargassum_257.jpg,nosargassum,nosargassum_371.jpg,nosargassum,0.0380493784810972,diferente,no,B · serie: arena en primer plano (nosargassum)
+129,entrenamiento-prueba,nosargassum_884.jpg,nosargassum,nosargassum_212.jpg,nosargassum,0.0381780613790543,diferente,no,B · serie: arena en primer plano (nosargassum)
+130,entrenamiento-prueba,sargassum_679.jpg,sargassum,sargassum_228.jpg,sargassum,0.0381866075825523,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+131,entrenamiento-prueba,nosargassum_180.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0382017742291352,diferente,no,B · serie: playa con muelle largo (nosargassum)
+132,entrenamiento-entrenamiento,nosargassum_265.jpg,nosargassum,nosargassum_451.jpg,nosargassum,0.0382789098032031,diferente,no,B · serie: playa con muelle largo (nosargassum)
+133,entrenamiento-prueba,sargassum_21.jpg,sargassum,sargassum_228.jpg,sargassum,0.0386390939539089,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+134,entrenamiento-entrenamiento,nosargassum_267.jpg,nosargassum,nosargassum_607.jpg,nosargassum,0.0390201886941432,diferente,no,B · serie: agua somera con bañistas (nosargassum)
+135,entrenamiento-entrenamiento,nosargassum_348.jpg,nosargassum,nosargassum_70.jpg,nosargassum,0.0390690264249425,diferente,no,B · serie: playa con muelle largo (nosargassum)
+136,entrenamiento-prueba,nosargassum_70.jpg,nosargassum,nosargassum_64.jpg,nosargassum,0.0392002041062797,diferente,no,B · serie: playa con muelle largo (nosargassum)
+137,entrenamiento-prueba,nosargassum_26.jpg,nosargassum,nosargassum_117.jpg,nosargassum,0.0392151651992244,diferente,no,B · serie: muelle / agua desde el muelle (nosargassum)
+138,entrenamiento-entrenamiento,nosargassum_257.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0392620317812143,diferente,no,B · serie: arena en primer plano (nosargassum)
+139,entrenamiento-entrenamiento,nosargassum_186.jpg,nosargassum,nosargassum_884.jpg,nosargassum,0.0393951915795631,diferente,no,B · serie: arena en primer plano (nosargassum)
+140,entrenamiento-prueba,sargassum_16.jpg,sargassum,sargassum_10.jpg,sargassum,0.0394083767829861,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+141,entrenamiento-prueba,nosargassum_889.jpg,nosargassum,nosargassum_139.jpg,nosargassum,0.0394557338431144,diferente,no,B · serie: playa con muelle largo (nosargassum)
+142,entrenamiento-entrenamiento,sargassum_476.jpg,sargassum,sargassum_575.jpg,sargassum,0.0394943992978148,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+143,entrenamiento-entrenamiento,nosargassum_414.jpg,nosargassum,nosargassum_671.jpg,nosargassum,0.0395880470806382,diferente,no,"Ráfaga: mismo encuadre, segundos de diferencia (se queda: no es la misma foto)"
+144,entrenamiento-entrenamiento,nosargassum_329.jpg,nosargassum,nosargassum_70.jpg,nosargassum,0.0396028334717525,diferente,no,B · serie: playa con muelle largo (nosargassum)
+145,entrenamiento-entrenamiento,nosargassum_142.jpg,nosargassum,nosargassum_642.jpg,nosargassum,0.0396801375548542,diferente,no,B · serie: arena en primer plano (nosargassum)
+146,entrenamiento-entrenamiento,nosargassum_225.jpg,nosargassum,nosargassum_883.jpg,nosargassum,0.0397093935934807,diferente,no,B · serie: arena en primer plano (nosargassum)
+147,entrenamiento-entrenamiento,nosargassum_371.jpg,nosargassum,nosargassum_883.jpg,nosargassum,0.0398607991498599,diferente,no,B · serie: arena en primer plano (nosargassum)
+148,entrenamiento-prueba,sargassum_441.jpg,sargassum,nosargassum_156.jpg,nosargassum,0.0399017808001243,diferente,no,"C · ESPECIAL: clases distintas, solo coinciden en lo oscuro (noche)"
+149,entrenamiento-entrenamiento,nosargassum_26.jpg,nosargassum,nosargassum_936.jpg,nosargassum,0.0400229433928943,diferente,no,B · serie: muelle / agua desde el muelle (nosargassum)
+150,entrenamiento-entrenamiento,nosargassum_140.jpg,nosargassum,sargassum_441.jpg,sargassum,0.0400726178517432,diferente,no,"C · ESPECIAL: clases distintas, solo coinciden en lo oscuro (noche)"
+151,entrenamiento-prueba,nosargassum_180.jpg,nosargassum,nosargassum_48.jpg,nosargassum,0.0401237857976565,diferente,no,B · serie: playa con muelle largo (nosargassum)
+152,entrenamiento-entrenamiento,sargassum_407.jpg,sargassum,sargassum_575.jpg,sargassum,0.0401904405664822,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+153,entrenamiento-entrenamiento,nosargassum_522.jpg,nosargassum,nosargassum_729.jpg,nosargassum,0.0402176335408836,diferente,no,B · serie: arena en primer plano (nosargassum)
+154,entrenamiento-entrenamiento,sargassum_575.jpg,sargassum,sargassum_898.jpg,sargassum,0.040263498449002,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+155,entrenamiento-prueba,sargassum_278.jpg,sargassum,sargassum_10.jpg,sargassum,0.0403678853033912,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+156,entrenamiento-prueba,sargassum_958.jpg,sargassum,sargassum_192.jpg,sargassum,0.0404363819270658,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+157,entrenamiento-prueba,sargassum_481.jpg,sargassum,sargassum_204.jpg,sargassum,0.0405114185008166,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+158,entrenamiento-entrenamiento,nosargassum_348.jpg,nosargassum,nosargassum_630.jpg,nosargassum,0.0405359164256232,diferente,no,B · serie: playa con muelle largo (nosargassum)
+159,entrenamiento-prueba,nosargassum_642.jpg,nosargassum,nosargassum_212.jpg,nosargassum,0.0405450278043148,diferente,no,B · serie: arena en primer plano (nosargassum)
+160,entrenamiento-prueba,nosargassum_396.jpg,nosargassum,sargassum_192.jpg,sargassum,0.0406841187761422,diferente,no,"C · ESPECIAL: clases distintas, solo coinciden en lo oscuro (noche)"
+161,entrenamiento-entrenamiento,sargassum_494.jpg,sargassum,sargassum_73.jpg,sargassum,0.040820701871776,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+162,entrenamiento-prueba,nosargassum_287.jpg,nosargassum,nosargassum_89.jpg,nosargassum,0.040931536626423,diferente,no,B · serie: arena en primer plano (nosargassum)
+163,entrenamiento-entrenamiento,sargassum_679.jpg,sargassum,sargassum_771.jpg,sargassum,0.0409433093210667,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+164,entrenamiento-entrenamiento,nosargassum_595.jpg,nosargassum,nosargassum_70.jpg,nosargassum,0.040958028202958,diferente,no,B · serie: playa con muelle largo (nosargassum)
+165,entrenamiento-prueba,sargassum_441.jpg,sargassum,nosargassum_155.jpg,nosargassum,0.0409593998941999,diferente,no,"C · ESPECIAL: clases distintas, solo coinciden en lo oscuro (noche)"
+166,entrenamiento-entrenamiento,sargassum_240.jpg,sargassum,sargassum_476.jpg,sargassum,0.0410996400362672,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+167,entrenamiento-prueba,sargassum_590.jpg,sargassum,sargassum_228.jpg,sargassum,0.0411434464882939,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+168,entrenamiento-entrenamiento,nosargassum_486.jpg,nosargassum,nosargassum_536.jpg,nosargassum,0.0411620320991061,diferente,no,B · otra toma del mismo lugar
+169,entrenamiento-entrenamiento,nosargassum_716.jpg,nosargassum,nosargassum_808.jpg,nosargassum,0.0411734665308806,diferente,no,B · serie: puente/agua de noche (nosargassum)
+170,entrenamiento-prueba,sargassum_934.jpg,sargassum,sargassum_10.jpg,sargassum,0.0411885564478355,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+171,entrenamiento-prueba,nosargassum_287.jpg,nosargassum,nosargassum_212.jpg,nosargassum,0.041316679061091,diferente,no,B · serie: arena en primer plano (nosargassum)
+172,entrenamiento-entrenamiento,nosargassum_521.jpg,nosargassum,nosargassum_808.jpg,nosargassum,0.0415170476507068,diferente,no,"Ráfaga: mismo encuadre, segundos de diferencia (se queda: no es la misma foto)"
+173,entrenamiento-entrenamiento,sargassum_575.jpg,sargassum,sargassum_795.jpg,sargassum,0.0415787723998744,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+174,entrenamiento-entrenamiento,sargassum_442.jpg,sargassum,sargassum_755.jpg,sargassum,0.0416055864666631,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+175,entrenamiento-prueba,sargassum_847.jpg,sargassum,sargassum_15.png,sargassum,0.0417298781233631,misma foto,sí,A · misma foto con color/contraste editado y recortada
+176,entrenamiento-entrenamiento,nosargassum_613.jpg,nosargassum,nosargassum_99.jpg,nosargassum,0.0417415685406683,diferente,no,B · serie: playa con muelle largo (nosargassum)
+177,entrenamiento-entrenamiento,sargassum_273.jpg,sargassum,sargassum_898.jpg,sargassum,0.0417745437133336,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+178,entrenamiento-entrenamiento,sargassum_273.jpg,sargassum,sargassum_407.jpg,sargassum,0.0417784055812879,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)
+179,entrenamiento-entrenamiento,nosargassum_180.jpg,nosargassum,nosargassum_889.jpg,nosargassum,0.0418388832949949,diferente,no,B · serie: playa con muelle largo (nosargassum)
+180,entrenamiento-prueba,sargassum_675.jpg,sargassum,sargassum_228.jpg,sargassum,0.0419597718687345,diferente,no,B · serie: caminata nocturna con lámpara (sargassum)

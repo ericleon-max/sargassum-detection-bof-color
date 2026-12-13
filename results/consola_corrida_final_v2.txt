@@ -1,0 +1,972 @@
+==== Inicio: memoria limpia y semilla rng(42) fijada (07:09:30) ====
+
+>>>> Sección 1-2: corriendo... (07:11:12)
+Entrenamiento (dataset/train) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     960 
+    sargassum       960 
+
+Prueba (dataset/validation) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     240 
+    sargassum       240 
+
+Entrenamiento: 1920 fotos · Prueba: 480 fotos
+Fotos de train que también están en validation: 24
+Copias repetidas dentro de train: 23
+Fotos repetidas dentro de validation: 0
+Entrenamiento sin repetidas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     935 
+    sargassum       938 
+
+==== Sección 1-2 TERMINADA en 7 s (07:11:19) ====
+
+
+>>>> Sección 2A: corriendo... (07:11:31)
+Miniaturas calculadas en 45 s
+   distancia <= 0.01: 21 parejas
+   distancia <= 0.02: 25 parejas
+   distancia <= 0.03: 48 parejas
+   distancia <= 0.04: 148 parejas
+   distancia <= 0.05: 484 parejas
+   distancia <= 0.06: 1205 parejas
+Hay 1205 parejas; se revisan las 180 más parecidas (distancia <= 0.0420)
+Parejas candidatas a revisar: 180 · entrenamiento-prueba: 83 · entrenamiento-entrenamiento: 97 · etiqueta distinta: 5
+Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _15.png
+Imágenes casi vacías (desviación < 0.03): 2 · en train: 2 · en prueba: 0
+==== Sección 2A TERMINADA en 151 s (07:14:02) ====
+
+
+>>>> Sección 2B: corriendo... (07:15:14)
+Imágenes inválidas que se quitan · train: 2 · prueba: 0
+Copias de la revisión SURF que se quitan de train: 19
+Parejas candidatas: 180 · confirmadas como la misma foto: 32 · descartadas en la revisión: 148
+  confirmadas entrenamiento-prueba: 13 (fotos de prueba distintas: 12)
+  confirmadas entrenamiento-entrenamiento: 19
+  confirmadas con etiqueta distinta: 0
+  fotos que se quitan de train: 51 (casi duplicadas: 30 · revisión SURF: 19 · inválidas: 2)
+Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     926 
+    sargassum       896 
+
+==== Sección 2B TERMINADA en 1 s (07:15:15) ====
+
+
+>>>> Sección 3: corriendo... (07:15:24)
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Selecting feature point locations using the Detector method.
+* Extracting SURF features from the selected feature point locations.
+** <a href="matlab:doc('detectSURFFeatures')">detectSURFFeatures</a> is used to detect key points for feature extraction.
+
+* Extracting features from 1822 images...done. Extracted 611482 features.
+
+* Keeping 80 percent of the strongest features from each category.
+
+* Balancing the number of features across all image categories to improve clustering.
+** Image category 1 has the least number of strongest features: 144981.
+** Using the strongest 144981 features from each of the other image categories.
+
+* Creating a 200 word visual vocabulary.
+* Number of levels: 1
+* Branching factor: 200
+* Number of clustering steps: 1
+
+* [Step 1/1] Clustering vocabulary level 1.
+* Number of features          : 289962
+* Number of clusters          : 200
+* Initializing cluster centers...1.00%1.50%2.00%2.50%3.00%3.50%4.00%4.50%5.00%5.50%6.00%6.50%7.00%7.50%8.00%8.50%9.00%9.50%10.00%10.50%11.00%11.50%12.00%12.50%13.00%13.50%14.00%14.50%15.00%15.50%16.00%16.50%17.00%17.50%18.00%18.50%19.00%19.50%20.00%20.50%21.00%21.50%22.00%22.50%23.00%23.50%24.00%24.50%25.00%25.50%26.00%26.50%27.00%27.50%28.00%28.50%29.00%29.50%30.00%30.50%31.00%31.50%32.00%32.50%33.00%33.50%34.00%34.50%35.00%35.50%36.00%36.50%37.00%37.50%38.00%38.50%39.00%39.50%40.00%40.50%41.00%41.50%42.00%42.50%43.00%43.50%44.00%44.50%45.00%45.50%46.00%46.50%47.00%47.50%48.00%48.50%49.00%49.50%50.00%50.50%51.00%51.50%52.00%52.50%53.00%53.50%54.00%54.50%55.00%55.50%56.00%56.50%57.00%57.50%58.00%58.50%59.00%59.50%60.00%60.50%61.00%61.50%62.00%62.50%63.00%63.50%64.00%64.50%65.00%65.50%66.00%66.50%67.00%67.50%68.00%68.50%69.00%69.50%70.00%70.50%71.00%71.50%72.00%72.50%73.00%73.50%74.00%74.50%75.00%75.50%76.00%76.50%77.00%77.50%78.00%78.50%79.00%79.50%80.00%80.50%81.00%81.50%82.00%82.50%83.00%83.50%84.00%84.50%85.00%85.50%86.00%86.50%87.00%87.50%88.00%88.50%89.00%89.50%90.00%90.50%91.00%91.50%92.00%92.50%93.00%93.50%94.00%94.50%95.00%95.50%96.00%96.50%97.00%97.50%98.00%98.50%99.00%99.50%100.00%.
+* Clustering...completed 0/100 iterations completed 1/100 iterations (~0.63 seconds/iteration)completed 2/100 iterations (~0.60 seconds/iteration)completed 3/100 iterations (~0.63 seconds/iteration)completed 4/100 iterations (~0.59 seconds/iteration)completed 5/100 iterations (~0.64 seconds/iteration)completed 6/100 iterations (~0.69 seconds/iteration)completed 7/100 iterations (~1.02 seconds/iteration)completed 8/100 iterations (~1.01 seconds/iteration)completed 9/100 iterations (~1.06 seconds/iteration)completed 10/100 iterations (~1.06 seconds/iteration)completed 11/100 iterations (~1.02 seconds/iteration)completed 12/100 iterations (~1.01 seconds/iteration)completed 13/100 iterations (~1.01 seconds/iteration)completed 14/100 iterations (~1.10 seconds/iteration)completed 15/100 iterations (~1.06 seconds/iteration)completed 16/100 iterations (~1.01 seconds/iteration)...converged in 16 iterations.
+
+* Finished creating Bag-Of-Features
+
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 1822 images...done.
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 480 images...done.
+Características extraídas en 237 s
+==== Sección 3 TERMINADA en 237 s (07:19:22) ====
+
+
+>>>> Sección 4: corriendo... (07:30:04)
+==== Sección 4 TERMINADA en 0 s (07:30:04) ====
+
+
+>>>> Sección 5B: corriendo... (07:30:11)
+Regresión logística  F1 = 0.745 ± 0.014 · exactitud = 0.739
+SVM (RBF)            F1 = 0.785 ± 0.009 · exactitud = 0.791
+k-NN                 F1 = 0.767 ± 0.012 · exactitud = 0.740
+Random Forest        F1 = 0.757 ± 0.020 · exactitud = 0.756
+Red neuronal (MLP)   F1 = 0.745 ± 0.012 · exactitud = 0.748
+         <strong>clasificador</strong>          <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>
+    <strong>_______________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>
+
+    {'Regresión logística'}    0.74467      0.014143        0.73875    
+    {'SVM (RBF)'          }    0.78516     0.0086807        0.79089    
+    {'k-NN'               }    0.76686      0.011628         0.7404    
+    {'Random Forest'      }    0.75666      0.019682        0.75579    
+    {'Red neuronal (MLP)' }     0.7455      0.011987        0.74754    
+
+==== Sección 5B TERMINADA en 18 s (07:30:29) ====
+
+
+>>>> Sección 5C: corriendo... (07:30:50)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.745 ± 0.016
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.751 ± 0.012
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.737 ± 0.029
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.743 ± 0.021
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.743 ± 0.014
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.000 ± 0.000
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.644 ± 0.026
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.744 ± 0.024
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.732 ± 0.013
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.734 ± 0.011
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.574 ± 0.036
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.771 ± 0.010
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.778 ± 0.013
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.760 ± 0.014
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.787 ± 0.009
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.603 ± 0.031
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.778 ± 0.011
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.781 ± 0.010
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.777 ± 0.021
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.786 ± 0.012
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.603 ± 0.031
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.778 ± 0.011
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.782 ± 0.011
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.767 ± 0.023
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.785 ± 0.012
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.760 ± 0.008
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.771 ± 0.012
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.766 ± 0.010
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.774 ± 0.012
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.767 ± 0.012
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.767 ± 0.016
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.765 ± 0.019
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.773 ± 0.015
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.762 ± 0.029
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.783 ± 0.019
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.760 ± 0.026
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.773 ± 0.019
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.764 ± 0.012
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.765 ± 0.015
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.771 ± 0.016
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.760 ± 0.020
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.761 ± 0.015
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.766 ± 0.015
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.751 ± 0.010
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.761 ± 0.008
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.760 ± 0.019
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.750 ± 0.021
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.769 ± 0.027
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.774 ± 0.020
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.749 ± 0.018
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.780 ± 0.020
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.781 ± 0.027
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.754 ± 0.022
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.789 ± 0.024
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.790 ± 0.028
+Elapsed time is 339.001223 seconds.
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>    <strong>F1_sin_ajuste</strong>     <strong>mejora</strong>  
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>_____________</strong>    <strong>_________</strong>
+
+    {'Regresión logística'}    {'Lambda = 1e-05'                     }    0.75143      0.012147        0.74644           0.74467       0.0067532
+    {'SVM (RBF)'          }    {'C = 1 · escala = auto'              }    0.78653     0.0090514        0.79199           0.78516        0.001364
+    {'k-NN'               }    {'k = 15 · cosine'                    }    0.78336      0.019399        0.77444           0.76686        0.016501
+    {'Random Forest'      }    {'hoja = 1 · variables = all'         }    0.77148      0.015827        0.77335           0.75666         0.01482
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}    0.78966      0.028201        0.79035            0.7455        0.044162
+
+==== Sección 5C TERMINADA en 340 s (07:36:30) ====
+
+
+>>>> Sección 6: corriendo... (07:50:13)
+
+Mejor en validación cruzada: Red neuronal (MLP)
+Hiperparámetros: capas = [128   64] · Lambda = 0.001
+Prueba (480 fotos): exactitud = 0.787 · precisión = 0.772 · sensibilidad = 0.817 · F1 = 0.794
+VP = 196 · VN = 182 · FP = 58 · FN = 44
+==== Sección 6 TERMINADA en 8 s (07:50:21) ====
+
+
+>>>> Sección 7: corriendo... (07:54:05)
+Errores en prueba: 102 de 480 · FP = 58 · FN = 44
+==== Sección 7 TERMINADA en 2 s (07:54:07) ====
+
+
+>>>> Sección 8: corriendo... (07:54:19)
+  color: 250 de 1822 fotos
+  color: 500 de 1822 fotos
+  color: 750 de 1822 fotos
+  color: 1000 de 1822 fotos
+  color: 1250 de 1822 fotos
+  color: 1500 de 1822 fotos
+  color: 1750 de 1822 fotos
+  color: 250 de 480 fotos
+Elapsed time is 50.948347 seconds.
+Características por foto: 200 (SURF) + 48 (color) = 248
+==== Sección 8 TERMINADA en 51 s (07:55:11) ====
+
+
+>>>> Sección 9: corriendo... (07:56:52)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.803 ± 0.009
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.791 ± 0.015
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.810 ± 0.011
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.801 ± 0.013
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.798 ± 0.014
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.000 ± 0.000
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.614 ± 0.036
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.802 ± 0.009
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.795 ± 0.010
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.790 ± 0.016
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.314 ± 0.033
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.836 ± 0.024
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.878 ± 0.010
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.847 ± 0.006
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.884 ± 0.009
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.408 ± 0.030
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.852 ± 0.023
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.879 ± 0.015
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.862 ± 0.016
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.883 ± 0.011
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.408 ± 0.030
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.852 ± 0.023
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.879 ± 0.015
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.859 ± 0.020
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.883 ± 0.012
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.820 ± 0.016
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.851 ± 0.010
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.811 ± 0.016
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.853 ± 0.016
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.810 ± 0.016
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.852 ± 0.017
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.809 ± 0.014
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.845 ± 0.013
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.806 ± 0.014
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.847 ± 0.013
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.805 ± 0.014
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.835 ± 0.015
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.885 ± 0.011
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.894 ± 0.017
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.880 ± 0.013
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.889 ± 0.009
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.892 ± 0.017
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.881 ± 0.018
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.878 ± 0.011
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.889 ± 0.014
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.878 ± 0.020
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.847 ± 0.011
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.868 ± 0.015
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.873 ± 0.013
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.853 ± 0.017
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.879 ± 0.017
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.876 ± 0.012
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.856 ± 0.013
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.873 ± 0.016
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.879 ± 0.012
+Elapsed time is 416.061292 seconds.
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>    <strong>F1_gris</strong>     <strong>mejora</strong> 
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>_______</strong>    <strong>________</strong>
+
+    {'Regresión logística'}    {'Lambda = 0.0001'                    }    0.80982      0.010948         0.8057        0.75143    0.058389
+    {'SVM (RBF)'          }    {'C = 1 · escala = auto'              }    0.88366     0.0090693        0.88859        0.78653    0.097134
+    {'k-NN'               }    {'k = 5 · cosine'                     }     0.8526      0.016261        0.85017        0.78336    0.069238
+    {'Random Forest'      }    {'hoja = 1 · variables = 50'          }    0.89405       0.01684        0.89518        0.77148     0.12257
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}     0.8793      0.011526        0.88035        0.78966    0.089642
+
+[ 1/5] Regresión logística  5B (sólo color)                    F1 = 0.810 ± 0.017
+[ 2/5] SVM (RBF)            5B (sólo color)                    F1 = 0.862 ± 0.027
+[ 3/5] k-NN                 5B (sólo color)                    F1 = 0.860 ± 0.020
+[ 4/5] Random Forest        5B (sólo color)                    F1 = 0.890 ± 0.021
+[ 5/5] Red neuronal (MLP)   5B (sólo color)                    F1 = 0.864 ± 0.012
+         <strong>clasificador</strong>          <strong>F1_media</strong>     <strong>F1_DE</strong>      <strong>exactitud_media</strong>
+    <strong>_______________________</strong>    <strong>________</strong>    <strong>________</strong>    <strong>_______________</strong>
+
+    {'Regresión logística'}    0.81017     0.017156        0.81228    
+    {'SVM (RBF)'          }    0.86237     0.026779        0.87102    
+    {'k-NN'               }    0.85989     0.020476        0.85729    
+    {'Random Forest'      }    0.89038     0.020842        0.89243    
+    {'Red neuronal (MLP)' }    0.86434     0.011973        0.86553    
+
+==== Sección 9 TERMINADA en 432 s (08:04:05) ====
+
+
+
+
+>>>> Sección 10: corriendo... (08:04:39)
+
+Experimento 2 · mejor en validación cruzada: Random Forest (hoja = 1 · variables = 50)
+Prueba (480 fotos): exactitud = 0.869 · precisión = 0.877 · sensibilidad = 0.858 · F1 = 0.867
+VP = 206 · VN = 211 · FP = 29 · FN = 34
+        <strong>experimento</strong>             <strong>clasificador</strong>                       <strong>combinacion</strong>                  <strong>num_caracteristicas</strong>     <strong>F1_VC</strong>     <strong>F1_prueba</strong>    <strong>exactitud_prueba</strong>    <strong>precision_prueba</strong>    <strong>sensibilidad_prueba</strong>    <strong>FP</strong>    <strong>FN</strong>
+    <strong>___________________</strong>    <strong>______________________</strong>    <strong>_______________________________________</strong>    <strong>___________________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________________</strong>    <strong>________________</strong>    <strong>___________________</strong>    <strong>__</strong>    <strong>__</strong>
+
+    {'1: SURF en gris'}    {'Red neuronal (MLP)'}    {'capas = [128   64] · Lambda = 0.001'}            200            0.78966     0.79352          0.7875             0.77165               0.81667          58    44
+    {'2: SURF + color'}    {'Random Forest'     }    {'hoja = 1 · variables = 50'          }            248            0.89405     0.86737         0.86875              0.8766               0.85833          29    34
+
+Errores: gris = 102 · color = 63 · corregidos por el color = 70 · errores nuevos = 31 · siguen mal = 32
+==== Sección 10 TERMINADA en 8 s (08:04:47) ====
+
+
+>>>> Sección 11: corriendo... (08:13:05)
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 112 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_LONG.] 
+[Warning: Division by zero when processing ExposureIndex.  The value has been set to NaN.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_LONG.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_SLONG.] 
+[Warning: The datatype for tag ResolutionUnit should be TIFF_SHORT instead of TIFF_SLONG.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing ExposureIndex.  The value has been set to NaN.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+       <strong>particion</strong>           <strong>clase</strong>        <strong>GroupCount</strong>    <strong>median_megapixeles</strong>    <strong>min_megapixeles</strong>    <strong>max_megapixeles</strong>    <strong>median_kB</strong>    <strong>min_kB</strong>    <strong>max_kB</strong>
+    <strong>_______________</strong>    <strong>_____________</strong>    <strong>__________</strong>    <strong>__________________</strong>    <strong>_______________</strong>    <strong>_______________</strong>    <strong>_________</strong>    <strong>______</strong>    <strong>______</strong>
+
+    "entrenamiento"    "nosargassum"       926                0.12              0.07332            17.916          20.975      4.3643    5725.6
+    "entrenamiento"    "sargassum"         896              0.2132             0.050508                24          40.661      9.8223    5354.7
+    "prueba"           "nosargassum"       240              0.2132             0.050246            22.377          24.635      4.6699    5406.4
+    "prueba"           "sargassum"         240              0.2132              0.09614            22.737          38.531      11.993    5138.2
+
+    <strong>formato</strong>    <strong>tipo_color</strong>     <strong>GroupCount</strong>    <strong>Percent</strong>
+    <strong>_______</strong>    <strong>___________</strong>    <strong>__________</strong>    <strong>_______</strong>
+
+     "jpg"     "CMYK"               1       0.04344
+     "jpg"     "truecolor"       2280        99.044
+     "png"     "indexed"            6       0.26064
+     "png"     "truecolor"         15       0.65161
+
+       <strong>tipo</strong>        <strong>GroupCount</strong>    <strong>mean_c_media_R</strong>    <strong>std_c_media_R</strong>    <strong>mean_c_media_G</strong>    <strong>std_c_media_G</strong>    <strong>mean_c_media_B</strong>    <strong>std_c_media_B</strong>    <strong>mean_c_media_H</strong>    <strong>std_c_media_H</strong>    <strong>mean_c_media_S</strong>    <strong>std_c_media_S</strong>    <strong>mean_c_media_V</strong>    <strong>std_c_media_V</strong>
+    <strong>___________</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>
+
+    nosargassum       926           0.46908           0.11821          0.52031           0.10493          0.52627           0.12092          0.38567           0.10813          0.25456           0.15753          0.56839           0.11742   
+    sargassum         896            0.4763           0.14393          0.46929           0.13846          0.45689           0.15049          0.31144            0.1036          0.28539           0.11039           0.5342           0.15828   
+
+Histogramas SURF: 51.7% de las 200 casillas valen 0 (en promedio por foto)
+[Warning: Some points in data have small relative magnitudes, making them effectively zero. Cosine metric may not
+be appropriate for these points.] 
+[Warning: Some points have small relative magnitudes, making them effectively zero. Cosine metric may not be
+appropriate for these points.] 
+Distancia < 0.02 · fotos de prueba con "gemela" en entrenamiento: 0 · fotos de entrenamiento con "gemela" en entrenamiento: 0
+Distancia < 0.05 · fotos de prueba con "gemela" en entrenamiento: 1 · fotos de entrenamiento con "gemela" en entrenamiento: 5
+Distancia < 0.10 · fotos de prueba con "gemela" en entrenamiento: 5 · fotos de entrenamiento con "gemela" en entrenamiento: 39
+==== Sección 11 TERMINADA en 17 s (08:13:22) ====
+
+
+>>>> Sección 11B: corriendo... (08:30:35)
+[Warning: Some points in data have small relative magnitudes, making them effectively zero. Cosine metric may not
+be appropriate for these points.] 
+[Warning: Some points have small relative magnitudes, making them effectively zero. Cosine metric may not be
+appropriate for these points.] 
+Parejas SURF ya revisadas como distintas (no se muestran): 35
+Parejas SURF NUEVAS a revisar (coseno < 0.10): 14 · entrenamiento-prueba: 1 · entrenamiento-entrenamiento: 13
+Figuras guardadas: F0_revision_surf_01 a _02.png
+==== Sección 11B TERMINADA en 8 s (08:30:43) ====
+
+diary off
+
+>>>> Sección 13: corriendo... (08:42:15)
+==== Sección 13 TERMINADA en 15 s (08:42:30) ====
+
+
+>>>> Sección 14: corriendo... (08:42:40)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.857 ± 0.007
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.851 ± 0.014
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.827 ± 0.015
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.806 ± 0.020
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.779 ± 0.024
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.811 ± 0.031
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.833 ± 0.020
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.815 ± 0.015
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.807 ± 0.013
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.782 ± 0.029
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.871 ± 0.026
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.869 ± 0.025
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.846 ± 0.027
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.824 ± 0.022
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.865 ± 0.027
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.876 ± 0.023
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.879 ± 0.021
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.869 ± 0.023
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.845 ± 0.021
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.862 ± 0.027
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.860 ± 0.016
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.879 ± 0.015
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.885 ± 0.021
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.869 ± 0.017
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.858 ± 0.023
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.861 ± 0.013
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.854 ± 0.022
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.858 ± 0.022
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.852 ± 0.027
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.860 ± 0.020
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.854 ± 0.030
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.862 ± 0.030
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.849 ± 0.027
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.858 ± 0.028
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.841 ± 0.035
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.856 ± 0.030
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.848 ± 0.030
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.891 ± 0.016
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.885 ± 0.016
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.888 ± 0.016
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.887 ± 0.022
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.880 ± 0.019
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.880 ± 0.021
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.883 ± 0.022
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.878 ± 0.024
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.877 ± 0.023
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.861 ± 0.017
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.876 ± 0.015
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.885 ± 0.018
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.869 ± 0.013
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.870 ± 0.010
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.881 ± 0.013
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.875 ± 0.019
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.877 ± 0.009
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.886 ± 0.010
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>exactitud_media</strong>    <strong>exactitud_DE</strong>    <strong>precision_media</strong>    <strong>precision_DE</strong>    <strong>sensibilidad_media</strong>    <strong>sensibilidad_DE</strong>    <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>MCC_media</strong>     <strong>MCC_DE</strong> 
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>_______________</strong>    <strong>____________</strong>    <strong>_______________</strong>    <strong>____________</strong>    <strong>__________________</strong>    <strong>_______________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>________</strong>
+
+    {'Regresión logística'}    {'Lambda = 1e-06'                     }         0.8595         0.0064902          0.85763          0.016136           0.85714             0.021885        0.85709     0.0074531      0.7194      0.01291
+    {'SVM (RBF)'          }    {'C = 100 · escala = 20'              }        0.88913          0.020622          0.90123          0.028177           0.87053             0.021835        0.88543      0.020643     0.77881      0.04137
+    {'k-NN'               }    {'k = 11 · euclidean'                 }        0.85784          0.033724          0.82989          0.041921           0.89621             0.019533        0.86154       0.03018     0.71861     0.065388
+    {'Random Forest'      }    {'hoja = 1 · variables = 14'          }        0.89353          0.023208          0.89507          0.040662           0.88952             0.016883        0.89183      0.021338     0.78777     0.046408
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}        0.88091          0.010081          0.88196          0.025905           0.87611             0.016012        0.87867     0.0083423     0.76234     0.020275
+
+==== Sección 14 TERMINADA en 259 s (08:47:00) ====
+
+diary('consola_corrida_final_v2.txt')
+==== Inicio: memoria limpia y semilla rng(42) fijada (21:40:16) ====
+
+>>>> Sección 1-2: corriendo... (21:40:25)
+Entrenamiento (dataset/train) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     960 
+    sargassum       960 
+
+Prueba (dataset/validation) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     240 
+    sargassum       240 
+
+Entrenamiento: 1920 fotos · Prueba: 480 fotos
+Fotos de train que también están en validation: 24
+Copias repetidas dentro de train: 23
+Fotos repetidas dentro de validation: 0
+Entrenamiento sin repetidas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     935 
+    sargassum       938 
+
+==== Sección 1-2 TERMINADA en 6 s (21:40:31) ====
+
+
+>>>> Sección 2A: corriendo... (21:40:53)
+Miniaturas calculadas en 42 s
+   distancia <= 0.01: 21 parejas
+   distancia <= 0.02: 25 parejas
+   distancia <= 0.03: 48 parejas
+   distancia <= 0.04: 148 parejas
+   distancia <= 0.05: 484 parejas
+   distancia <= 0.06: 1205 parejas
+Hay 1205 parejas; se revisan las 180 más parecidas (distancia <= 0.0420)
+Parejas candidatas a revisar: 180 · entrenamiento-prueba: 83 · entrenamiento-entrenamiento: 97 · etiqueta distinta: 5
+Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _15.png
+Imágenes casi vacías (desviación < 0.03): 2 · en train: 2 · en prueba: 0
+==== Sección 2A TERMINADA en 122 s (21:42:55) ====
+
+
+>>>> Sección 2B: corriendo... (21:43:03)
+Imágenes inválidas que se quitan · train: 2 · prueba: 0
+Copias de la revisión SURF que se quitan de train: 19
+Parejas candidatas: 180 · confirmadas como la misma foto: 32 · descartadas en la revisión: 148
+  confirmadas entrenamiento-prueba: 13 (fotos de prueba distintas: 12)
+  confirmadas entrenamiento-entrenamiento: 19
+  confirmadas con etiqueta distinta: 0
+  fotos que se quitan de train: 51 (casi duplicadas: 30 · revisión SURF: 19 · inválidas: 2)
+Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     926 
+    sargassum       896 
+
+==== Sección 2B TERMINADA en 1 s (21:43:03) ====
+
+
+>>>> Sección 3: corriendo... (21:43:12)
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Selecting feature point locations using the Detector method.
+* Extracting SURF features from the selected feature point locations.
+** <a href="matlab:doc('detectSURFFeatures')">detectSURFFeatures</a> is used to detect key points for feature extraction.
+
+* Extracting features from 1822 images...done. Extracted 611482 features.
+
+* Keeping 80 percent of the strongest features from each category.
+
+* Balancing the number of features across all image categories to improve clustering.
+** Image category 1 has the least number of strongest features: 144981.
+** Using the strongest 144981 features from each of the other image categories.
+
+* Creating a 200 word visual vocabulary.
+* Number of levels: 1
+* Branching factor: 200
+* Number of clustering steps: 1
+
+* [Step 1/1] Clustering vocabulary level 1.
+* Number of features          : 289962
+* Number of clusters          : 200
+* Initializing cluster centers...1.00%1.50%2.00%2.50%3.00%3.50%4.00%4.50%5.00%5.50%6.00%6.50%7.00%7.50%8.00%8.50%9.00%9.50%10.00%10.50%11.00%11.50%12.00%12.50%13.00%13.50%14.00%14.50%15.00%15.50%16.00%16.50%17.00%17.50%18.00%18.50%19.00%19.50%20.00%20.50%21.00%21.50%22.00%22.50%23.00%23.50%24.00%24.50%25.00%25.50%26.00%26.50%27.00%27.50%28.00%28.50%29.00%29.50%30.00%30.50%31.00%31.50%32.00%32.50%33.00%33.50%34.00%34.50%35.00%35.50%36.00%36.50%37.00%37.50%38.00%38.50%39.00%39.50%40.00%40.50%41.00%41.50%42.00%42.50%43.00%43.50%44.00%44.50%45.00%45.50%46.00%46.50%47.00%47.50%48.00%48.50%49.00%49.50%50.00%50.50%51.00%51.50%52.00%52.50%53.00%53.50%54.00%54.50%55.00%55.50%56.00%56.50%57.00%57.50%58.00%58.50%59.00%59.50%60.00%60.50%61.00%61.50%62.00%62.50%63.00%63.50%64.00%64.50%65.00%65.50%66.00%66.50%67.00%67.50%68.00%68.50%69.00%69.50%70.00%70.50%71.00%71.50%72.00%72.50%73.00%73.50%74.00%74.50%75.00%75.50%76.00%76.50%77.00%77.50%78.00%78.50%79.00%79.50%80.00%80.50%81.00%81.50%82.00%82.50%83.00%83.50%84.00%84.50%85.00%85.50%86.00%86.50%87.00%87.50%88.00%88.50%89.00%89.50%90.00%90.50%91.00%91.50%92.00%92.50%93.00%93.50%94.00%94.50%95.00%95.50%96.00%96.50%97.00%97.50%98.00%98.50%99.00%99.50%100.00%.
+* Clustering...completed 0/100 iterations completed 1/100 iterations (~0.62 seconds/iteration)completed 2/100 iterations (~0.60 seconds/iteration)completed 3/100 iterations (~0.60 seconds/iteration)completed 4/100 iterations (~0.61 seconds/iteration)completed 5/100 iterations (~0.65 seconds/iteration)completed 6/100 iterations (~0.63 seconds/iteration)completed 7/100 iterations (~0.61 seconds/iteration)completed 8/100 iterations (~0.62 seconds/iteration)completed 9/100 iterations (~0.62 seconds/iteration)completed 10/100 iterations (~0.62 seconds/iteration)completed 11/100 iterations (~0.62 seconds/iteration)completed 12/100 iterations (~0.62 seconds/iteration)completed 13/100 iterations (~0.62 seconds/iteration)completed 14/100 iterations (~0.63 seconds/iteration)completed 15/100 iterations (~0.63 seconds/iteration)completed 16/100 iterations (~0.63 seconds/iteration)...converged in 16 iterations.
+
+* Finished creating Bag-Of-Features
+
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 1822 images...done.
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 480 images...done.
+Características extraídas en 179 s
+==== Sección 3 TERMINADA en 179 s (21:46:11) ====
+
+
+>>>> Sección 4: corriendo... (21:47:24)
+==== Sección 4 TERMINADA en 0 s (21:47:24) ====
+
+
+>>>> Sección 5A: corriendo... (21:47:32)
+==== Sección 5A TERMINADA en 7 s (21:47:39) ====
+
+
+>>>> Sección 5B: corriendo... (21:47:57)
+Regresión logística  F1 = 0.745 ± 0.014 · exactitud = 0.739
+SVM (RBF)            F1 = 0.785 ± 0.009 · exactitud = 0.791
+k-NN                 F1 = 0.767 ± 0.012 · exactitud = 0.740
+Random Forest        F1 = 0.757 ± 0.020 · exactitud = 0.756
+Red neuronal (MLP)   F1 = 0.745 ± 0.012 · exactitud = 0.748
+         <strong>clasificador</strong>          <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>
+    <strong>_______________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>
+
+    {'Regresión logística'}    0.74467      0.014143        0.73875    
+    {'SVM (RBF)'          }    0.78516     0.0086807        0.79089    
+    {'k-NN'               }    0.76686      0.011628         0.7404    
+    {'Random Forest'      }    0.75666      0.019682        0.75579    
+    {'Red neuronal (MLP)' }     0.7455      0.011987        0.74754    
+
+==== Sección 5B TERMINADA en 15 s (21:48:12) ====
+
+
+>>>> Sección 5C: corriendo... (21:48:44)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.745 ± 0.016
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.751 ± 0.012
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.737 ± 0.029
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.743 ± 0.021
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.743 ± 0.014
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.000 ± 0.000
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.644 ± 0.026
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.744 ± 0.024
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.732 ± 0.013
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.734 ± 0.011
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.574 ± 0.036
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.771 ± 0.010
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.778 ± 0.013
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.760 ± 0.014
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.787 ± 0.009
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.603 ± 0.031
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.778 ± 0.011
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.781 ± 0.010
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.777 ± 0.021
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.786 ± 0.012
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.603 ± 0.031
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.778 ± 0.011
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.782 ± 0.011
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.767 ± 0.023
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.785 ± 0.012
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.760 ± 0.008
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.771 ± 0.012
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.766 ± 0.010
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.774 ± 0.012
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.767 ± 0.012
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.767 ± 0.016
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.765 ± 0.019
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.773 ± 0.015
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.762 ± 0.029
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.783 ± 0.019
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.760 ± 0.026
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.773 ± 0.019
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.764 ± 0.012
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.765 ± 0.015
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.771 ± 0.016
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.760 ± 0.020
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.761 ± 0.015
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.766 ± 0.015
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.751 ± 0.010
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.761 ± 0.008
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.760 ± 0.019
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.750 ± 0.021
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.769 ± 0.027
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.774 ± 0.020
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.749 ± 0.018
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.780 ± 0.020
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.781 ± 0.027
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.754 ± 0.022
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.789 ± 0.024
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.790 ± 0.028
+Elapsed time is 358.359289 seconds.
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>    <strong>F1_sin_ajuste</strong>     <strong>mejora</strong>  
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>_____________</strong>    <strong>_________</strong>
+
+    {'Regresión logística'}    {'Lambda = 1e-05'                     }    0.75143      0.012147        0.74644           0.74467       0.0067532
+    {'SVM (RBF)'          }    {'C = 1 · escala = auto'              }    0.78653     0.0090514        0.79199           0.78516        0.001364
+    {'k-NN'               }    {'k = 15 · cosine'                    }    0.78336      0.019399        0.77444           0.76686        0.016501
+    {'Random Forest'      }    {'hoja = 1 · variables = all'         }    0.77148      0.015827        0.77335           0.75666         0.01482
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}    0.78966      0.028201        0.79035            0.7455        0.044162
+
+==== Sección 5C TERMINADA en 360 s (21:54:44) ====
+
+
+>>>> Sección 6: corriendo... (21:55:53)
+
+Mejor en validación cruzada: Red neuronal (MLP)
+Hiperparámetros: capas = [128   64] · Lambda = 0.001
+Prueba (480 fotos): exactitud = 0.787 · precisión = 0.772 · sensibilidad = 0.817 · F1 = 0.794
+VP = 196 · VN = 182 · FP = 58 · FN = 44
+==== Sección 6 TERMINADA en 8 s (21:56:00) ====
+
+
+>>>> Sección 7: corriendo... (21:56:27)
+Errores en prueba: 102 de 480 · FP = 58 · FN = 44
+==== Sección 7 TERMINADA en 2 s (21:56:29) ====
+
+
+>>>> Sección 8: corriendo... (21:57:05)
+  color: 250 de 1822 fotos
+  color: 500 de 1822 fotos
+  color: 750 de 1822 fotos
+  color: 1000 de 1822 fotos
+  color: 1250 de 1822 fotos
+  color: 1500 de 1822 fotos
+  color: 1750 de 1822 fotos
+  color: 250 de 480 fotos
+Elapsed time is 50.503590 seconds.
+Características por foto: 200 (SURF) + 48 (color) = 248
+==== Sección 8 TERMINADA en 51 s (21:57:56) ====
+
+
+>>>> Sección 9: corriendo... (21:59:14)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.803 ± 0.009
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.791 ± 0.015
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.810 ± 0.011
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.801 ± 0.013
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.798 ± 0.014
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.000 ± 0.000
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.614 ± 0.036
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.802 ± 0.009
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.795 ± 0.010
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.790 ± 0.016
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.314 ± 0.033
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.836 ± 0.024
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.878 ± 0.010
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.847 ± 0.006
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.884 ± 0.009
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.408 ± 0.030
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.852 ± 0.023
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.879 ± 0.015
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.862 ± 0.016
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.883 ± 0.011
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.408 ± 0.030
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.852 ± 0.023
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.879 ± 0.015
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.859 ± 0.020
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.883 ± 0.012
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.820 ± 0.016
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.851 ± 0.010
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.811 ± 0.016
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.853 ± 0.016
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.810 ± 0.016
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.852 ± 0.017
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.809 ± 0.014
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.845 ± 0.013
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.806 ± 0.014
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.847 ± 0.013
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.805 ± 0.014
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.835 ± 0.015
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.885 ± 0.011
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.894 ± 0.017
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.880 ± 0.013
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.889 ± 0.009
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.892 ± 0.017
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.881 ± 0.018
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.878 ± 0.011
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.889 ± 0.014
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.878 ± 0.020
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.847 ± 0.011
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.868 ± 0.015
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.873 ± 0.013
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.853 ± 0.017
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.879 ± 0.017
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.876 ± 0.012
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.856 ± 0.013
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.873 ± 0.016
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.879 ± 0.012
+Elapsed time is 440.078549 seconds.
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>    <strong>F1_gris</strong>     <strong>mejora</strong> 
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>    <strong>_______</strong>    <strong>________</strong>
+
+    {'Regresión logística'}    {'Lambda = 0.0001'                    }    0.80982      0.010948         0.8057        0.75143    0.058389
+    {'SVM (RBF)'          }    {'C = 1 · escala = auto'              }    0.88366     0.0090693        0.88859        0.78653    0.097134
+    {'k-NN'               }    {'k = 5 · cosine'                     }     0.8526      0.016261        0.85017        0.78336    0.069238
+    {'Random Forest'      }    {'hoja = 1 · variables = 50'          }    0.89405       0.01684        0.89518        0.77148     0.12257
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}     0.8793      0.011526        0.88035        0.78966    0.089642
+
+[ 1/5] Regresión logística  5B (sólo color)                    F1 = 0.810 ± 0.017
+[ 2/5] SVM (RBF)            5B (sólo color)                    F1 = 0.862 ± 0.027
+[ 3/5] k-NN                 5B (sólo color)                    F1 = 0.860 ± 0.020
+[ 4/5] Random Forest        5B (sólo color)                    F1 = 0.890 ± 0.021
+[ 5/5] Red neuronal (MLP)   5B (sólo color)                    F1 = 0.864 ± 0.012
+         <strong>clasificador</strong>          <strong>F1_media</strong>     <strong>F1_DE</strong>      <strong>exactitud_media</strong>
+    <strong>_______________________</strong>    <strong>________</strong>    <strong>________</strong>    <strong>_______________</strong>
+
+    {'Regresión logística'}    0.81017     0.017156        0.81228    
+    {'SVM (RBF)'          }    0.86237     0.026779        0.87102    
+    {'k-NN'               }    0.85989     0.020476        0.85729    
+    {'Random Forest'      }    0.89038     0.020842        0.89243    
+    {'Red neuronal (MLP)' }    0.86434     0.011973        0.86553    
+
+==== Sección 9 TERMINADA en 456 s (22:06:50) ====
+
+
+>>>> Sección 10: corriendo... (22:07:01)
+
+Experimento 2 · mejor en validación cruzada: Random Forest (hoja = 1 · variables = 50)
+Prueba (480 fotos): exactitud = 0.869 · precisión = 0.877 · sensibilidad = 0.858 · F1 = 0.867
+VP = 206 · VN = 211 · FP = 29 · FN = 34
+        <strong>experimento</strong>             <strong>clasificador</strong>                       <strong>combinacion</strong>                  <strong>num_caracteristicas</strong>     <strong>F1_VC</strong>     <strong>F1_prueba</strong>    <strong>exactitud_prueba</strong>    <strong>precision_prueba</strong>    <strong>sensibilidad_prueba</strong>    <strong>FP</strong>    <strong>FN</strong>
+    <strong>___________________</strong>    <strong>______________________</strong>    <strong>_______________________________________</strong>    <strong>___________________</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________________</strong>    <strong>________________</strong>    <strong>___________________</strong>    <strong>__</strong>    <strong>__</strong>
+
+    {'1: SURF en gris'}    {'Red neuronal (MLP)'}    {'capas = [128   64] · Lambda = 0.001'}            200            0.78966     0.79352          0.7875             0.77165               0.81667          58    44
+    {'2: SURF + color'}    {'Random Forest'     }    {'hoja = 1 · variables = 50'          }            248            0.89405     0.86737         0.86875              0.8766               0.85833          29    34
+
+Errores: gris = 102 · color = 63 · corregidos por el color = 70 · errores nuevos = 31 · siguen mal = 32
+==== Sección 10 TERMINADA en 7 s (22:07:08) ====
+
+
+>>>> Sección 11: corriendo... (22:08:00)
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 112 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_LONG.] 
+[Warning: Division by zero when processing ExposureIndex.  The value has been set to NaN.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_LONG.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing .  The value has been set to NaN.] 
+[Warning: The datatype for tag Orientation should be TIFF_SHORT instead of TIFF_SLONG.] 
+[Warning: The datatype for tag ResolutionUnit should be TIFF_SHORT instead of TIFF_SLONG.] 
+[Warning: The image file directory at offset position 38 has zero entries and has been ignored.] 
+[Warning: Division by zero when processing ExposureIndex.  The value has been set to NaN.] 
+[Warning: Division by zero when processing DigitalZoomRatio.  The value has been set to NaN.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+[Warning: The image file directory at offset position 20 has zero entries and has been ignored.] 
+       <strong>particion</strong>           <strong>clase</strong>        <strong>GroupCount</strong>    <strong>median_megapixeles</strong>    <strong>min_megapixeles</strong>    <strong>max_megapixeles</strong>    <strong>median_kB</strong>    <strong>min_kB</strong>    <strong>max_kB</strong>
+    <strong>_______________</strong>    <strong>_____________</strong>    <strong>__________</strong>    <strong>__________________</strong>    <strong>_______________</strong>    <strong>_______________</strong>    <strong>_________</strong>    <strong>______</strong>    <strong>______</strong>
+
+    "entrenamiento"    "nosargassum"       926                0.12              0.07332            17.916          20.975      4.3643    5725.6
+    "entrenamiento"    "sargassum"         896              0.2132             0.050508                24          40.661      9.8223    5354.7
+    "prueba"           "nosargassum"       240              0.2132             0.050246            22.377          24.635      4.6699    5406.4
+    "prueba"           "sargassum"         240              0.2132              0.09614            22.737          38.531      11.993    5138.2
+
+    <strong>formato</strong>    <strong>tipo_color</strong>     <strong>GroupCount</strong>    <strong>Percent</strong>
+    <strong>_______</strong>    <strong>___________</strong>    <strong>__________</strong>    <strong>_______</strong>
+
+     "jpg"     "CMYK"               1       0.04344
+     "jpg"     "truecolor"       2280        99.044
+     "png"     "indexed"            6       0.26064
+     "png"     "truecolor"         15       0.65161
+
+       <strong>tipo</strong>        <strong>GroupCount</strong>    <strong>mean_c_media_R</strong>    <strong>std_c_media_R</strong>    <strong>mean_c_media_G</strong>    <strong>std_c_media_G</strong>    <strong>mean_c_media_B</strong>    <strong>std_c_media_B</strong>    <strong>mean_c_media_H</strong>    <strong>std_c_media_H</strong>    <strong>mean_c_media_S</strong>    <strong>std_c_media_S</strong>    <strong>mean_c_media_V</strong>    <strong>std_c_media_V</strong>
+    <strong>___________</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>    <strong>______________</strong>    <strong>_____________</strong>
+
+    nosargassum       926           0.46908           0.11821          0.52031           0.10493          0.52627           0.12092          0.38567           0.10813          0.25456           0.15753          0.56839           0.11742   
+    sargassum         896            0.4763           0.14393          0.46929           0.13846          0.45689           0.15049          0.31144            0.1036          0.28539           0.11039           0.5342           0.15828   
+
+Histogramas SURF: 51.7% de las 200 casillas valen 0 (en promedio por foto)
+[Warning: Some points in data have small relative magnitudes, making them effectively zero. Cosine metric may not
+be appropriate for these points.] 
+[Warning: Some points have small relative magnitudes, making them effectively zero. Cosine metric may not be
+appropriate for these points.] 
+Distancia < 0.02 · fotos de prueba con "gemela" en entrenamiento: 0 · fotos de entrenamiento con "gemela" en entrenamiento: 0
+Distancia < 0.05 · fotos de prueba con "gemela" en entrenamiento: 1 · fotos de entrenamiento con "gemela" en entrenamiento: 5
+Distancia < 0.10 · fotos de prueba con "gemela" en entrenamiento: 5 · fotos de entrenamiento con "gemela" en entrenamiento: 39
+==== Sección 11 TERMINADA en 13 s (22:08:13) ====
+
+
+>>>> Sección 11B: corriendo... (22:08:50)
+[Warning: Some points in data have small relative magnitudes, making them effectively zero. Cosine metric may not
+be appropriate for these points.] 
+[Warning: Some points have small relative magnitudes, making them effectively zero. Cosine metric may not be
+appropriate for these points.] 
+Parejas SURF ya revisadas como distintas (no se muestran): 35
+Parejas SURF NUEVAS a revisar (coseno < 0.10): 14 · entrenamiento-prueba: 1 · entrenamiento-entrenamiento: 13
+Figuras guardadas: F0_revision_surf_01 a _02.png
+==== Sección 11B TERMINADA en 7 s (22:08:57) ====
+
+diary off
+
+>>>> Sección 13: corriendo... (22:16:20)
+==== Sección 13 TERMINADA en 14 s (22:16:35) ====
+
+
+>>>> Sección 14: corriendo... (22:17:18)
+[ 1/55] Regresión logística  Lambda = 1e-06                     F1 = 0.857 ± 0.007
+[ 2/55] Regresión logística  Lambda = 1e-05                     F1 = 0.851 ± 0.014
+[ 3/55] Regresión logística  Lambda = 0.0001                    F1 = 0.827 ± 0.015
+[ 4/55] Regresión logística  Lambda = 0.001                     F1 = 0.806 ± 0.020
+[ 5/55] Regresión logística  Lambda = 0.01                      F1 = 0.779 ± 0.024
+[ 6/55] SVM (RBF)            C = 0.1 · escala = 5               F1 = 0.811 ± 0.031
+[ 7/55] SVM (RBF)            C = 0.1 · escala = 10              F1 = 0.833 ± 0.020
+[ 8/55] SVM (RBF)            C = 0.1 · escala = 20              F1 = 0.815 ± 0.015
+[ 9/55] SVM (RBF)            C = 0.1 · escala = 40              F1 = 0.807 ± 0.013
+[10/55] SVM (RBF)            C = 0.1 · escala = auto            F1 = 0.782 ± 0.029
+[11/55] SVM (RBF)            C = 1 · escala = 5                 F1 = 0.871 ± 0.026
+[12/55] SVM (RBF)            C = 1 · escala = 10                F1 = 0.869 ± 0.025
+[13/55] SVM (RBF)            C = 1 · escala = 20                F1 = 0.846 ± 0.027
+[14/55] SVM (RBF)            C = 1 · escala = 40                F1 = 0.824 ± 0.022
+[15/55] SVM (RBF)            C = 1 · escala = auto              F1 = 0.865 ± 0.027
+[16/55] SVM (RBF)            C = 10 · escala = 5                F1 = 0.876 ± 0.023
+[17/55] SVM (RBF)            C = 10 · escala = 10               F1 = 0.879 ± 0.021
+[18/55] SVM (RBF)            C = 10 · escala = 20               F1 = 0.869 ± 0.023
+[19/55] SVM (RBF)            C = 10 · escala = 40               F1 = 0.845 ± 0.021
+[20/55] SVM (RBF)            C = 10 · escala = auto             F1 = 0.862 ± 0.027
+[21/55] SVM (RBF)            C = 100 · escala = 5               F1 = 0.860 ± 0.016
+[22/55] SVM (RBF)            C = 100 · escala = 10              F1 = 0.879 ± 0.015
+[23/55] SVM (RBF)            C = 100 · escala = 20              F1 = 0.885 ± 0.021
+[24/55] SVM (RBF)            C = 100 · escala = 40              F1 = 0.869 ± 0.017
+[25/55] SVM (RBF)            C = 100 · escala = auto            F1 = 0.858 ± 0.023
+[26/55] k-NN                 k = 3 · euclidean                  F1 = 0.861 ± 0.013
+[27/55] k-NN                 k = 3 · cosine                     F1 = 0.854 ± 0.022
+[28/55] k-NN                 k = 5 · euclidean                  F1 = 0.858 ± 0.022
+[29/55] k-NN                 k = 5 · cosine                     F1 = 0.852 ± 0.027
+[30/55] k-NN                 k = 7 · euclidean                  F1 = 0.860 ± 0.020
+[31/55] k-NN                 k = 7 · cosine                     F1 = 0.854 ± 0.030
+[32/55] k-NN                 k = 11 · euclidean                 F1 = 0.862 ± 0.030
+[33/55] k-NN                 k = 11 · cosine                    F1 = 0.849 ± 0.027
+[34/55] k-NN                 k = 15 · euclidean                 F1 = 0.858 ± 0.028
+[35/55] k-NN                 k = 15 · cosine                    F1 = 0.841 ± 0.035
+[36/55] k-NN                 k = 21 · euclidean                 F1 = 0.856 ± 0.030
+[37/55] k-NN                 k = 21 · cosine                    F1 = 0.848 ± 0.030
+[38/55] Random Forest        hoja = 1 · variables = 14          F1 = 0.891 ± 0.016
+[39/55] Random Forest        hoja = 1 · variables = 50          F1 = 0.885 ± 0.016
+[40/55] Random Forest        hoja = 1 · variables = all         F1 = 0.888 ± 0.016
+[41/55] Random Forest        hoja = 5 · variables = 14          F1 = 0.887 ± 0.022
+[42/55] Random Forest        hoja = 5 · variables = 50          F1 = 0.880 ± 0.019
+[43/55] Random Forest        hoja = 5 · variables = all         F1 = 0.880 ± 0.021
+[44/55] Random Forest        hoja = 10 · variables = 14         F1 = 0.883 ± 0.022
+[45/55] Random Forest        hoja = 10 · variables = 50         F1 = 0.878 ± 0.024
+[46/55] Random Forest        hoja = 10 · variables = all        F1 = 0.877 ± 0.023
+[47/55] Red neuronal (MLP)   capas = [32] · Lambda = 0          F1 = 0.861 ± 0.017
+[48/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.0001     F1 = 0.876 ± 0.015
+[49/55] Red neuronal (MLP)   capas = [32] · Lambda = 0.001      F1 = 0.885 ± 0.018
+[50/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0      F1 = 0.869 ± 0.013
+[51/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.0001 F1 = 0.870 ± 0.010
+[52/55] Red neuronal (MLP)   capas = [64  32] · Lambda = 0.001  F1 = 0.881 ± 0.013
+[53/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0    F1 = 0.875 ± 0.019
+[54/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.0001 F1 = 0.877 ± 0.009
+[55/55] Red neuronal (MLP)   capas = [128   64] · Lambda = 0.001 F1 = 0.886 ± 0.010
+         <strong>clasificador</strong>                        <strong>combinacion</strong>                  <strong>exactitud_media</strong>    <strong>exactitud_DE</strong>    <strong>precision_media</strong>    <strong>precision_DE</strong>    <strong>sensibilidad_media</strong>    <strong>sensibilidad_DE</strong>    <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>MCC_media</strong>     <strong>MCC_DE</strong> 
+    <strong>_______________________</strong>    <strong>_______________________________________</strong>    <strong>_______________</strong>    <strong>____________</strong>    <strong>_______________</strong>    <strong>____________</strong>    <strong>__________________</strong>    <strong>_______________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_________</strong>    <strong>________</strong>
+
+    {'Regresión logística'}    {'Lambda = 1e-06'                     }         0.8595         0.0064902          0.85763          0.016136           0.85714             0.021885        0.85709     0.0074531      0.7194      0.01291
+    {'SVM (RBF)'          }    {'C = 100 · escala = 20'              }        0.88913          0.020622          0.90123          0.028177           0.87053             0.021835        0.88543      0.020643     0.77881      0.04137
+    {'k-NN'               }    {'k = 11 · euclidean'                 }        0.85784          0.033724          0.82989          0.041921           0.89621             0.019533        0.86154       0.03018     0.71861     0.065388
+    {'Random Forest'      }    {'hoja = 1 · variables = 14'          }        0.89353          0.023208          0.89507          0.040662           0.88952             0.016883        0.89183      0.021338     0.78777     0.046408
+    {'Red neuronal (MLP)' }    {'capas = [128   64] · Lambda = 0.001'}        0.88091          0.010081          0.88196          0.025905           0.87611             0.016012        0.87867     0.0083423     0.76234     0.020275
+
+==== Sección 14 TERMINADA en 250 s (22:21:29) ====
+
+diary off

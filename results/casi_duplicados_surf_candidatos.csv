@@ -1,0 +1,15 @@
+id,tipo,archivoA,archivoB,claseA,claseB,distancia
+1,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_507.jpg,dataset/train/nosargassum/nosargassum_518.jpg,nosargassum,nosargassum,0.0312696744051975
+2,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_518.jpg,dataset/train/nosargassum/nosargassum_797.jpg,nosargassum,nosargassum,0.0550888238631441
+3,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_518.jpg,dataset/train/nosargassum/nosargassum_917.jpg,nosargassum,nosargassum,0.0728273486166381
+4,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_507.jpg,dataset/train/nosargassum/nosargassum_797.jpg,nosargassum,nosargassum,0.0773129758372012
+5,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_554.jpg,dataset/train/nosargassum/nosargassum_774.jpg,nosargassum,nosargassum,0.0774235702881636
+6,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_507.jpg,dataset/train/nosargassum/nosargassum_809.jpg,nosargassum,nosargassum,0.0859407599536788
+7,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_416.jpg,dataset/train/sargassum/sargassum_926.jpg,nosargassum,sargassum,0.0911136001247855
+8,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_44.jpg,dataset/train/nosargassum/nosargassum_507.jpg,nosargassum,nosargassum,0.0912388513726818
+9,entrenamiento-prueba,dataset/train/nosargassum/nosargassum_518.jpg,dataset/validation/nosargassum/nosargassum_61.jpg,nosargassum,nosargassum,0.095465977103918
+10,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_810.jpg,dataset/train/nosargassum/nosargassum_897.jpg,nosargassum,nosargassum,0.0956050348348059
+11,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_15.jpg,dataset/train/nosargassum/nosargassum_518.jpg,nosargassum,nosargassum,0.0965682834720316
+12,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_518.jpg,dataset/train/nosargassum/nosargassum_809.jpg,nosargassum,nosargassum,0.0970677637965106
+13,entrenamiento-entrenamiento,dataset/train/sargassum/sargassum_287.jpeg,dataset/train/sargassum/sargassum_879.jpg,sargassum,sargassum,0.0980348994818174
+14,entrenamiento-entrenamiento,dataset/train/nosargassum/nosargassum_44.jpg,dataset/train/nosargassum/nosargassum_917.jpg,nosargassum,nosargassum,0.0999140303141344
