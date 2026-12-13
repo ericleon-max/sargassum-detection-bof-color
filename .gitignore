@@ -9,3 +9,6 @@ dataset/*
 
 # macOS
 .DS_Store
+
+# Local only: contains the MATLAB license
+entorno_matlab.txt
