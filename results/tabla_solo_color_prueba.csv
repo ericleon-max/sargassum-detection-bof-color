@@ -1,0 +1,2 @@
+clasificador,combinacion,exactitud,precision,sensibilidad,F1,MCC,AUC,VP,VN,FP,FN,solo_RF_acierta,solo_color_acierta,p_mcnemar
+Random Forest,hoja = 1 · variables = 14,0.864583333333333,0.869198312236287,0.858333333333333,0.863731656184486,0.72922363948909,0.943020833333333,206,209,31,34,9,8,1

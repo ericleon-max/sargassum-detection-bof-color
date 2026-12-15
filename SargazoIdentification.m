@@ -615,7 +615,7 @@ fprintf('VP = %d · VN = %d · FP = %d · FN = %d\n', rTest2.VP, rTest2.VN, rTes
 
 figure('Name', 'Matriz de confusión (prueba, SURF + color)')
 confusionchart(SargazoTest.tipo, predTest2, 'RowSummary', 'row-normalized');
-title(['Prueba · SURF + color · ' modelosColor{mejor2, 1}])
+title(['Test · SURF + color · ' nombreIngles(modelosColor{mejor2, 1})])
 saveas(gcf, 'F6_matriz_confusion_color.png')
 
 % Tabla de comparación de los dos experimentos
@@ -647,10 +647,10 @@ for i = 1:numel(muestra)
     subplot(2, 6, i)
     imshow(leerImagen(imdsTest.Files{muestra(i)}))
     [~, nom, ext] = fileparts(imdsTest.Files{muestra(i)});
-    if malColor(muestra(i)), estado = 'sigue mal'; else, estado = 'corregida'; end
-    title({[nom ext], ['con color: ' estado]}, 'Interpreter', 'none', 'FontSize', 8)
+    if malColor(muestra(i)), estado = 'still wrong'; else, estado = 'corrected'; end
+    title({[nom ext], ['with color: ' estado]}, 'Interpreter', 'none', 'FontSize', 8)
 end
-sgtitle('Las 12 fotos de F3 con el modelo SURF + color')
+sgtitle('The 12 test images of F3 with the SURF + color model (top: false alarms; bottom: missed sargassum)')
 saveas(gcf, 'F7_errores_F3_con_color.png')
 fprintf('==== Sección 10 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
@@ -696,13 +696,13 @@ subplot(1, 2, 1)
 esS = clase == "sargassum";
 scatter(ancho(~esS), alto(~esS), 10, 'filled', 'MarkerFaceAlpha', 0.4); hold on
 scatter(ancho(esS), alto(esS), 10, 'filled', 'MarkerFaceAlpha', 0.4)
-xlabel('Ancho (píxeles)'); ylabel('Alto (píxeles)'); legend({'nosargassum', 'sargassum'})
-title('Resolución de cada foto (todo el dataset)')
+xlabel('Width (pixels)'); ylabel('Height (pixels)'); legend({'no sargassum', 'sargassum'})
+title('Resolution of each image (whole dataset)')
 subplot(1, 2, 2)
 histogram(megapixeles(~esS), 40, 'Normalization', 'probability'); hold on
 histogram(megapixeles(esS), 40, 'Normalization', 'probability')
-xlabel('Megapíxeles'); ylabel('Proporción de fotos'); legend({'nosargassum', 'sargassum'})
-title('Distribución de tamaños')
+xlabel('Megapixels'); ylabel('Proportion of images'); legend({'no sargassum', 'sargassum'})
+title('Distribution of image sizes')
 saveas(gcf, 'F8_eda_tamanos.png')
 
 % (b) Ejemplos representativos por clase (sólo entrenamiento)
@@ -725,17 +725,17 @@ disp(resumenColor)                                               % ← Anote (Ta
 writetable(resumenColor, 'eda_color_por_clase.csv')
 
 figure('Name', 'EDA: color por clase', 'Position', [100 100 1300 380])
-etiquetasHSV = {'Tono medio (H)', 'Saturación media (S)', 'Brillo medio (V)'};
+etiquetasHSV = {'Mean hue (H)', 'Mean saturation (S)', 'Mean value (V)'};
 for j = 1:3
     subplot(1, 3, j)
     v = SargazoTrain2.(vars{3 + j});
     esSt = string(SargazoTrain2.tipo) == "sargassum";
     histogram(v(~esSt), 30, 'Normalization', 'probability'); hold on
     histogram(v(esSt), 30, 'Normalization', 'probability')
-    xlabel(etiquetasHSV{j}); ylabel('Proporción de fotos')
-    legend({'nosargassum', 'sargassum'}, 'Location', 'best')
+    xlabel(etiquetasHSV{j}); ylabel('Proportion of images')
+    legend({'no sargassum', 'sargassum'}, 'Location', 'best')
 end
-sgtitle('Distribución del color promedio de cada foto (entrenamiento)')
+sgtitle('Mean color of each image by class (development set)')
 saveas(gcf, 'F10_eda_color_por_clase.png')
 
 Ccolor = corr(SargazoTrain2{:, [vars, {'c_de_R', 'c_de_G', 'c_de_B', 'c_de_H', 'c_de_S', 'c_de_V'}]});
@@ -869,7 +869,7 @@ etiquetasTest = cellstr(string(SargazoTest.tipo));
 experimentos = {'1: SURF en gris', modelosAjustados, tablaAjuste,  Xtrain,  Xtest;
                 '2: SURF + color', modelosColor,     tablaAjuste2, Xtrain2, Xtest2};
 nombresMet = {'exactitud', 'precision', 'sensibilidad', 'F1', 'MCC'};
-filasCV = cell(0, 13); filasP = cell(0, 15); curvas = cell(0, 5);
+filasCV = cell(0, 13); filasP = cell(0, 15); curvas = cell(0, 5); predsP = cell(2, 5);
 for e = 1:2
     [nomE, mods, tab, XA, XB] = experimentos{e, :};
     for m = 1:size(mods, 1)
@@ -893,6 +893,7 @@ for e = 1:2
         tInf = zeros(1, 5);
         for rep = 1:5, tic; predict(mdl, XB); tInf(rep) = toc; end
         r = metricas(SargazoTest.tipo, pred, positiva);
+        predsP{e, m} = string(pred);
         col = string(mdl.ClassNames) == positiva;
         [fpr, tpr, ~, auc] = perfcurve(etiquetasTest, score(:, col), positiva);
         curvas(end + 1, :) = {e, mods{m, 1}, fpr, tpr, auc};
@@ -913,20 +914,53 @@ writetable(tablaPrueba5, 'tabla_prueba_5metricas.csv')
 
 % Curvas ROC en la prueba
 figure('Name', 'Curvas ROC (prueba)', 'Position', [100 100 1200 500])
-titulos = {'(a) SURF en gris', '(b) SURF + color'};
+titulos = {'(a) SURF only', '(b) SURF + color'};
 for e = 1:2
     subplot(1, 2, e); hold on
     filas = find([curvas{:, 1}] == e);
     leyenda = cell(1, numel(filas));
     for f = 1:numel(filas)
         plot(curvas{filas(f), 3}, curvas{filas(f), 4}, 'LineWidth', 1.5)
-        leyenda{f} = sprintf('%s (AUC = %.3f)', curvas{filas(f), 2}, curvas{filas(f), 5});
+        leyenda{f} = sprintf('%s (AUC = %.3f)', nombreIngles(curvas{filas(f), 2}), curvas{filas(f), 5});
     end
     plot([0 1], [0 1], 'k:')
-    xlabel('Tasa de falsos positivos (1 − especificidad)'); ylabel('Sensibilidad')
-    title(titulos{e}); legend([leyenda {'Azar'}], 'Location', 'southeast'); axis square
+    xlabel('False positive rate (1 − specificity)'); ylabel('Sensitivity (recall)')
+    title(titulos{e}); legend([leyenda {'Chance'}], 'Location', 'southeast'); axis square
 end
 saveas(gcf, 'F14_roc_prueba.png')
+
+% Matriz de confusión del modelo elegido con SURF + color, del MISMO
+% reentrenamiento de la Tabla 9 (semilla fija), para que figura y tabla coincidan.
+[~, iSel2] = max(tablaAjuste2.F1_media);
+figure('Name', 'Matriz de confusión (Tabla 9)')
+confusionchart(SargazoTest.tipo, categorical(predsP{2, iSel2}), 'RowSummary', 'row-normalized');
+title(['Test · SURF + color · ' nombreIngles(modelosColor{iSel2, 1}) ' (refit of Table 9)'])
+saveas(gcf, 'F17_matriz_confusion_tabla9.png')
+
+% Prueba de McNemar exacta (binomial) entre pares de modelos en las 480 fotos
+% de prueba. b = fotos que sólo acierta A; c = fotos que sólo acierta B.
+% p = 2 · P(X <= min(b, c)), X ~ Binomial(b + c, 0.5). p < 0.05: diferencia significativa.
+[~, iSel1] = max(tablaAjuste.F1_media);
+yRealP = string(SargazoTest.tipo);
+pares = {2, iSel2, 2, 0; 1, iSel1, 2, iSel2};      % 0 = todos los demás del exp. 2
+filasMc = cell(0, 7);
+for q = 1:size(pares, 1)
+    [eA, mA, eB, mB] = pares{q, :};
+    if mB == 0, listaB = setdiff(1:size(modelosColor, 1), mA); else, listaB = mB; end
+    for mb = listaB
+        okA = predsP{eA, mA} == yRealP; okB = predsP{eB, mb} == yRealP;
+        b = sum(okA & ~okB); c = sum(~okA & okB);
+        pMc = min(1, 2 * binocdf(min(b, c), b + c, 0.5));
+        nomA = sprintf('%s · %s', experimentos{eA, 1}, experimentos{eA, 2}{mA, 1});
+        nomB = sprintf('%s · %s', experimentos{eB, 1}, experimentos{eB, 2}{mb, 1});
+        filasMc(end + 1, :) = {nomA, nomB, sum(okA), sum(okB), b, c, pMc};
+        fprintf('McNemar · %s contra %s: sólo A acierta = %d · sólo B acierta = %d · p = %.4f\n', ...
+            nomA, nomB, b, c, pMc)                                   % ← Anote
+    end
+end
+tablaMcNemar = cell2table(filasMc, 'VariableNames', {'modelo_A', 'modelo_B', 'aciertos_A', ...
+    'aciertos_B', 'solo_A_acierta', 'solo_B_acierta', 'p_valor'});
+writetable(tablaMcNemar, 'tabla_mcnemar.csv')
 
 % (d) Red neuronal con 3 semillas (la guía lo pide cuando sea factible)
 for e = 1:2
@@ -966,6 +1000,23 @@ fclose(fid);
 type('entorno_matlab.txt')                                       % ← Anote (Table 7)
 fprintf('==== Sección 12 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
+%% 12B. Corrección de Holm para las 5 pruebas de McNemar
+tSeccion = tic; fprintf('\n>>>> Sección 12B: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% Con 5 comparaciones a alfa = 0.05 cada una, la probabilidad de un falso
+% positivo crece. Holm ordena los p de menor a mayor y compara el lugar i con
+% alfa / (m - i + 1). Aquí se reporta el p ajustado (p_holm): significativa si < 0.05.
+% Sólo lee tabla_mcnemar.csv (sección 12), así que se puede correr sola.
+tablaMcNemar = readtable('tabla_mcnemar.csv', 'TextType', 'string');
+m = height(tablaMcNemar); [pOrd, ord] = sort(tablaMcNemar.p_valor);
+pHolm = zeros(m, 1); acum = 0;
+for i = 1:m
+    acum = max(acum, min(1, (m - i + 1) * pOrd(i))); pHolm(ord(i)) = acum;
+end
+tablaMcNemar.p_holm = pHolm; tablaMcNemar.significativa_holm = pHolm < 0.05;
+disp(tablaMcNemar(:, {'modelo_A', 'modelo_B', 'solo_A_acierta', 'solo_B_acierta', 'p_valor', 'p_holm'}))  % ← Anote
+writetable(tablaMcNemar, 'tabla_mcnemar.csv')
+fprintf('==== Sección 12B TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
 %% 13. EJEMPLOS DE CARACTERÍSTICAS DE FORMA (SURF) para la exposición y el manuscrito
 tSeccion = tic; fprintf('\n>>>> Sección 13: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
 % Requisito: secciones 1 a 4 (imdsTrain, bag, Xtrain, SargazoTrain) en memoria.
@@ -979,7 +1030,7 @@ for i = 1:2
     pts = detectSURFFeatures(G);
     subplot(1, 2, i); imshow(I); hold on
     plot(pts.selectStrongest(60), 'showOrientation', true);
-    title(sprintf('%s: %d puntos SURF (se muestran los 60 más fuertes)', ...
+    title(sprintf('%s: %d SURF points (60 strongest shown)', ...
         etiqTr(ejemplos(i)), pts.Count), 'Interpreter', 'none')
 end
 saveas(gcf, 'F15_puntos_surf.png')
@@ -994,7 +1045,7 @@ ySarg = string(SargazoTrain.tipo) == "sargassum";
 dif = mean(Xtrain(ySarg, :), 1) - mean(Xtrain(~ySarg, :), 1);
 [~, ord] = sort(dif);
 palabras = [ord(end:-1:end-2), ord(1:3)];
-etiqP = [repmat("más con sargazo", 1, 3), repmat("más sin sargazo", 1, 3)];
+etiqP = [repmat("more with sargassum", 1, 3), repmat("more without sargassum", 1, 3)];
 rng(5); muestra = randperm(numel(imdsTrain.Files), 200);
 cand = zeros(0, 4);                     % [foto, x, y, palabra]
 for i = muestra
@@ -1015,7 +1066,7 @@ for p = 1:6
         parche = imcrop(I, [c(j, 2) - r, c(j, 3) - r, 2 * r, 2 * r]);
         subplot(6, 6, (p - 1) * 6 + j); imshow(imresize(parche, [64 64]))
         if j == 1
-            title(sprintf('palabra %d · %s', palabras(p), etiqP(p)), 'FontSize', 7)
+            title(sprintf('word %d · %s', palabras(p), etiqP(p)), 'FontSize', 7)
         end
     end
 end
@@ -1052,6 +1103,323 @@ tablaSoloColor5 = cell2table(filasCVo, 'VariableNames', ...
 disp(tablaSoloColor5)                                            % ← Anote
 writetable(tablaSoloColor5, 'tabla_solo_color_5metricas.csv')
 fprintf('==== Sección 14 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 15. ANÁLISIS ADICIONALES PARA LA REVISIÓN DEL ARTÍCULO
+tSeccion = tic; fprintf('\n>>>> Sección 15: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% Requisito: secciones 1 a 14 en memoria (sobre todo la 12: predsP).
+% (a) atajo de tamaño · (b) fotos de noche · (c) fuente (GPS en EXIF)
+% (d) fotos de prueba con copia en desarrollo · (e) sólo color en la prueba
+% (f) figura de errores con el reajuste de la Tabla 9 · (g) validación cruzada
+% repetida 5 × 10 · (h) parejas prueba contra prueba para revisar a ojo.
+% (a)-(c) y (g) usan sólo el desarrollo; (b)-(f) también miran la prueba
+% (análisis exploratorio, no se elige nada con ellos). Tarda ~30-40 minutos.
+positiva = 'sargassum'; ytrain = SargazoTrain.tipo; yTest = SargazoTest.tipo;
+yTrS = string(ytrain); yTeS = string(yTest);
+nTr = numel(imdsTrain.Files); nTe = numel(imdsTest.Files);
+[~, iSel1] = max(tablaAjuste.F1_media); [~, iSel2] = max(tablaAjuste2.F1_media);
+predRF = predsP{2, iSel2}; predMLP1 = predsP{1, iSel1};
+okRF = predRF == yTeS; okMLP1 = predMLP1 == yTeS;
+fprintf('Modelos del reajuste (Tabla 9): exp. 1 = %s · exp. 2 = %s\n', modelosAjustados{iSel1, 1}, modelosColor{iSel2, 1})
+
+% Tamaño, tamaño de archivo y GPS de cada foto (desarrollo y prueba)
+mpTr = zeros(nTr, 1); kbTr = mpTr; gpsTr = false(nTr, 1);
+for i = 1:nTr
+    inf1 = imfinfo(imdsTrain.Files{i}); inf1 = inf1(1);
+    mpTr(i) = inf1.Width * inf1.Height / 1e6; kbTr(i) = inf1.FileSize / 1024; gpsTr(i) = isfield(inf1, 'GPSInfo');
+end
+mpTe = zeros(nTe, 1); kbTe = mpTe; gpsTe = false(nTe, 1);
+for i = 1:nTe
+    inf1 = imfinfo(imdsTest.Files{i}); inf1 = inf1(1);
+    mpTe(i) = inf1.Width * inf1.Height / 1e6; kbTe(i) = inf1.FileSize / 1024; gpsTe(i) = isfield(inf1, 'GPSInfo');
+end
+
+% (a) Atajo de tamaño: ¿cuánto se acierta sólo con el tamaño de la foto?
+Xtam = [log(mpTr) log(kbTr)];
+modsTam = {'Regresión logística', @(X, y) fitclinear(X, y, 'Learner', 'logistic');
+           'Random Forest',       @(X, y) fitcensemble(X, y, 'Method', 'Bag', 'NumLearningCycles', 200)};
+for m = 1:2
+    rng(42); M = zeros(cvp.NumTestSets, 2);
+    for k = 1:cvp.NumTestSets
+        mdl = modsTam{m, 2}(Xtam(training(cvp, k), :), ytrain(training(cvp, k)));
+        r = metricas(ytrain(test(cvp, k)), predict(mdl, Xtam(test(cvp, k), :)), positiva);
+        M(k, :) = [r.exactitud r.F1];
+    end
+    fprintf('(a) Sólo tamaño (log MP, log kB) · %s: exactitud = %.3f ± %.3f · F1 = %.3f ± %.3f\n', ...
+        modsTam{m, 1}, mean(M(:, 1)), std(M(:, 1)), mean(M(:, 2)), std(M(:, 2)))            % ← Anote
+end
+
+% (b) Fotos de noche (brillo medio V < 0.25)
+iV = find(strcmp(nombresColor, 'c_media_V'));
+nocheTr = colorTrain(:, iV) < 0.25; nocheTe = colorTest(:, iV) < 0.25;
+fprintf('(b) Fotos de noche · desarrollo: %d con sargazo, %d sin sargazo · prueba: %d con sargazo, %d sin sargazo\n', ...
+    sum(nocheTr & yTrS == "sargassum"), sum(nocheTr & yTrS == "nosargassum"), ...
+    sum(nocheTe & yTeS == "sargassum"), sum(nocheTe & yTeS == "nosargassum"))              % ← Anote
+rng(42); M = zeros(cvp.NumTestSets, 2);
+for k = 1:cvp.NumTestSets
+    tr = training(cvp, k) & ~nocheTr; te = test(cvp, k) & ~nocheTr;
+    mdl = modelosColor{iSel2, 2}(Xtrain2(tr, :), ytrain(tr));
+    r = metricas(ytrain(te), predict(mdl, Xtrain2(te, :)), positiva); M(k, :) = [r.exactitud r.F1];
+end
+fprintf('(b) %s SURF + color SIN fotos de noche (VC): exactitud = %.3f ± %.3f · F1 = %.3f ± %.3f\n', ...
+    modelosColor{iSel2, 1}, mean(M(:, 1)), std(M(:, 1)), mean(M(:, 2)), std(M(:, 2)))       % ← Anote
+fprintf('(b) Prueba, %s (Tabla 9): exactitud de noche = %.3f (%d fotos) · de día = %.3f (%d fotos)\n', ...
+    modelosColor{iSel2, 1}, mean(okRF(nocheTe)), sum(nocheTe), mean(okRF(~nocheTe)), sum(~nocheTe))  % ← Anote
+
+% (c) Fuente: fotos con GPS en el EXIF (aprox. Collective View) contra sin GPS
+fprintf('(c) Con GPS · desarrollo: %d con sargazo, %d sin sargazo · prueba: %d con sargazo, %d sin sargazo\n', ...
+    sum(gpsTr & yTrS == "sargassum"), sum(gpsTr & yTrS == "nosargassum"), ...
+    sum(gpsTe & yTeS == "sargassum"), sum(gpsTe & yTeS == "nosargassum"))                  % ← Anote
+fprintf('(c) Prueba, %s (Tabla 9): exactitud con GPS = %.3f (%d fotos) · sin GPS = %.3f (%d fotos)\n', ...
+    modelosColor{iSel2, 1}, mean(okRF(gpsTe)), sum(gpsTe), mean(okRF(~gpsTe)), sum(~gpsTe))    % ← Anote
+
+% (d) Fotos de prueba que tenían copia en el desarrollo original
+dsOrig = imageDatastore(fullfile(pwd, 'dataset', 'train'), opciones{:});
+hTrO = cellfun(@huella, dsOrig.Files, 'UniformOutput', false);
+hTeO = cellfun(@huella, imdsTest.Files, 'UniformOutput', false);
+copiaMD5 = ismember(hTeO, hTrO);
+copiaMini = false(nTe, 1); copiaMini(unique(conf.idxB(conf.tipo == "entrenamiento-prueba"))) = true;
+pruebaConCopiaSURF = ["dataset/validation/nosargassum/nosargassum_132.jpg", "dataset/validation/sargassum/sargassum_217.jpg", ...
+    "dataset/validation/sargassum/sargassum_239.jpg", "dataset/validation/sargassum/sargassum_43.jpg", ...
+    "dataset/validation/sargassum/sargassum_74.jpg", "dataset/validation/sargassum/sargassum_137.png", ...
+    "dataset/validation/sargassum/sargassum_119.jpg"];          % revisión SURF (S6, S16, S26, S35, S37, S49 y 2a ronda S16, S21)
+copiaSURF = ismember(rutaRelativa(imdsTest.Files), pruebaConCopiaSURF);
+conCopia = copiaMD5 | copiaMini | copiaSURF;
+fprintf('(d) Fotos de prueba con copia en desarrollo: MD5 = %d · miniatura = %d · SURF = %d · total = %d\n', ...
+    sum(copiaMD5), sum(copiaMini), sum(copiaSURF), sum(conCopia))                          % ← Anote
+fprintf('(d) Exactitud %s: con copia = %.3f (%d fotos) · limpias = %.3f (%d fotos)\n', ...
+    modelosColor{iSel2, 1}, mean(okRF(conCopia)), sum(conCopia), mean(okRF(~conCopia)), sum(~conCopia))   % ← Anote
+fprintf('(d) Exactitud %s sólo SURF: con copia = %.3f · limpias = %.3f\n', ...
+    modelosAjustados{iSel1, 1}, mean(okMLP1(conCopia)), mean(okMLP1(~conCopia)))           % ← Anote
+
+% (e) Sólo color en la prueba (exploratorio: tercer uso de la prueba)
+[~, bC] = max(tablaSoloColor5.F1_media);
+fC = rejilla{filasO(bC), 3};
+tEntC = zeros(1, 3); for rep = 1:3, rng(42); tic; mdlC = fC(colorTrain, ytrain); tEntC(rep) = toc; end
+fprintf('(e) Entrenamiento sólo color (mediana de 3): %.2f s\n', median(tEntC))              % ← Anote
+[predC, scoreC] = predict(mdlC, colorTest);
+tInf = zeros(1, 5); for rep = 1:5, tic; predict(mdlC, colorTest); tInf(rep) = toc; end
+rC = metricas(yTest, predC, positiva);
+colC = string(mdlC.ClassNames) == positiva;
+[~, ~, ~, aucC] = perfcurve(cellstr(yTeS), scoreC(:, colC), positiva);
+okC = string(predC) == yTeS; b = sum(okRF & ~okC); c = sum(~okRF & okC);
+pC = min(1, 2 * binocdf(min(b, c), b + c, 0.5));
+fprintf(['(e) Sólo color en prueba · %s (%s): exactitud = %.3f · precisión = %.3f · sensibilidad = %.3f · ' ...
+    'F1 = %.3f · MCC = %.3f · AUC = %.3f · inferencia = %.3f ms/foto\n'], tablaSoloColor5.clasificador{bC}, ...
+    tablaSoloColor5.combinacion{bC}, rC.exactitud, rC.precision, rC.sensibilidad, rC.F1, rC.MCC, aucC, ...
+    1000 * median(tInf) / nTe)                                                              % ← Anote
+fprintf('(e) McNemar %s SURF + color contra sólo color: sólo A acierta = %d · sólo B acierta = %d · p = %.4f\n', ...
+    modelosColor{iSel2, 1}, b, c, pC)                                                      % ← Anote
+writetable(table(string(tablaSoloColor5.clasificador{bC}), string(tablaSoloColor5.combinacion{bC}), rC.exactitud, ...
+    rC.precision, rC.sensibilidad, rC.F1, rC.MCC, aucC, rC.VP, rC.VN, rC.FP, rC.FN, b, c, pC, ...
+    'VariableNames', {'clasificador', 'combinacion', 'exactitud', 'precision', 'sensibilidad', 'F1', 'MCC', ...
+    'AUC', 'VP', 'VN', 'FP', 'FN', 'solo_RF_acierta', 'solo_color_acierta', 'p_mcnemar'}), 'tabla_solo_color_prueba.csv')
+
+% (f) Errores del MLP sólo SURF (reajuste de la Tabla 9) y el Random Forest con color
+malMLP = ~okMLP1;
+fprintf('(f) Reajuste: errores MLP = %d · errores RF = %d · corregidos por el color = %d · nuevos = %d\n', ...
+    sum(malMLP), sum(~okRF), sum(malMLP & okRF), sum(~malMLP & ~okRF))                      % ← Anote
+FP1 = find(malMLP & yTeS == "nosargassum"); FN1 = find(malMLP & yTeS == "sargassum");
+rng(7); sFP = FP1(randperm(numel(FP1), min(6, numel(FP1)))); sFN = FN1(randperm(numel(FN1), min(6, numel(FN1))));
+muestraR = [sFP(:); sFN(:)]; letras = 'abcdefghijkl';
+figure('Name', 'Errores del reajuste', 'Position', [100 100 1400 560])
+for i = 1:numel(muestraR)
+    subplot(2, 6, i); imshow(leerImagen(imdsTest.Files{muestraR(i)}))
+    if okRF(muestraR(i)), est = 'corrected'; else, est = 'still wrong'; end
+    title(sprintf('(%s) %s', letras(i), est), 'FontSize', 9)
+end
+sgtitle('Errors of the SURF-only MLP (top: false alarms; bottom: missed sargassum) with the SURF + color Random Forest')
+saveas(gcf, 'F18_errores_reajuste.png')
+fprintf('(f) De las 12 fotos de F18, el Random Forest corrigió %d\n', sum(okRF(muestraR)))  % ← Anote
+for i = 1:numel(muestraR)
+    [~, nom, ext] = fileparts(imdsTest.Files{muestraR(i)});
+    fprintf('    (%s) %s%s · %s\n', letras(i), nom, ext, string(okRF(muestraR(i))))
+end
+
+% (g) Validación cruzada repetida (5 pliegues × 10 repeticiones) con las
+% configuraciones ya elegidas. Mismos 50 pliegues para los tres conjuntos.
+% Comparación sólo color contra SURF + color con la prueba t corregida de
+% Nadeau y Bengio: t = media(d) / sqrt((1/n + 1/4) · var(d)), n = 50.
+conjuntos = {'SURF', Xtrain, modelosAjustados(:, 2); 'Sólo color', colorTrain, rejilla(filasO, 3); ...
+             'SURF + color', Xtrain2, modelosColor(:, 2)};
+nomMod = modelosAjustados(:, 1); nM = numel(nomMod);
+F1rep = zeros(3, nM, 50); EXrep = F1rep;
+for s = 1:3
+    for m = 1:nM
+        n = 0;
+        for rep = 1:10
+            rng(100 + rep); cRep = cvpartition(ytrain, 'KFold', 5);
+            for k = 1:5
+                mdl = conjuntos{s, 3}{m}(conjuntos{s, 2}(training(cRep, k), :), ytrain(training(cRep, k)));
+                r = metricas(ytrain(test(cRep, k)), predict(mdl, conjuntos{s, 2}(test(cRep, k), :)), positiva);
+                n = n + 1; F1rep(s, m, n) = r.F1; EXrep(s, m, n) = r.exactitud;
+            end
+        end
+        fprintf('(g) %-12s · %-20s F1 = %.3f ± %.3f · exactitud = %.3f ± %.3f (50 pliegues)\n', conjuntos{s, 1}, ...
+            nomMod{m}, mean(F1rep(s, m, :)), std(F1rep(s, m, :)), mean(EXrep(s, m, :)), std(EXrep(s, m, :)))  % ← Anote
+    end
+end
+filasR = cell(0, 9);
+for s = 1:3
+    for m = 1:nM
+        d = squeeze(F1rep(2, m, :) - F1rep(3, m, :));         % sólo color − SURF + color
+        tNB = mean(d) / sqrt((1/50 + 1/4) * var(d)); pNB = 2 * tcdf(-abs(tNB), 49);
+        filasR(end + 1, :) = {conjuntos{s, 1}, nomMod{m}, mean(F1rep(s, m, :)), std(F1rep(s, m, :)), ...
+            mean(EXrep(s, m, :)), std(EXrep(s, m, :)), mean(d), tNB, pNB};
+    end
+end
+tablaCVrep = cell2table(filasR, 'VariableNames', {'conjunto', 'clasificador', 'F1_media', 'F1_DE', ...
+    'exactitud_media', 'exactitud_DE', 'dif_F1_color_menos_SURFcolor', 't_NB', 'p_NB'});
+writetable(tablaCVrep, 'tabla_cv_repetida.csv')
+for m = 1:nM
+    fprintf('(g) %-20s F1 sólo color − SURF + color = %+.4f · t = %.2f · p = %.3f\n', nomMod{m}, ...
+        tablaCVrep.dif_F1_color_menos_SURFcolor(m), tablaCVrep.t_NB(m), tablaCVrep.p_NB(m))  % ← Anote
+end
+
+% (h) Parejas prueba contra prueba (mismos umbrales que 2A y 11B), para revisar a ojo
+MteT = cell2mat(cellfun(@(f) miniatura(leerImagen(f)), imdsTest.Files, 'UniformOutput', false));
+Dmini = squareform(pdist(MteT, 'cityblock')) / size(MteT, 2);
+Dsurf = squareform(pdist(Xtest, 'cosine'));
+[a1, b1] = find(triu(Dmini <= 0.042, 1)); [a2, b2] = find(triu(Dsurf < 0.10, 1));
+pp = unique([a1 b1; a2 b2], 'rows');
+candP = table(rutaRelativa(imdsTest.Files(pp(:, 1))), rutaRelativa(imdsTest.Files(pp(:, 2))), ...
+    yTeS(pp(:, 1)), yTeS(pp(:, 2)), Dmini(sub2ind(size(Dmini), pp(:, 1), pp(:, 2))), ...
+    Dsurf(sub2ind(size(Dsurf), pp(:, 1), pp(:, 2))), ...
+    'VariableNames', {'archivoA', 'archivoB', 'claseA', 'claseB', 'd_miniatura', 'd_surf'});
+candP = sortrows(candP, 'd_miniatura'); candP.id = (1:height(candP))'; candP = movevars(candP, 'id', 'Before', 1);
+writetable(candP, 'casi_duplicados_prueba_candidatos.csv')
+fprintf('(h) Parejas prueba contra prueba a revisar: %d (miniatura <= 0.042: %d · SURF < 0.10: %d)\n', ...
+    height(candP), numel(a1), numel(a2))                                                    % ← Anote
+delete('F0_revision_prueba_*.png')
+for g = 1:ceil(height(candP) / 12)
+    figure('Position', [40 40 1500 1000], 'Visible', 'off')
+    filas = (g - 1) * 12 + 1 : min(g * 12, height(candP));
+    for k = 1:numel(filas)
+        cP = candP(filas(k), :);
+        subplot(4, 6, 2 * k - 1); imshow(leerImagen(char(fullfile(pwd, cP.archivoA))))
+        title({sprintf('P%d · m = %.3f · s = %.3f', cP.id, cP.d_miniatura, cP.d_surf), char(cP.claseA)}, ...
+            'FontSize', 8, 'Interpreter', 'none')
+        subplot(4, 6, 2 * k); imshow(leerImagen(char(fullfile(pwd, cP.archivoB))))
+        title({sprintf('P%d', cP.id), char(cP.claseB)}, 'FontSize', 8, 'Interpreter', 'none')
+    end
+    sgtitle(sprintf('Parejas prueba-prueba %d a %d de %d (m = miniatura, s = SURF; 0 = iguales)', ...
+        filas(1), filas(end), height(candP)))
+    saveas(gcf, sprintf('F0_revision_prueba_%02d.png', g)); close(gcf)
+end
+fprintf('==== Sección 15 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 16. EXPERIMENTO 3 · Rasgos de una CNN preentrenada (sólo CPU)
+tSeccion = tic; fprintf('\n>>>> Sección 16: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% Requisito: secciones 1 a 15 en memoria.
+% Usa MobileNetV2 si su complemento está instalado; si no (por ejemplo en
+% macOS con procesador Intel, donde no está disponible), usa SqueezeNet, que
+% viene incluida en el Deep Learning Toolbox. Ambas son CNN ligeras,
+% preentrenadas en ImageNet, y se usan SÓLO para extraer rasgos: cada foto (ya
+% en RGB y <= 640 px, con leerImagen) se reduce al tamaño de entrada de la red
+% y se promedian los mapas de la última capa convolucional (promedio global):
+% MobileNetV2 = 1,280 números por foto; SqueezeNet = 512. La red no se
+% reentrena. Después: misma rejilla de 55 combinaciones y mismos pliegues (cvp);
+% cada modelo se reentrena con rng(42) y se evalúa una vez en la prueba.
+% Tarda ~30-60 minutos en CPU.
+positiva = 'sargassum'; ytrain = SargazoTrain.tipo; yTeS = string(SargazoTest.tipo);
+try
+    net = mobilenetv2; nombreCNN = 'MobileNetV2';
+    iGAP = find(arrayfun(@(L) isa(L, 'nnet.cnn.layer.GlobalAveragePooling2DLayer'), net.Layers), 1, 'last');
+    capa = net.Layers(iGAP).Name;
+catch
+    net = squeezenet; nombreCNN = 'SqueezeNet'; capa = 'fire9-concat';
+end
+tam = net.Layers(1).InputSize(1:2);
+fprintf('%s · capa de rasgos: %s · entrada %d × %d\n', nombreCNN, capa, tam)   % ← Anote
+tic
+Xcnn  = rasgosCNN(net, capa, imdsTrain, tam);
+XcnnT = rasgosCNN(net, capa, imdsTest,  tam);
+fprintf('Rasgos extraídos en %.0f s · desarrollo %d × %d · prueba %d × %d\n', toc, size(Xcnn), size(XcnnT))  % ← Anote
+save('sargazo_caracteristicas_cnn.mat', 'Xcnn', 'XcnnT', 'nombreCNN')
+
+% (a) Misma rejilla y mismos pliegues que los experimentos 1 y 2
+[F1n, DEn, EXn] = evaluarRejilla(rejilla(:, 3), Xcnn, ytrain, cvp, positiva, rejilla(:, 1:2));
+tablaRejillaCNN = table(rejilla(:, 1), rejilla(:, 2), F1n, DEn, EXn, 'VariableNames', ...
+    {'clasificador', 'combinacion', 'F1_media', 'F1_DE', 'exactitud_media'});
+writetable(tablaRejillaCNN, 'tabla_rejilla_cnn.csv')
+nombresM = unique(rejilla(:, 1), 'stable');
+modelosCNN = cell(numel(nombresM), 2); filasN = zeros(numel(nombresM), 1);
+for m = 1:numel(nombresM)
+    idx = find(strcmp(rejilla(:, 1), nombresM{m}));
+    [~, b] = max(F1n(idx)); filasN(m) = idx(b);
+    modelosCNN(m, :) = {nombresM{m}, rejilla{idx(b), 3}};
+end
+tablaAjusteCNN = tablaRejillaCNN(filasN, :);
+disp(tablaAjusteCNN)                                                             % ← Anote
+writetable(tablaAjusteCNN, 'tabla_ajuste_cnn.csv')
+
+% (b) Como la sección 12: 5 métricas en VC (rng 42), reentrenamiento, prueba, ROC y tiempos
+filasCVn = cell(0, 12); filasPn = cell(0, 15); curvasN = cell(0, 4); predsN = cell(1, numel(nombresM));
+for m = 1:numel(nombresM)
+    rng(42); M = zeros(cvp.NumTestSets, 5);
+    for k = 1:cvp.NumTestSets
+        mdl = modelosCNN{m, 2}(Xcnn(training(cvp, k), :), ytrain(training(cvp, k)));
+        r = metricas(ytrain(test(cvp, k)), predict(mdl, Xcnn(test(cvp, k), :)), positiva);
+        M(k, :) = [r.exactitud r.precision r.sensibilidad r.F1 r.MCC];
+    end
+    filasCVn(end + 1, :) = [{modelosCNN{m, 1}, tablaAjusteCNN.combinacion{m}}, num2cell(reshape([mean(M); std(M)], 1, []))];
+    rng(42); mdl = modelosCNN{m, 2}(Xcnn, ytrain);
+    tTrain = zeros(1, 3); for rep = 1:3, tic; modelosCNN{m, 2}(Xcnn, ytrain); tTrain(rep) = toc; end
+    [pred, score] = predict(mdl, XcnnT);
+    tInf = zeros(1, 5); for rep = 1:5, tic; predict(mdl, XcnnT); tInf(rep) = toc; end
+    r = metricas(SargazoTest.tipo, pred, positiva); predsN{m} = string(pred);
+    col = string(mdl.ClassNames) == positiva;
+    [fpr, tpr, ~, auc] = perfcurve(cellstr(yTeS), score(:, col), positiva);
+    curvasN(end + 1, :) = {modelosCNN{m, 1}, fpr, tpr, auc};
+    filasPn(end + 1, :) = {modelosCNN{m, 1}, tablaAjusteCNN.combinacion{m}, r.exactitud, r.precision, ...
+        r.sensibilidad, r.F1, r.MCC, auc, r.VP, r.VN, r.FP, r.FN, median(tTrain), 1000 * median(tInf) / size(XcnnT, 1), NaN};
+end
+nomMet = {'exactitud', 'precision', 'sensibilidad', 'F1', 'MCC'};
+tablaCVcnn = cell2table(filasCVn, 'VariableNames', [{'clasificador', 'combinacion'}, ...
+    reshape([strcat(nomMet, '_media'); strcat(nomMet, '_DE')], 1, [])]);
+tablaPcnn = cell2table(filasPn(:, 1:14), 'VariableNames', {'clasificador', 'combinacion', 'exactitud', 'precision', ...
+    'sensibilidad', 'F1', 'MCC', 'AUC', 'VP', 'VN', 'FP', 'FN', 'entrenamiento_s', 'inferencia_ms_por_foto'});
+disp(tablaCVcnn); disp(tablaPcnn)                                                % ← Anote
+writetable(tablaCVcnn, 'tabla_cnn_cv_5metricas.csv'); writetable(tablaPcnn, 'tabla_cnn_prueba.csv')
+
+figure('Name', 'Curvas ROC (CNN)', 'Position', [100 100 600 500]); hold on
+leyendaN = cell(1, size(curvasN, 1));
+for f = 1:size(curvasN, 1)
+    plot(curvasN{f, 2}, curvasN{f, 3}, 'LineWidth', 1.5)
+    leyendaN{f} = sprintf('%s (AUC = %.3f)', nombreIngles(curvasN{f, 1}), curvasN{f, 4});
+end
+plot([0 1], [0 1], 'k:'); axis square
+xlabel('False positive rate (1 − specificity)'); ylabel('Sensitivity (recall)')
+title(['(c) ' nombreCNN ' features']); legend([leyendaN {'Chance'}], 'Location', 'southeast')
+saveas(gcf, 'F19_roc_cnn.png')
+
+% (c) Tiempo de extracción de rasgos por foto (mediana de 30, tras calentamiento)
+I = leerImagen(imdsTest.Files{1}); activations(net, imresize(I, tam), capa, 'ExecutionEnvironment', 'cpu');
+tN = zeros(30, 1);
+for i = 1:30
+    I = leerImagen(imdsTest.Files{i});
+    tic; A = activations(net, imresize(I, tam), capa, 'ExecutionEnvironment', 'cpu'); mean(A, [1 2]); tN(i) = toc;
+end
+fprintf('Extracción %s por foto (mediana): %.1f ms\n', nombreCNN, 1000 * median(tN))         % ← Anote
+
+% (d) McNemar: mejor modelo con la CNN (por VC) contra el RF con SURF + color
+% (Tabla 9) y contra el modelo de sólo color (sección 15e). Holm para las 2.
+[~, iN] = max(tablaAjusteCNN.F1_media); okN = predsN{iN} == yTeS;
+compar = {'SURF + color (Tabla 9)', okRF; 'Sólo color (15e)', okC};
+filasMcN = cell(0, 5);
+for q = 1:2
+    okB = compar{q, 2}; b = sum(okN & ~okB); c = sum(~okN & okB);
+    filasMcN(end + 1, :) = {compar{q, 1}, b, c, min(1, 2 * binocdf(min(b, c), b + c, 0.5)), NaN};
+end
+pv = cell2mat(filasMcN(:, 4)); [ps, o] = sort(pv); ph = zeros(2, 1); ac = 0;
+for i = 1:2, ac = max(ac, min(1, (2 - i + 1) * ps(i))); ph(o(i)) = ac; end
+filasMcN(:, 5) = num2cell(ph);
+for q = 1:2
+    fprintf('McNemar CNN · %s contra %s: sólo CNN acierta = %d · sólo el otro acierta = %d · p = %.4f · p Holm = %.4f\n', ...
+        modelosCNN{iN, 1}, filasMcN{q, 1}, filasMcN{q, 2}, filasMcN{q, 3}, filasMcN{q, 4}, filasMcN{q, 5})  % ← Anote
+end
+writetable(cell2table(filasMcN, 'VariableNames', {'contra', 'solo_CNN_acierta', 'solo_otro_acierta', 'p_valor', 'p_holm'}), ...
+    'tabla_mcnemar_cnn.csv')
+fprintf('==== Sección 16 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
 %% Funciones locales
 function I = leerImagen(archivo)
@@ -1153,4 +1521,24 @@ end
 function m = miniatura(I)
 % Miniatura de 32 × 32 píxeles a color, como un vector de 3,072 valores en [0, 1]
 m = reshape(imresize(im2double(I), [32 32]), 1, []);
+end
+
+function n = nombreIngles(s)
+% Nombre del clasificador en inglés, para las figuras del manuscrito
+mapa = containers.Map({'Regresión logística', 'SVM (RBF)', 'k-NN', 'Random Forest', 'Red neuronal (MLP)'}, ...
+                      {'Logistic regression', 'SVM (RBF)', 'k-NN', 'Random Forest', 'MLP'});
+if isKey(mapa, s), n = mapa(s); else, n = s; end
+end
+
+function X = rasgosCNN(net, capa, imds, tam)
+% Rasgos de una CNN preentrenada: promedio global de los mapas de la capa
+% 'capa' para cada foto (por lotes de 64 para no llenar la memoria)
+n = numel(imds.Files); X = [];
+for i0 = 1:64:n
+    idx = i0:min(i0 + 63, n);
+    aug = augmentedImageDatastore(tam, subset(imds, idx), 'ColorPreprocessing', 'gray2rgb');
+    A = activations(net, aug, capa, 'MiniBatchSize', 32, 'ExecutionEnvironment', 'cpu');   % h × w × c × lote
+    X = [X; double(squeeze(mean(A, [1 2])))'];                                            %#ok<AGROW>
+    if mod(i0 - 1, 640) == 0, fprintf('  CNN: %d de %d fotos\n', idx(end), n); end
+end
 end

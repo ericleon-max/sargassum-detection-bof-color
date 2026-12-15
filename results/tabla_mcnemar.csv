@@ -1,0 +1,6 @@
+modelo_A,modelo_B,aciertos_A,aciertos_B,solo_A_acierta,solo_B_acierta,p_valor,p_holm,significativa_holm
+2: SURF + color · Random Forest,2: SURF + color · Regresión logística,416,384,51,19,0.000166041820603018,0.000664167282412072,1
+2: SURF + color · Random Forest,2: SURF + color · SVM (RBF),416,422,21,27,0.470879013621712,0.941758027243424,0
+2: SURF + color · Random Forest,2: SURF + color · k-NN,416,397,48,29,0.0395395328779778,0.118618598633933,0
+2: SURF + color · Random Forest,2: SURF + color · Red neuronal (MLP),416,415,30,29,1,1,0
+1: SURF en gris · Red neuronal (MLP),2: SURF + color · Random Forest,375,416,29,70,4.60624296437474e-05,0.000230312148218737,1

@@ -1,30 +1,36 @@
-# Sargassum detection in beach images (bag of features + color)
+# Sargassum detection in citizen beach images (SURF, color and pretrained CNN features)
 
-MATLAB code and results for the manuscript **"Detecting Sargassum in Beach Images with a Visual Bag of Features and Color Descriptors: Classical Classifiers versus a Neural Network"** (E. D. Leon Gonzalez, O. A. Aguirre Castro, E. Inzunza González; UABC, 2026).
+MATLAB code and results for the manuscript **"Sargassum Detection in Citizen Beach Images: A Leakage Audit and a Comparison of Color Descriptors, SURF and Pretrained CNN Features"** (preprint, version 1.2) (E. D. Leon Gonzalez, O. A. Aguirre Castro, E. Inzunza González; UABC, 2026).
 
-The script classifies each beach image as **sargassum / no sargassum**. It describes each image with a bag of 200 SURF visual words plus 48 color features (248 per image) and compares five classifiers: logistic regression (baseline), SVM (RBF), k-NN, Random Forest and an MLP neural network.
+The script classifies each beach image as **sargassum / no sargassum**. It describes each image with three kinds of features: a bag of 200 SURF visual words, 48 color features, and 512 features from a pretrained SqueezeNet CNN used without retraining. It compares five classifiers: logistic regression (baseline), SVM (RBF), k-NN, Random Forest and an MLP neural network.
 
 ![Pipeline](figures/pipeline.png)
 
 ## Main results (480 held-out test images)
 
-| Features | Model | Accuracy | F1 | MCC | ROC AUC |
-|---|---|---|---|---|---|
-| SURF only | MLP (selected by CV) | 78.1% | 79.0% | 0.564 | 0.867 |
-| SURF + color | Random Forest (selected by CV) | 86.7% | 86.4% | 0.734 | 0.953 |
+| Features | Model | Accuracy | F1 | MCC | ROC AUC | Time per image (CPU) |
+|---|---|---|---|---|---|---|
+| SURF only | MLP (selected by CV) | 78.1% | 79.0% | 0.564 | 0.866 | – |
+| Color only (48) | Random Forest | 86.5% | 86.4% | 0.729 | 0.943 | 8.2 ms |
+| SURF + color | Random Forest (selected by CV) | 86.7% | 86.4% | 0.734 | 0.953 | 24.9 ms |
+| SqueezeNet (512) | SVM (selected by CV) | 91.5% | 91.1% | 0.832 | 0.967 | 72.7 ms |
 
-Cross-validation F1 (5 folds, development set): 78.6 ± 1.0% (SURF only, SVM) → 89.3 ± 1.9% (SURF + color, Random Forest).
-Speed: about 24.2 ms per image (≈ 41 images/s) on an Intel Core i7-8750H CPU, without a GPU.
+Cross-validation F1 (5 folds, development set): about 79% (SURF only) → 89.3 ± 1.9% (SURF + color, Random Forest);
+89.2 ± 2.1% with color only; 92.9 ± 1.8% with SqueezeNet features (SVM). In a repeated cross-validation (5 × 10 folds),
+color only and SURF + color did not differ (Nadeau–Bengio corrected t-test). SqueezeNet + SVM was significantly better than
+both color models on the test set (exact McNemar test, Holm-adjusted p = 0.014). Times measured on an Intel Core i7-8750H CPU, without a GPU.
 
 **Integrity audit.** Before training, 47 exact duplicates (MD5), 49 near-duplicates (copies resized,
 recompressed, recolored or cropped; confirmed one by one by visual review) and 2 images without usable
-content were removed from the development set, which leaves 1,822 development images. The test set
-(480 images) is not modified. The review decisions are stored in `results/revision_casi_duplicados.csv`
+content were removed from the development set, which leaves 1,822 development images. Before the audit, 41 of the 480 test images had an exact or
+near-identical copy in the development set. The test set (480 images) is not modified; a final check found 6 pairs of
+the same photograph inside it (5 redundant images). The review decisions are stored in `results/revision_casi_duplicados.csv`
 and `casi_duplicados_surf_revisados.csv`.
 
 ## Requirements
 
-- MATLAB R2021b (tested), with Computer Vision Toolbox and Statistics and Machine Learning Toolbox.
+- MATLAB R2021b (tested), with Computer Vision Toolbox, Image Processing Toolbox, Statistics and Machine Learning Toolbox and Deep Learning Toolbox (section 16).
+- Section 16 uses MobileNetV2 if its support package is installed; otherwise it uses SqueezeNet, which is included in the Deep Learning Toolbox (MobileNetV2 is not available for macOS on Intel processors).
 - macOS for one step: the only CMYK JPEG in the dataset is converted with the macOS tool `sips` (function `leerImagen`). On other systems, convert that image to RGB once by hand.
 
 ## How to run
@@ -44,8 +50,11 @@ and `casi_duplicados_surf_revisados.csv`.
 | 8-10 | 48 color features; same grid with SURF + color; test | `tabla_rejilla_color.csv`, `F5`–`F7` |
 | 11 | Exploratory data analysis | `eda_*.csv`, `F8`–`F13` |
 | 11B | Second near-duplicate check with SURF histograms (crops with another aspect ratio); skips pairs already reviewed in `casi_duplicados_surf_revisados.csv` | `F0_revision_surf_*.png`, `casi_duplicados_surf_candidatos.csv` |
-| 12 | Reproducible run: 5 metrics (CV and test), ROC, timing | `tabla_cv_5metricas.csv`, `tabla_prueba_5metricas.csv`, `F14`, `entorno_matlab.txt` (local only, not tracked) |
+| 12 | Reproducible run: 5 metrics (CV and test), ROC, timing, McNemar | `tabla_cv_5metricas.csv`, `tabla_prueba_5metricas.csv`, `tabla_mcnemar.csv`, `F14`, `F17`, `entorno_matlab.txt` (local only, not tracked) |
+| 12B | Holm adjustment of the McNemar tests | `tabla_mcnemar.csv` |
 | 13-14 | SURF examples; color-only full grid | `F15`, `F16`, `tabla_solo_color_5metricas.csv` |
+| 15 | Review analyses: size-only baseline, night images, GPS metadata, test images with copies, color only on the test set, refit errors, repeated CV (5 × 10), test–test near-duplicates | `tabla_solo_color_prueba.csv`, `tabla_cv_repetida.csv`, `casi_duplicados_prueba_candidatos.csv`, `F18`, `F0_revision_prueba_*.png` |
+| 16 | Experiment 3: pretrained CNN features (SqueezeNet), same grid and folds, test, ROC, timing, McNemar | `tabla_rejilla_cnn.csv`, `tabla_ajuste_cnn.csv`, `tabla_cnn_cv_5metricas.csv`, `tabla_cnn_prueba.csv`, `tabla_mcnemar_cnn.csv`, `F19` |
 
 ## Repository structure
 
@@ -53,7 +62,7 @@ and `casi_duplicados_surf_revisados.csv`.
 ├── SargazoIdentification.m   main script (comments in Spanish)
 ├── casi_duplicados_surf_revisados.csv   SURF pairs already reviewed as different photos (read by section 11B)
 ├── dataset/                  images go here (not tracked; see dataset/README.md)
-├── results/                  CSV tables produced by the script
+├── results/                  CSV tables produced by the script and the console log of the final run
 ├── figures/                  figures produced by the script
 └── docs/dataset_cards/       dataset cards (D1–D3) and search log
 ```

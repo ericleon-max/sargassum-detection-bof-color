@@ -1,0 +1,3 @@
+contra,solo_CNN_acierta,solo_otro_acierta,p_valor,p_holm
+SURF + color (Tabla 9),48,25,0.00954221142586552,0.014168505347761
+Sólo color (15e),49,25,0.00708425267388049,0.014168505347761

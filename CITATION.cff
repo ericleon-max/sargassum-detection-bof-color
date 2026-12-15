@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Detecting Sargassum in Beach Images with a Visual Bag of Features and Color Descriptors"
+title: "Sargassum Detection in Citizen Beach Images: A Leakage Audit and a Comparison of Color Descriptors, SURF and Pretrained CNN Features"
 type: software
 authors:
   - family-names: "Leon Gonzalez"
@@ -16,12 +16,14 @@ authors:
     given-names: "Everardo"
     orcid: "https://orcid.org/0000-0002-7994-9774"
     affiliation: "Universidad Autónoma de Baja California (UABC)"
-version: "1.1"
-date-released: "2026-12-13"
+version: "1.2"
+date-released: "2026-12-15"
 keywords:
   - sargassum
   - SURF
   - bag of features
   - color histogram
   - random forest
+  - SqueezeNet
+  - data leakage
   - MATLAB
