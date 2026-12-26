@@ -1,0 +1,245 @@
+
+>>>> Sección 1-2: corriendo... (10:55:13)
+Entrenamiento (dataset/train) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     960 
+    sargassum       960 
+
+Prueba (dataset/validation) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     240 
+    sargassum       240 
+
+Entrenamiento: 1920 fotos · Prueba: 480 fotos
+Fotos de train que también están en validation: 24
+Copias repetidas dentro de train: 23
+Fotos repetidas dentro de validation: 0
+Entrenamiento sin repetidas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     935 
+    sargassum       938 
+
+==== Sección 1-2 TERMINADA en 9 s (10:55:23) ====
+
+
+>>>> Sección 2A: corriendo... (10:55:45)
+Miniaturas calculadas en 78 s
+   distancia <= 0.01: 21 parejas
+   distancia <= 0.02: 25 parejas
+   distancia <= 0.03: 48 parejas
+   distancia <= 0.04: 148 parejas
+   distancia <= 0.05: 484 parejas
+   distancia <= 0.06: 1205 parejas
+Hay 1205 parejas; se revisan las 180 más parecidas (distancia <= 0.0420)
+Parejas candidatas a revisar: 180 · entrenamiento-prueba: 83 · entrenamiento-entrenamiento: 97 · etiqueta distinta: 5
+Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _15.png
+Imágenes casi vacías (desviación < 0.03): 2 · en train: 2 · en prueba: 0
+==== Sección 2A TERMINADA en 233 s (10:59:37) ====
+
+
+>>>> Sección 2B: corriendo... (10:59:58)
+Imágenes inválidas que se quitan · train: 2 · prueba: 0
+Copias de la revisión SURF que se quitan de train: 19
+Parejas candidatas: 180 · confirmadas como la misma foto: 32 · descartadas en la revisión: 148
+  confirmadas entrenamiento-prueba: 13 (fotos de prueba distintas: 12)
+  confirmadas entrenamiento-entrenamiento: 19
+  confirmadas con etiqueta distinta: 0
+  fotos que se quitan de train: 51 (casi duplicadas: 30 · revisión SURF: 19 · inválidas: 2)
+Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     926 
+    sargassum       896 
+
+==== Sección 2B TERMINADA en 1 s (10:59:59) ====
+
+
+>>>> Sección 3: corriendo... (11:01:06)
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Selecting feature point locations using the Detector method.
+* Extracting SURF features from the selected feature point locations.
+** <a href="matlab:doc('detectSURFFeatures')">detectSURFFeatures</a> is used to detect key points for feature extraction.
+
+* Extracting features from 1822 images...
+>>>> Sección 1-2: corriendo... (17:19:25)
+Entrenamiento (dataset/train) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     960 
+    sargassum       960 
+
+Prueba (dataset/validation) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     240 
+    sargassum       240 
+
+Entrenamiento: 1920 fotos · Prueba: 480 fotos
+Fotos de train que también están en validation: 24
+Copias repetidas dentro de train: 23
+Fotos repetidas dentro de validation: 0
+Entrenamiento sin repetidas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     935 
+    sargassum       938 
+
+==== Sección 1-2 TERMINADA en 8 s (17:19:32) ====
+
+
+>>>> Sección 2A: corriendo... (17:20:25)
+Miniaturas calculadas en 40 s
+   distancia <= 0.01: 21 parejas
+   distancia <= 0.02: 25 parejas
+   distancia <= 0.03: 48 parejas
+   distancia <= 0.04: 148 parejas
+   distancia <= 0.05: 484 parejas
+   distancia <= 0.06: 1205 parejas
+Hay 1205 parejas; se revisan las 180 más parecidas (distancia <= 0.0420)
+Parejas candidatas a revisar: 180 · entrenamiento-prueba: 83 · entrenamiento-entrenamiento: 97 · etiqueta distinta: 5
+Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _15.png
+Imágenes casi vacías (desviación < 0.03): 2 · en train: 2 · en prueba: 0
+==== Sección 2A TERMINADA en 122 s (17:22:26) ====
+
+
+>>>> Sección 2B: corriendo... (17:22:41)
+Imágenes inválidas que se quitan · train: 2 · prueba: 0
+Copias de la revisión SURF que se quitan de train: 19
+Parejas candidatas: 180 · confirmadas como la misma foto: 32 · descartadas en la revisión: 148
+  confirmadas entrenamiento-prueba: 13 (fotos de prueba distintas: 12)
+  confirmadas entrenamiento-entrenamiento: 19
+  confirmadas con etiqueta distinta: 0
+  fotos que se quitan de train: 51 (casi duplicadas: 30 · revisión SURF: 19 · inválidas: 2)
+Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     926 
+    sargassum       896 
+
+==== Sección 2B TERMINADA en 1 s (17:22:42) ====
+
+
+>>>> Sección 3: corriendo... (17:23:02)
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Selecting feature point locations using the Detector method.
+* Extracting SURF features from the selected feature point locations.
+** <a href="matlab:doc('detectSURFFeatures')">detectSURFFeatures</a> is used to detect key points for feature extraction.
+
+* Extracting features from 1822 images...done. Extracted 611482 features.
+
+* Keeping 80 percent of the strongest features from each category.
+
+* Balancing the number of features across all image categories to improve clustering.
+** Image category 1 has the least number of strongest features: 144981.
+** Using the strongest 144981 features from each of the other image categories.
+
+* Creating a 200 word visual vocabulary.
+* Number of levels: 1
+* Branching factor: 200
+* Number of clustering steps: 1
+
+* [Step 1/1] Clustering vocabulary level 1.
+* Number of features          : 289962
+* Number of clusters          : 200
+* Initializing cluster centers...1.00%1.50%2.00%2.50%3.00%3.50%4.00%4.50%5.00%5.50%6.00%6.50%7.00%7.50%8.00%8.50%9.00%9.50%10.00%10.50%11.00%11.50%12.00%12.50%13.00%13.50%14.00%14.50%15.00%15.50%16.00%16.50%17.00%17.50%18.00%18.50%19.00%19.50%20.00%20.50%21.00%21.50%22.00%22.50%23.00%23.50%24.00%24.50%25.00%25.50%26.00%26.50%27.00%27.50%28.00%28.50%29.00%29.50%30.00%30.50%31.00%31.50%32.00%32.50%33.00%33.50%34.00%34.50%35.00%35.50%36.00%36.50%37.00%37.50%38.00%38.50%39.00%39.50%40.00%40.50%41.00%41.50%42.00%42.50%43.00%43.50%44.00%44.50%45.00%45.50%46.00%46.50%47.00%47.50%48.00%48.50%49.00%49.50%50.00%50.50%51.00%51.50%52.00%52.50%53.00%53.50%54.00%54.50%55.00%55.50%56.00%56.50%57.00%57.50%58.00%58.50%59.00%59.50%60.00%60.50%61.00%61.50%62.00%62.50%63.00%63.50%64.00%64.50%65.00%65.50%66.00%66.50%67.00%67.50%68.00%68.50%69.00%69.50%70.00%70.50%71.00%71.50%72.00%72.50%73.00%73.50%74.00%74.50%75.00%75.50%76.00%76.50%77.00%77.50%78.00%78.50%79.00%79.50%80.00%80.50%81.00%81.50%82.00%82.50%83.00%83.50%84.00%84.50%85.00%85.50%86.00%86.50%87.00%87.50%88.00%88.50%89.00%89.50%90.00%90.50%91.00%91.50%92.00%92.50%93.00%93.50%94.00%94.50%95.00%95.50%96.00%96.50%97.00%97.50%98.00%98.50%99.00%99.50%100.00%.
+* Clustering...completed 0/100 iterations completed 1/100 iterations (~0.66 seconds/iteration)completed 2/100 iterations (~0.73 seconds/iteration)completed 3/100 iterations (~0.65 seconds/iteration)completed 4/100 iterations (~0.65 seconds/iteration)completed 5/100 iterations (~0.62 seconds/iteration)completed 6/100 iterations (~0.61 seconds/iteration)completed 7/100 iterations (~0.59 seconds/iteration)completed 8/100 iterations (~0.59 seconds/iteration)completed 9/100 iterations (~0.61 seconds/iteration)completed 10/100 iterations (~0.59 seconds/iteration)completed 11/100 iterations (~0.60 seconds/iteration)completed 12/100 iterations (~0.62 seconds/iteration)completed 13/100 iterations (~0.59 seconds/iteration)completed 14/100 iterations (~0.60 seconds/iteration)completed 15/100 iterations (~0.60 seconds/iteration)completed 16/100 iterations (~0.61 seconds/iteration)...converged in 16 iterations.
+
+* Finished creating Bag-Of-Features
+
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 1822 images...done.
+
+Encoding images using Bag-Of-Features.
+--------------------------------------
+* Image category 1: nosargassum
+* Image category 2: sargassum
+* Encoding 480 images...done.
+Características extraídas en 178 s
+==== Sección 3 TERMINADA en 178 s (17:27:02) ====
+
+
+>>>> Sección 4: corriendo... (17:27:26)
+==== Sección 4 TERMINADA en 0 s (17:27:26) ====
+
+
+>>>> Sección 5B: corriendo... (17:27:47)
+Regresión logística  F1 = 0.745 ± 0.014 · exactitud = 0.739
+SVM (RBF)            F1 = 0.785 ± 0.009 · exactitud = 0.791
+k-NN                 F1 = 0.767 ± 0.012 · exactitud = 0.740
+Random Forest        F1 = 0.757 ± 0.020 · exactitud = 0.756
+Red neuronal (MLP)   F1 = 0.745 ± 0.012 · exactitud = 0.748
+         <strong>clasificador</strong>          <strong>F1_media</strong>      <strong>F1_DE</strong>      <strong>exactitud_media</strong>
+    <strong>_______________________</strong>    <strong>________</strong>    <strong>_________</strong>    <strong>_______________</strong>
+
+    {'Regresión logística'}    0.74467      0.014143        0.73875    
+    {'SVM (RBF)'          }    0.78516     0.0086807        0.79089    
+    {'k-NN'               }    0.76686      0.011628         0.7404    
+    {'Random Forest'      }    0.75666      0.019682        0.75579    
+    {'Red neuronal (MLP)' }     0.7455      0.011987        0.74754    
+
+==== Sección 5B TERMINADA en 16 s (17:28:04) ====
+
+
+>>>> Sección 18: corriendo... (17:29:45)
+Comprobación de pliegues: F1 del k-NN = 0.904215 · en la tabla = 0.904215
+AVISO: SURF eligió el borde superior de la rejilla (lambda = 0.1)
+(a) Logística corregida · SURF         lambda = 0.1 · F1 VC = 0.764 ± 0.019 (sin ajustar 0.745) · prueba: exactitud = 0.762 · F1 = 0.765 · AUC = 0.853
+(a) Logística corregida · Color        lambda = 1e-05 · F1 VC = 0.864 ± 0.011 (sin ajustar 0.860) · prueba: exactitud = 0.840 · F1 = 0.836 · AUC = 0.915
+AVISO: SURF + color eligió el borde superior de la rejilla (lambda = 0.1)
+(a) Logística corregida · SURF + color lambda = 0.1 · F1 VC = 0.846 ± 0.016 (sin ajustar 0.841) · prueba: exactitud = 0.848 · F1 = 0.847 · AUC = 0.932
+AVISO: SqueezeNet eligió el borde superior de la rejilla (lambda = 0.1)
+(a) Logística corregida · SqueezeNet   lambda = 0.1 · F1 VC = 0.910 ± 0.013 (sin ajustar 0.887) · prueba: exactitud = 0.896 · F1 = 0.891 · AUC = 0.960
+(b) VC repetida · SURF         F1 = 0.770 ± 0.021 · exactitud = 0.772 ± 0.020
+(b) VC repetida · Color        F1 = 0.858 ± 0.018 · exactitud = 0.861 ± 0.017
+(b) VC repetida · SURF + color F1 = 0.854 ± 0.019 · exactitud = 0.856 ± 0.019
+(b) F1 sólo color − SURF + color = +0.0039 · t = 0.42 · p = 0.6770
+(c) SURF         · Regresión logística  aciertos = 366 · AUC = 0.853
+(c) SURF         · SVM (RBF)            aciertos = 380 · AUC = 0.872
+(c) SURF         · k-NN                 aciertos = 362 · AUC = 0.841
+(c) SURF         · Random Forest        aciertos = 376 · AUC = 0.859
+(c) SURF         · Red neuronal (MLP)   aciertos = 375 · AUC = 0.866
+(c) SURF + color · Regresión logística  aciertos = 407 · AUC = 0.932
+(c) SURF + color · SVM (RBF)            aciertos = 422 · AUC = 0.946
+(c) SURF + color · k-NN                 aciertos = 397 · AUC = 0.898
+(c) SURF + color · Random Forest        aciertos = 416 · AUC = 0.953
+(c) SURF + color · Red neuronal (MLP)   aciertos = 415 · AUC = 0.937
+(c) SqueezeNet   · Regresión logística  aciertos = 430 · AUC = 0.960
+(c) SqueezeNet   · SVM (RBF)            aciertos = 439 · AUC = 0.967
+(c) SqueezeNet   · k-NN                 aciertos = 421 · AUC = 0.942
+(c) SqueezeNet   · Random Forest        aciertos = 421 · AUC = 0.948
+(c) SqueezeNet   · Red neuronal (MLP)   aciertos = 433 · AUC = 0.966
+(c) McNemar RF contra logística corregida (SURF + color): sólo RF = 33 · sólo logística = 24 · p = 0.2892 · p Holm = 0.8677
+(c) McNemar logística SURF + color contra SURF: sólo con color = 55 · sólo sin color = 14 · p = 0.0000 · p Holm = 0.0000
+(c) Holm con las 13 pruebas juntas · SqueezeNet contra SURF + color = 0.0573 · contra sólo color = 0.0496
+  CNN: 64 de 98 fotos
+(d) Entrenamiento: original = 1920 · con copias = 1867 · limpio = 1822 · fotos de prueba con copia = 41 (esperado 1920 · 1867 · 1822 · 41)
+(d) Color        · logística: todas = 0.838 / 0.840 / 0.840 · 41 con copia = 0.829 / 0.829 / 0.829 (original / con copias / limpio)
+(d) SURF + color · logística: todas = 0.848 / 0.850 / 0.848 · 41 con copia = 0.829 / 0.829 / 0.805 (original / con copias / limpio)
+(d) SqueezeNet   · logística: todas = 0.896 / 0.898 / 0.896 · 41 con copia = 0.927 / 0.927 / 0.902 (original / con copias / limpio)
+(d) Promedio de los 15 modelos, original − limpio: todas = +0.0068 · 41 con copia = +0.0876 · 439 sin copia = -0.0008
+==== Sección 18 TERMINADA en 84 s (17:31:09) ====
+
+diary off

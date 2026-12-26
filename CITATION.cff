@@ -16,8 +16,8 @@ authors:
     given-names: "Everardo"
     orcid: "https://orcid.org/0000-0002-7994-9774"
     affiliation: "Universidad Autónoma de Baja California (UABC)"
-version: "1.2"
-date-released: "2026-12-15"
+version: "1.3"
+date-released: "2026-12-25"
 keywords:
   - sargassum
   - SURF

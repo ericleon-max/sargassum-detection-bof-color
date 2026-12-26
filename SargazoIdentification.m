@@ -1421,6 +1421,436 @@ writetable(cell2table(filasMcN, 'VariableNames', {'contra', 'solo_CNN_acierta', 
     'tabla_mcnemar_cnn.csv')
 fprintf('==== Sección 16 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
+%% 17. EFECTO DE LA FUGA, ERRORES DE LA CNN Y REGRESIÓN LOGÍSTICA ESTANDARIZADA
+tSeccion = tic; fprintf('\n>>>> Sección 17: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% Se puede correr SOLA después de las secciones 1-2, 2A y 2B (unos 3 minutos):
+% lo demás lo lee de los .mat que guardaron las secciones 4, 8 y 16.
+% (a) Fuga: los modelos ya elegidos se entrenan con tres versiones del desarrollo
+%       original = 1,920 fotos, como las publicaron los autores
+%       con copias = las 1,822 limpias + las 45 copias de fotos de prueba
+%       limpio   = 1,822 fotos después de la auditoría
+%     y se evalúan en las mismas 480 fotos: todas, las 41 que tenían copia y
+%     las 439 que no. Si la fuga infla el resultado, se nota en las 41.
+%     10 semillas por modelo, porque RF, MLP y otros cambian con el azar.
+%     El vocabulario SURF es el mismo en los tres casos (el de las 1,822).
+% (b) Errores de SqueezeNet + SVM y umbral para no perder tanto sargazo
+%     (el umbral se elige sólo con validación cruzada, no con la prueba).
+% (c) Regresión logística: con más de 100 características fitclinear cambia
+%     solo de algoritmo (BFGS a SGD). Se repite con LBFGS, sin y con
+%     estandarización, para saber si por eso empeoraba al agregar SURF.
+% (d) McNemar del MISMO clasificador con SURF contra SURF + color.
+% Es análisis exploratorio: aquí no se elige ningún modelo. Tarda ~25-40 minutos.
+if ~exist('conf', 'var') || ~exist('imdsTrain', 'var') || ~exist('imdsTest', 'var')
+    error('Corra antes las secciones 1-2, 2A y 2B.')
+end
+positiva = 'sargassum';
+D1 = load('sargazo_caracteristicas.mat', 'bag');
+D2 = load('sargazo_caracteristicas_color.mat', 'SargazoTrain2', 'SargazoTest2');
+D3 = load('sargazo_caracteristicas_cnn.mat', 'Xcnn', 'XcnnT', 'nombreCNN');
+if ~strcmp(D3.nombreCNN, 'SqueezeNet'), error('Esta sección espera rasgos de SqueezeNet.'); end
+net17 = squeezenet; capa17 = 'fire9-concat'; tam17 = net17.Layers(1).InputSize(1:2);
+XA17 = D2.SargazoTrain2{:, 1:248};  XB17 = D2.SargazoTest2{:, 1:248};      % 1-200 SURF · 201-248 color
+yA17 = D2.SargazoTrain2.tipo;       yB17 = D2.SargazoTest2.tipo;  yBs = string(yB17);
+nA = numel(yA17); nB = numel(yB17);
+
+% Comprobación: los .mat y las fotos en memoria van en el mismo orden
+if numel(imdsTrain.Files) ~= nA || numel(imdsTest.Files) ~= nB || ...
+        any(string(imdsTrain.Labels) ~= string(yA17)) || any(string(imdsTest.Labels) ~= yBs)
+    error('Las fotos en memoria no coinciden con los .mat. Corra 1-2, 2A y 2B otra vez.')
+end
+iv = round(linspace(1, nA, 12))'; iw = round(linspace(1, nB, 12))';
+difC = max([max(abs(extraerColor(imdsTrain.Files(iv)) - XA17(iv, 201:248)), [], 'all'), ...
+            max(abs(extraerColor(imdsTest.Files(iw))  - XB17(iw, 201:248)), [], 'all')]);
+difN = max(abs(rasgosCNN(net17, capa17, subset(imdsTrain, iv), tam17) - D3.Xcnn(iv, :)), [], 'all') / max(abs(D3.Xcnn(:)));
+fprintf('Comprobación del orden (debe ser casi 0): color = %.1e · CNN = %.1e\n', difC, difN)   % ← Anote
+if difC > 1e-6 || difN > 1e-2, error('Las características guardadas no corresponden a estas fotos.'); end
+
+% Características de las 98 fotos que quitó la auditoría
+dsO17 = imageDatastore(fullfile(pwd, 'dataset', 'train'), 'IncludeSubfolders', true, ...
+    'LabelSource', 'foldernames', 'FileExtensions', {'.jpg', '.jpeg', '.png'});
+dsO17.ReadFcn = @leerImagen;
+rutaO = rutaRelativa(dsO17.Files); nO = numel(rutaO);
+[enLimpio, lugar] = ismember(rutaO, rutaRelativa(imdsTrain.Files));
+quitadas = find(~enLimpio); dsQ = subset(dsO17, quitadas);
+XsurfQ = double(encode(D1.bag, dsQ, 'Verbose', false)); XsurfQ(~isfinite(XsurfQ)) = 0;
+XcolQ  = extraerColor(dsQ.Files);
+XcnnQ  = rasgosCNN(net17, capa17, dsQ, tam17);
+XO = zeros(nO, 248);  XO(enLimpio, :) = XA17(lugar(enLimpio), :);     XO(quitadas, :) = [XsurfQ XcolQ];
+XOn = zeros(nO, 512); XOn(enLimpio, :) = D3.Xcnn(lugar(enLimpio), :); XOn(quitadas, :) = XcnnQ;
+yO = dsO17.Labels;
+
+% Copias de fotos de prueba: idénticas (MD5), de la miniatura (2B) y de la revisión SURF (11B)
+hO = cellfun(@huella, dsO17.Files, 'UniformOutput', false);
+hB = cellfun(@huella, imdsTest.Files, 'UniformOutput', false);
+tp17 = conf.tipo == "entrenamiento-prueba";
+gemelasSURF = ["dataset/train/nosargassum/nosargassum_26.jpg"; "dataset/train/sargassum/sargassum_169.jpg"; ...
+    "dataset/train/sargassum/sargassum_266.jpg"; "dataset/train/sargassum/sargassum_354.jpg"; ...
+    "dataset/train/sargassum/sargassum_740.jpg"; "dataset/train/sargassum/sargassum_919.jpg"; ...
+    "dataset/train/sargassum/sargassum_131.jpg"; "dataset/train/sargassum/sargassum_861.jpg"];
+esGemela = ismember(hO, hB) | ismember(rutaO, rutaRelativa(conf.archivoA(tp17))) | ismember(rutaO, gemelasSURF);
+pruebaSURF = ["dataset/validation/nosargassum/nosargassum_132.jpg"; "dataset/validation/sargassum/sargassum_217.jpg"; ...
+    "dataset/validation/sargassum/sargassum_239.jpg"; "dataset/validation/sargassum/sargassum_43.jpg"; ...
+    "dataset/validation/sargassum/sargassum_74.jpg"; "dataset/validation/sargassum/sargassum_137.png"; ...
+    "dataset/validation/sargassum/sargassum_119.jpg"];
+rutaB = rutaRelativa(imdsTest.Files);
+conCopia17 = ismember(hB, hO) | ismember(rutaB, rutaRelativa(conf.archivoB(tp17))) | ismember(rutaB, pruebaSURF);
+
+% Los tres conjuntos de entrenamiento (el limpio, en el mismo orden que las secciones 12 y 16)
+fL = find(enLimpio); [~, oL] = sort(lugar(enLimpio)); idxLimpio = fL(oL);
+brazos = {'original', (1:nO)'; 'con copias', [idxLimpio; find(esGemela)]; 'limpio', idxLimpio};
+fprintf('Entrenamiento: original = %d · con copias = %d · limpio = %d fotos (esperado 1920 · 1867 · 1822)\n', ...
+    cellfun(@numel, brazos(:, 2)))                                                       % ← Anote
+fprintf('Copias de fotos de prueba = %d (esperado 45) · fotos de prueba con copia = %d (esperado 41)\n', ...
+    sum(esGemela), sum(conCopia17))                                                      % ← Anote
+if any(enLimpio(esGemela)), error('Quedó una copia de la prueba en el conjunto limpio.'); end
+
+% Hiperparámetros ya elegidos por validación cruzada (Tabla 6 y su pie)
+conj17 = {'Color',         XO(:, 201:248), XB17(:, 201:248), modelosFijos(1e-6, 100, 20, 11, 'euclidean', 14, [128 64], 1e-3);
+          'SURF + color',  XO,             XB17,             modelosFijos(1e-4, 1, 'auto', 5, 'cosine', 50, [128 64], 1e-3);
+          'SqueezeNet',    XOn,            D3.XcnnT,         modelosFijos(1e-6, 100, 20, 5, 'cosine', 14, 32, 1e-4)};
+
+% ---------- (a) Efecto de la fuga ----------
+sem17 = [42 1:9]; nS = numel(sem17); nM17 = 5;
+ok17 = false(nB, 3, nM17, 3, nS); F17 = zeros(3, nM17, 3, nS);     % foto × conjunto × modelo × brazo × semilla
+for s = 1:3
+    for m = 1:nM17
+        for a = 1:3
+            ia17 = brazos{a, 2};
+            for q = 1:nS
+                rng(sem17(q)); mdl = conj17{s, 4}{m, 2}(conj17{s, 2}(ia17, :), yO(ia17));
+                p17 = string(predict(mdl, conj17{s, 3}));
+                ok17(:, s, m, a, q) = p17 == yBs;
+                r = metricas(yB17, p17, positiva); F17(s, m, a, q) = r.F1;
+            end
+        end
+        exT = squeeze(mean(ok17(:, s, m, :, :), 1));                % brazo × semilla
+        fprintf('(a) %-13s · %-20s exactitud: original = %.3f · con copias = %.3f · limpio = %.3f (%.0f s)\n', ...
+            conj17{s, 1}, conj17{s, 4}{m, 1}, mean(exT, 2), toc(tSeccion))
+    end
+end
+filasF = cell(0, 17);
+for s = 1:3
+    for m = 1:nM17
+        exT = squeeze(mean(ok17(:, s, m, :, :), 1));
+        exC = squeeze(mean(ok17(conCopia17, s, m, :, :), 1));
+        exN = squeeze(mean(ok17(~conCopia17, s, m, :, :), 1));
+        dO = exT(1, :) - exT(3, :); dG = exT(2, :) - exT(3, :);     % diferencia con la misma semilla
+        b = sum(ok17(:, s, m, 1, 1) & ~ok17(:, s, m, 3, 1)); c = sum(~ok17(:, s, m, 1, 1) & ok17(:, s, m, 3, 1));
+        filasF(end + 1, :) = [conj17(s, 1), conj17{s, 4}(m, 1), num2cell([mean(exT, 2)' mean(exC, 2)' mean(exN, 2)' ...
+            mean(dO) std(dO) mean(dG) std(dG) b c])];                                    %#ok<SAGROW>
+    end
+end
+tablaFuga = cell2table(filasF, 'VariableNames', {'conjunto', 'clasificador', ...
+    'todas_original', 'todas_con_copias', 'todas_limpio', 'copias41_original', 'copias41_con_copias', 'copias41_limpio', ...
+    'sin_copia439_original', 'sin_copia439_con_copias', 'sin_copia439_limpio', ...
+    'dif_original_menos_limpio', 'DE_dif_original', 'dif_copias_menos_limpio', 'DE_dif_copias', ...
+    'solo_original_acierta_s42', 'solo_limpio_acierta_s42'});
+disp(tablaFuga)                                                                         % ← Anote
+writetable(tablaFuga, 'tabla_fuga.csv')
+fprintf('(a) Promedio de los 15 modelos, original − limpio: todas = %+.3f · 41 con copia = %+.3f · 439 sin copia = %+.3f\n', ...
+    mean(tablaFuga.dif_original_menos_limpio), mean(tablaFuga.copias41_original - tablaFuga.copias41_limpio), ...
+    mean(tablaFuga.sin_copia439_original - tablaFuga.sin_copia439_limpio))               % ← Anote
+fprintf('(a) Control con semilla 42: RF SURF + color = %d aciertos (Tabla 9: 416) · SVM SqueezeNet = %d (Tabla 9: 439)\n', ...
+    sum(ok17(:, 2, 4, 3, 1)), sum(ok17(:, 3, 2, 3, 1)))                                  % ← Anote
+
+figure('Name', 'Efecto de la fuga', 'Position', [100 100 1300 420])
+for s = 1:3
+    f17 = (s - 1) * nM17 + (1:nM17);
+    subplot(1, 3, s)
+    bar(100 * [tablaFuga.copias41_original(f17) tablaFuga.copias41_con_copias(f17) tablaFuga.copias41_limpio(f17)])
+    set(gca, 'XTickLabel', cellfun(@nombreIngles, conj17{s, 4}(:, 1), 'UniformOutput', false)); xtickangle(30)
+    ylim([50 100]); ylabel('Accuracy on the 41 test images with a copy (%)')
+    title(sprintf('(%s) %s', char('a' + s - 1), conj17{s, 1}))
+    if s == 3, legend({'Original (1,920)', 'Audited + test copies (1,867)', 'Audited (1,822)'}, 'Location', 'southoutside'); end
+end
+saveas(gcf, 'F20_efecto_fuga.png')
+
+% ---------- (b) Errores de SqueezeNet + SVM y umbral ----------
+rng(42); mdlN = conj17{3, 4}{2, 2}(D3.Xcnn, yA17);
+[pN, sN] = predict(mdlN, D3.XcnnT); pN = string(pN);
+sN = sN(:, string(mdlN.ClassNames) == positiva);
+okN17 = pN == yBs; okRF17 = ok17(:, 2, 4, 3, 1);
+FN17 = find(~okN17 & yBs == "sargassum"); FP17 = find(~okN17 & yBs == "nosargassum");
+noche17 = D2.SargazoTest2.c_media_V < 0.25;
+fprintf('(b) SqueezeNet + SVM: %d errores · FN = %d · FP = %d · de noche = %d · con copia = %d · también falla RF SURF + color = %d\n', ...
+    sum(~okN17), numel(FN17), numel(FP17), sum(~okN17 & noche17), sum(~okN17 & conCopia17), sum(~okN17 & ~okRF17))  % ← Anote
+[~, o1] = sort(sN(FN17)); [~, o2] = sort(sN(FP17), 'descend');       % primero los errores más seguros
+FN17 = FN17(o1); FP17 = FP17(o2); err17 = [FN17; FP17]; nE17 = numel(err17);
+tablaErrCNN = table((1:nE17)', rutaB(err17), yBs(err17), pN(err17), sN(err17), noche17(err17), conCopia17(err17), ...
+    okRF17(err17), repmat("", nE17, 1), 'VariableNames', {'id', 'archivo', 'real', 'predicho', 'puntaje', ...
+    'noche', 'tenia_copia', 'acierta_RF_SURF_color', 'causa_a_ojo'});
+writetable(tablaErrCNN, 'tabla_errores_cnn.csv')
+delete('F0_errores_cnn_*.png')
+for g = 1:ceil(nE17 / 12)                                            % los 41, para revisar la causa a ojo
+    figure('Position', [40 40 1400 900], 'Visible', 'off')
+    f17 = (g - 1) * 12 + 1 : min(g * 12, nE17);
+    for k = 1:numel(f17)
+        subplot(3, 4, k); imshow(leerImagen(imdsTest.Files{err17(f17(k))}))
+        if f17(k) <= numel(FN17), t17 = 'FN (sargazo no visto)'; else, t17 = 'FP (falsa alarma)'; end
+        title(sprintf('E%d · %s · %.2f', f17(k), t17, sN(err17(f17(k)))), 'FontSize', 9)
+    end
+    saveas(gcf, sprintf('F0_errores_cnn_%02d.png', g)); close(gcf)
+end
+rng(7); mFP = FP17(randperm(numel(FP17), min(6, numel(FP17)))); mFN = FN17(randperm(numel(FN17), min(6, numel(FN17))));
+figure('Name', 'Errores de SqueezeNet + SVM', 'Position', [100 100 1400 560])
+for i = 1:numel(mFP), subplot(2, 6, i);     imshow(leerImagen(imdsTest.Files{mFP(i)})); title(sprintf('(%s)', char('a' + i - 1))); end
+for i = 1:numel(mFN), subplot(2, 6, 6 + i); imshow(leerImagen(imdsTest.Files{mFN(i)})); title(sprintf('(%s)', char('g' + i - 1))); end
+sgtitle('Errors of SqueezeNet + SVM (top: false alarms; bottom: missed sargassum)')
+saveas(gcf, 'F21_errores_cnn.png')
+
+% Pliegues: los de la 5B si siguen en memoria; si no, unos nuevos con rng(42)
+if exist('cvp', 'var') && cvp.NumObservations == nA
+    cv17 = cvp; disp('Pliegues: los mismos de la 5B (cvp)')
+else
+    rng(42); cv17 = cvpartition(yA17, 'KFold', 5); disp('Pliegues: nuevos, con rng(42) (la 5B no está en memoria)')
+end
+sOOF = zeros(nA, 1);                                                  % puntaje de cada foto cuando NO se entrenó con ella
+for k = 1:5
+    mdl = conj17{3, 4}{2, 2}(D3.Xcnn(training(cv17, k), :), yA17(training(cv17, k)));
+    [~, sc] = predict(mdl, D3.Xcnn(test(cv17, k), :));
+    sOOF(test(cv17, k)) = sc(:, string(mdl.ClassNames) == positiva);
+end
+posOrd = sort(sOOF(string(yA17) == positiva)); filasU = cell(0, 9);
+for objetivo = [0 0.90 0.95 0.98]                                     % 0 = umbral normal del SVM (puntaje 0)
+    if objetivo == 0, u17 = 0; else, u17 = posOrd(floor((1 - objetivo) * numel(posOrd)) + 1); end
+    pU = repmat("nosargassum", nB, 1); pU(sN >= u17) = "sargassum";
+    r = metricas(yB17, pU, positiva);
+    filasU(end + 1, :) = {objetivo, u17, r.exactitud, r.precision, r.sensibilidad, r.F1, r.MCC, r.FP, r.FN};  %#ok<SAGROW>
+    fprintf('(b) Umbral para sensibilidad %.2f en VC: puntaje >= %+.3f · prueba: exactitud = %.3f · precisión = %.3f · sensibilidad = %.3f · FP = %d · FN = %d\n', ...
+        objetivo, u17, r.exactitud, r.precision, r.sensibilidad, r.FP, r.FN)             % ← Anote
+end
+writetable(cell2table(filasU, 'VariableNames', {'sensibilidad_objetivo_VC', 'umbral', 'exactitud', 'precision', ...
+    'sensibilidad', 'F1', 'MCC', 'FP', 'FN'}), 'tabla_umbral_cnn.csv')
+
+% ---------- (c) Regresión logística: algoritmo y estandarización ----------
+datosL = {'SURF', XA17(:, 1:200), XB17(:, 1:200); 'Color', XA17(:, 201:248), XB17(:, 201:248); ...
+          'SURF + color', XA17, XB17; 'SqueezeNet', D3.Xcnn, D3.XcnnT};
+varL = {'como en el artículo', false, ''; 'LBFGS', false, 'lbfgs'; 'LBFGS + estandarizada', true, 'lbfgs'};
+lambdas = [1e-6 1e-5 1e-4 1e-3 1e-2]; filasL = cell(0, 11); okL = false(nB, 4, 3); lamSel = zeros(4, 3);
+for s = 1:4
+    for v = 1:3
+        F1v = zeros(5, 5);
+        for j = 1:5
+            for k = 1:5
+                rng(42); tr = training(cv17, k); te = test(cv17, k);
+                mL = ajustaLogistica(datosL{s, 2}(tr, :), yA17(tr), lambdas(j), varL{v, 2}, varL{v, 3});
+                r = metricas(yA17(te), predLogistica(mL, datosL{s, 2}(te, :)), positiva); F1v(j, k) = r.F1;
+            end
+        end
+        [~, j] = max(mean(F1v, 2)); lamSel(s, v) = lambdas(j);
+        rng(42); mL = ajustaLogistica(datosL{s, 2}, yA17, lambdas(j), varL{v, 2}, varL{v, 3});
+        [pL, sL] = predLogistica(mL, datosL{s, 3}); okL(:, s, v) = string(pL) == yBs;
+        r = metricas(yB17, pL, positiva);
+        [~, ~, ~, aucL] = perfcurve(cellstr(yBs), sL(:, string(mL.mdl.ClassNames) == positiva), positiva);
+        filasL(end + 1, :) = {datosL{s, 1}, varL{v, 1}, lambdas(j), mean(F1v(j, :)), std(F1v(j, :)), ...
+            r.exactitud, r.precision, r.sensibilidad, r.F1, r.MCC, aucL};                %#ok<SAGROW>
+        fprintf('(c) Logística · %-12s · %-22s lambda = %g · F1 VC = %.3f ± %.3f · prueba: exactitud = %.3f · F1 = %.3f · AUC = %.3f\n', ...
+            datosL{s, 1}, varL{v, 1}, lambdas(j), mean(F1v(j, :)), std(F1v(j, :)), r.exactitud, r.F1, aucL)  % ← Anote
+    end
+end
+writetable(cell2table(filasL, 'VariableNames', {'conjunto', 'variante', 'lambda', 'F1_VC_media', 'F1_VC_DE', ...
+    'exactitud', 'precision', 'sensibilidad', 'F1', 'MCC', 'AUC'}), 'tabla_logistica_variantes.csv')
+% VC repetida 5 × 10: ¿sólo color sigue ganando a SURF + color con la logística corregida?
+for v = 1:3
+    d17 = zeros(50, 1); n17 = 0;
+    for rep = 1:10
+        rng(100 + rep); cR = cvpartition(yA17, 'KFold', 5);
+        for k = 1:5
+            tr = training(cR, k); te = test(cR, k); f2 = zeros(1, 2);
+            for q = 1:2                                               % 1 = sólo color · 2 = SURF + color
+                mL = ajustaLogistica(datosL{q + 1, 2}(tr, :), yA17(tr), lamSel(q + 1, v), varL{v, 2}, varL{v, 3});
+                r = metricas(yA17(te), predLogistica(mL, datosL{q + 1, 2}(te, :)), positiva); f2(q) = r.F1;
+            end
+            n17 = n17 + 1; d17(n17) = f2(1) - f2(2);
+        end
+    end
+    tN17 = mean(d17) / sqrt((1/50 + 1/4) * var(d17));
+    fprintf('(c) VC repetida · %-22s F1 sólo color − SURF + color = %+.4f · t = %.2f · p = %.4f\n', ...
+        varL{v, 1}, mean(d17), tN17, 2 * tcdf(-abs(tN17), 49))                           % ← Anote
+end
+
+% ---------- (d) Mismo clasificador, SURF contra SURF + color ----------
+modS = modelosFijos(1e-5, 1, 'auto', 15, 'cosine', 'all', [128 64], 1e-3);
+filasD = cell(0, 5);
+for m = 1:nM17
+    rng(42); mdl = modS{m, 2}(XA17(:, 1:200), yA17); okS = string(predict(mdl, XB17(:, 1:200))) == yBs;
+    okSC = ok17(:, 2, m, 3, 1); b = sum(okSC & ~okS); c = sum(~okSC & okS);
+    filasD(end + 1, :) = {modS{m, 1}, sum(okS), sum(okSC), b, c};                        %#ok<SAGROW>
+end
+tablaD = cell2table(filasD, 'VariableNames', {'clasificador', 'aciertos_SURF', 'aciertos_SURF_color', ...
+    'solo_SURF_color_acierta', 'solo_SURF_acierta'});
+bD = tablaD.solo_SURF_color_acierta; cD = tablaD.solo_SURF_acierta;
+tablaD.p_valor = min(1, 2 * binocdf(min(bD, cD), bD + cD, 0.5)); tablaD.p_holm = ajusteHolm(tablaD.p_valor);
+disp(tablaD)                                                                            % ← Anote
+writetable(tablaD, 'tabla_mcnemar_mismo_clasificador.csv')
+fprintf('==== Sección 17 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
+%% 18. REGRESIÓN LOGÍSTICA CORREGIDA (L-BFGS + estandarizada) PARA LAS TABLAS 6, 8, 9 Y 10
+tSeccion = tic; fprintf('\n>>>> Sección 18: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% La sección 17c mostró que fitclinear usa BFGS con 48 características y SGD
+% con más de 100, así que la línea base no era comparable entre experimentos.
+% Aquí se repite TODO lo que el artículo reporta de la regresión logística con
+% un solo algoritmo (L-BFGS) y características estandarizadas.
+% Requisito: correr ANTES, en este orden, el inicio (rng(42)), 1-2, 2A, 2B, 3, 4 y
+% 5B: así cvp son los MISMOS 5 pliegues de la Tabla 8 (la sección lo comprueba).
+% Lo demás se lee de los .mat y .csv de las secciones 8, 12, 16 y 17.
+% Rejilla: 5 valores de lambda, de 1e-5 a 1e-1. Se recorrió un lugar respecto a la
+% original (1e-6 a 1e-2) porque, ya estandarizada, la validación cruzada elegía el
+% borde superior (1e-2); siguen siendo 5 combinaciones. La prueba no se usa para elegir.
+if ~exist('cvp', 'var') || ~exist('conf', 'var') || ~exist('imdsTrain', 'var')
+    error('Corra antes el inicio del script y las secciones 1-2, 2A, 2B, 3, 4 y 5B.')
+end
+positiva = 'sargassum'; solver18 = 'lbfgs'; lam18 = [1e-5 1e-4 1e-3 1e-2 1e-1];
+E2 = load('sargazo_caracteristicas_color.mat', 'SargazoTrain2', 'SargazoTest2');
+E3 = load('sargazo_caracteristicas_cnn.mat', 'Xcnn', 'XcnnT');
+XA18 = E2.SargazoTrain2{:, 1:248}; XB18 = E2.SargazoTest2{:, 1:248};
+yA18 = E2.SargazoTrain2.tipo; yB18 = E2.SargazoTest2.tipo; yBs18 = string(yB18); nB18 = numel(yB18);
+
+% Comprobación de los pliegues: el k-NN con SqueezeNet no tiene azar, así que su F1
+% en validación cruzada debe ser idéntico al de tabla_cnn_cv_5metricas.csv
+if cvp.NumObservations ~= numel(yA18), error('cvp no corresponde a las 1,822 fotos.'); end
+f18 = zeros(1, 5);
+for k = 1:5
+    mdl = fitcknn(E3.Xcnn(training(cvp, k), :), yA18(training(cvp, k)), 'NumNeighbors', 5, 'Distance', 'cosine', 'Standardize', true);
+    r = metricas(yA18(test(cvp, k)), predict(mdl, E3.Xcnn(test(cvp, k), :)), positiva); f18(k) = r.F1;
+end
+tKNN = readtable('tabla_cnn_cv_5metricas.csv', 'TextType', 'string');
+ref18 = tKNN.F1_media(tKNN.clasificador == "k-NN");
+fprintf('Comprobación de pliegues: F1 del k-NN = %.6f · en la tabla = %.6f\n', mean(f18), ref18)   % ← Anote
+if abs(mean(f18) - ref18) > 1e-6
+    error(['Estos pliegues NO son los de la Tabla 8. Corra otra vez desde el inicio del script ' ...
+           '(la primera celda, con rng(42)), sin saltarse ni repetir secciones: 1-2, 2A, 2B, 3, 4 y 5B.'])
+end
+
+% ---------- (a) Rejilla, 5 métricas en validación cruzada y prueba (Tablas 6, 8 y 9) ----------
+dat18 = {'SURF', XA18(:, 1:200), XB18(:, 1:200); 'Color', XA18(:, 201:248), XB18(:, 201:248); ...
+         'SURF + color', XA18, XB18; 'SqueezeNet', E3.Xcnn, E3.XcnnT};
+filasA = cell(0, 27); filasG = cell(0, 4); okL18 = false(nB18, 4); sel18 = zeros(4, 1); scL18 = zeros(nB18, 4);
+for s = 1:4
+    M = zeros(5, 5, 6);                                    % pliegue × métrica × configuración (la 6 = sin ajustar)
+    for j = 1:6
+        for k = 1:5
+            tr = training(cvp, k); te = test(cvp, k);
+            if j <= 5, L18 = lam18(j); else, L18 = 1 / sum(tr); end         % lambda por omisión de MATLAB = 1/n
+            mL = ajustaLogistica(dat18{s, 2}(tr, :), yA18(tr), L18, true, solver18);
+            r = metricas(yA18(te), predLogistica(mL, dat18{s, 2}(te, :)), positiva);
+            M(k, :, j) = [r.exactitud r.precision r.sensibilidad r.F1 r.MCC];
+        end
+        if j <= 5, filasG(end + 1, :) = {dat18{s, 1}, lam18(j), mean(M(:, 4, j)), std(M(:, 4, j))}; end  %#ok<SAGROW>
+    end
+    [~, j] = max(squeeze(mean(M(:, 4, 1:5), 1))); sel18(s) = lam18(j);
+    if j == 5, fprintf('AVISO: %s eligió el borde superior de la rejilla (lambda = 0.1)\n', dat18{s, 1}); end
+    mL = ajustaLogistica(dat18{s, 2}, yA18, sel18(s), true, solver18);      % calentamiento y modelo final
+    tT = zeros(1, 3); for rep = 1:3, tic; ajustaLogistica(dat18{s, 2}, yA18, sel18(s), true, solver18); tT(rep) = toc; end
+    [pL, sL] = predLogistica(mL, dat18{s, 3});
+    tI = zeros(1, 5); for rep = 1:5, tic; predLogistica(mL, dat18{s, 3}); tI(rep) = toc; end
+    okL18(:, s) = string(pL) == yBs18; scL18(:, s) = sL(:, string(mL.mdl.ClassNames) == positiva);
+    r = metricas(yB18, pL, positiva); [~, ~, ~, aucL] = perfcurve(cellstr(yBs18), scL18(:, s), positiva);
+    filasA(end + 1, :) = [{dat18{s, 1}, sel18(s)}, num2cell([mean(M(:, :, j), 1) std(M(:, :, j), 0, 1) mean(M(:, 4, 6)) ...
+        r.exactitud r.precision r.sensibilidad r.F1 r.MCC aucL r.VP r.VN r.FP r.FN median(tT) 1000 * median(tI) / nB18 ...
+        sum(okL18(:, s)) j])];                                                          %#ok<SAGROW>
+    fprintf('(a) Logística corregida · %-12s lambda = %g · F1 VC = %.3f ± %.3f (sin ajustar %.3f) · prueba: exactitud = %.3f · F1 = %.3f · AUC = %.3f\n', ...
+        dat18{s, 1}, sel18(s), mean(M(:, 4, j)), std(M(:, 4, j)), mean(M(:, 4, 6)), r.exactitud, r.F1, aucL)  % ← Anote
+end
+nm18 = {'exactitud', 'precision', 'sensibilidad', 'F1', 'MCC'};
+writetable(cell2table(filasA, 'VariableNames', [{'conjunto', 'lambda'}, strcat('VC_', nm18), strcat('VC_DE_', nm18), {'VC_F1_sin_ajustar'}, ...
+    strcat('prueba_', nm18), {'AUC', 'VP', 'VN', 'FP', 'FN', 'entrenamiento_s', 'inferencia_ms_por_foto', 'aciertos', 'lugar_en_rejilla'}]), ...
+    'tabla_logistica_corregida.csv')
+writetable(cell2table(filasG, 'VariableNames', {'conjunto', 'lambda', 'F1_media', 'F1_DE'}), 'tabla_rejilla_logistica_corregida.csv')
+
+% ---------- (b) Validación cruzada repetida 5 × 10 (mismos pliegues que la sección 15g) ----------
+F18 = zeros(50, 3); X18 = F18; n18 = 0;
+for rep = 1:10
+    rng(100 + rep); cR = cvpartition(yA18, 'KFold', 5);
+    for k = 1:5
+        n18 = n18 + 1; tr = training(cR, k); te = test(cR, k);
+        for s = 1:3
+            mL = ajustaLogistica(dat18{s, 2}(tr, :), yA18(tr), sel18(s), true, solver18);
+            r = metricas(yA18(te), predLogistica(mL, dat18{s, 2}(te, :)), positiva); F18(n18, s) = r.F1; X18(n18, s) = r.exactitud;
+        end
+    end
+end
+d18 = F18(:, 2) - F18(:, 3); t18 = mean(d18) / sqrt((1/50 + 1/4) * var(d18)); p18 = 2 * tcdf(-abs(t18), 49);
+for s = 1:3
+    fprintf('(b) VC repetida · %-12s F1 = %.3f ± %.3f · exactitud = %.3f ± %.3f\n', dat18{s, 1}, mean(F18(:, s)), std(F18(:, s)), ...
+        mean(X18(:, s)), std(X18(:, s)))                                                 % ← Anote
+end
+fprintf('(b) F1 sólo color − SURF + color = %+.4f · t = %.2f · p = %.4f\n', mean(d18), t18, p18)   % ← Anote
+writetable(table(string(dat18(1:3, 1)), mean(F18)', std(F18)', mean(X18)', std(X18)', repmat(mean(d18), 3, 1), repmat(t18, 3, 1), repmat(p18, 3, 1), ...
+    'VariableNames', {'conjunto', 'F1_media', 'F1_DE', 'exactitud_media', 'exactitud_DE', 'dif_F1_color_menos_SURFcolor', 't_NB', 'p_NB'}), ...
+    'tabla_logistica_cv_repetida.csv')
+
+% ---------- (c) Los demás modelos de la Tabla 9 (rng 42): curvas ROC y McNemar ----------
+mod18 = {modelosFijos(1e-5, 1, 'auto', 15, 'cosine', 'all', [128 64], 1e-3), 1, '(c) SURF only'; ...
+         modelosFijos(1e-4, 1, 'auto', 5, 'cosine', 50, [128 64], 1e-3),     3, '(d) SURF + color'; ...
+         modelosFijos(1e-6, 100, 20, 5, 'cosine', 14, 32, 1e-4),             4, '(e) SqueezeNet features'};
+filasRoc = cell(0, 5); ok18 = false(nB18, 3, 5);
+figure('Name', 'Curvas ROC con la logística corregida', 'Position', [100 100 1500 480])
+for e = 1:3
+    s = mod18{e, 2}; subplot(1, 3, e); hold on; ley = cell(1, 5);
+    for m = 1:5
+        nomM18 = mod18{e, 1}{m, 1};
+        if m == 1
+            sc = scL18(:, s); ok18(:, e, 1) = okL18(:, s);
+        else
+            rng(42); mdl = mod18{e, 1}{m, 2}(dat18{s, 2}, yA18);
+            [pM, sM] = predict(mdl, dat18{s, 3}); ok18(:, e, m) = string(pM) == yBs18; sc = sM(:, string(mdl.ClassNames) == positiva);
+        end
+        [fpr, tpr, ~, auc] = perfcurve(cellstr(yBs18), sc, positiva);
+        nP = numel(fpr); filasRoc = [filasRoc; [repmat({dat18{s, 1}, nombreIngles(nomM18)}, nP, 1), num2cell([fpr tpr repmat(auc, nP, 1)])]];  %#ok<AGROW>
+        plot(fpr, tpr, 'LineWidth', 1.5); ley{m} = sprintf('%s (AUC = %.3f)', nombreIngles(nomM18), auc);
+        fprintf('(c) %-12s · %-20s aciertos = %d · AUC = %.3f\n', dat18{s, 1}, nomM18, sum(ok18(:, e, m)), auc)   % ← Anote
+    end
+    plot([0 1], [0 1], 'k:'); axis square; title(mod18{e, 3}); legend([ley {'Chance'}], 'Location', 'southeast')
+    xlabel('False positive rate (1 − specificity)'); ylabel('Sensitivity (recall)')
+end
+saveas(gcf, 'F22_roc_logistica_corregida.png')
+writetable(cell2table(filasRoc, 'VariableNames', {'conjunto', 'clasificador', 'fpr', 'tpr', 'auc'}), 'tabla_curvas_roc.csv')
+
+% McNemar con la logística corregida: sustituye su renglón y repite Holm en cada familia
+b1 = sum(ok18(:, 2, 4) & ~ok18(:, 2, 1)); c1 = sum(~ok18(:, 2, 4) & ok18(:, 2, 1));       % RF contra logística, SURF + color
+b2 = sum(ok18(:, 2, 1) & ~ok18(:, 1, 1)); c2 = sum(~ok18(:, 2, 1) & ok18(:, 1, 1));       % logística: SURF + color contra SURF
+pm18 = @(b, c) min(1, 2 * binocdf(min(b, c), b + c, 0.5));
+T1 = readtable('tabla_mcnemar.csv', 'TextType', 'string'); i1 = find(contains(T1.modelo_B, 'logística'));
+T1.solo_A_acierta(i1) = b1; T1.solo_B_acierta(i1) = c1; T1.aciertos_B(i1) = sum(ok18(:, 2, 1)); T1.p_valor(i1) = pm18(b1, c1);
+T1.p_holm = ajusteHolm(T1.p_valor); T1.significativa_holm = double(T1.p_holm < 0.05);
+T2 = readtable('tabla_mcnemar_mismo_clasificador.csv', 'TextType', 'string'); i2 = find(contains(T2.clasificador, 'logística'));
+T2.aciertos_SURF(i2) = sum(ok18(:, 1, 1)); T2.aciertos_SURF_color(i2) = sum(ok18(:, 2, 1));
+T2.solo_SURF_color_acierta(i2) = b2; T2.solo_SURF_acierta(i2) = c2; T2.p_valor(i2) = pm18(b2, c2); T2.p_holm = ajusteHolm(T2.p_valor);
+writetable(T1, 'tabla_mcnemar_corregida.csv'); writetable(T2, 'tabla_mcnemar_mismo_clasificador_corregida.csv')
+fprintf('(c) McNemar RF contra logística corregida (SURF + color): sólo RF = %d · sólo logística = %d · p = %.4f · p Holm = %.4f\n', ...
+    b1, c1, T1.p_valor(i1), T1.p_holm(i1))                                               % ← Anote
+fprintf('(c) McNemar logística SURF + color contra SURF: sólo con color = %d · sólo sin color = %d · p = %.4f · p Holm = %.4f\n', ...
+    b2, c2, T2.p_valor(i2), T2.p_holm(i2))                                               % ← Anote
+T3 = readtable('tabla_mcnemar_cnn.csv', 'TextType', 'string'); T4 = readtable('tabla_solo_color_prueba.csv', 'TextType', 'string');
+pTodas = [T1.p_valor; T2.p_valor; T3.p_valor; T4.p_mcnemar(1)]; hTodas = ajusteHolm(pTodas);
+n12 = height(T1) + height(T2);
+fprintf('(c) Holm con las %d pruebas juntas · SqueezeNet contra SURF + color = %.4f · contra sólo color = %.4f\n', ...
+    numel(pTodas), hTodas(n12 + 1), hTodas(n12 + 2))                                     % ← Anote
+
+% ---------- (d) Efecto de la fuga con la logística corregida (Tabla 10 y Fig. 9) ----------
+[XO18, XOn18, yO18, br18, copia18] = datosFuga(imdsTrain, imdsTest, conf, XA18, E3.Xcnn);
+fprintf('(d) Entrenamiento: original = %d · con copias = %d · limpio = %d · fotos de prueba con copia = %d (esperado 1920 · 1867 · 1822 · 41)\n', ...
+    numel(br18{1}), numel(br18{2}), numel(br18{3}), sum(copia18))                        % ← Anote
+TF = readtable('tabla_fuga.csv', 'TextType', 'string');
+xF = {'Color', XO18(:, 201:248), 2; 'SURF + color', XO18, 3; 'SqueezeNet', XOn18, 4};
+for e = 1:3
+    s = xF{e, 3}; okF = false(nB18, 3);                    % L-BFGS no tiene azar: basta una corrida
+    for a = 1:3
+        mL = ajustaLogistica(xF{e, 2}(br18{a}, :), yO18(br18{a}), sel18(s), true, solver18);
+        okF(:, a) = string(predLogistica(mL, dat18{s, 3})) == yBs18;
+    end
+    q = find(TF.conjunto == xF{e, 1} & contains(TF.clasificador, 'logística'));
+    eT = mean(okF); eC = mean(okF(copia18, :)); eN = mean(okF(~copia18, :));
+    TF{q, 3:17} = [eT eC eN eT(1) - eT(3) 0 eT(2) - eT(3) 0 sum(okF(:, 1) & ~okF(:, 3)) sum(~okF(:, 1) & okF(:, 3))];
+    fprintf('(d) %-12s · logística: todas = %.3f / %.3f / %.3f · 41 con copia = %.3f / %.3f / %.3f (original / con copias / limpio)\n', ...
+        xF{e, 1}, eT, eC)                                                                % ← Anote
+end
+writetable(TF, 'tabla_fuga_corregida.csv')
+fprintf('(d) Promedio de los 15 modelos, original − limpio: todas = %+.4f · 41 con copia = %+.4f · 439 sin copia = %+.4f\n', ...
+    mean(TF.dif_original_menos_limpio), mean(TF.copias41_original - TF.copias41_limpio), mean(TF.sin_copia439_original - TF.sin_copia439_limpio))  % ← Anote
+fprintf('==== Sección 18 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
 %% Funciones locales
 function I = leerImagen(archivo)
 % Lee la foto como RGB y la reduce a 640 píxeles en su lado mayor.
@@ -1541,4 +1971,66 @@ for i0 = 1:64:n
     X = [X; double(squeeze(mean(A, [1 2])))'];                                            %#ok<AGROW>
     if mod(i0 - 1, 640) == 0, fprintf('  CNN: %d de %d fotos\n', idx(end), n); end
 end
+end
+
+function M = modelosFijos(L, C, escala, k, distancia, variables, capas, Lm)
+% Los 5 clasificadores con hiperparámetros fijos (los que eligió la validación
+% cruzada). Mismas llamadas que la rejilla de la sección 5C.
+M = {'Regresión logística', @(X, y) fitclinear(X, y, 'Learner', 'logistic', 'Regularization', 'ridge', 'Lambda', L);
+     'SVM (RBF)',           @(X, y) fitcsvm(X, y, 'KernelFunction', 'rbf', 'BoxConstraint', C, ...
+                                'KernelScale', escala, 'Standardize', true);
+     'k-NN',                @(X, y) fitcknn(X, y, 'NumNeighbors', k, 'Distance', distancia, 'Standardize', true);
+     'Random Forest',       @(X, y) fitcensemble(X, y, 'Method', 'Bag', 'NumLearningCycles', 200, ...
+                                'Learners', templateTree('MinLeafSize', 1, 'NumVariablesToSample', variables));
+     'Red neuronal (MLP)',  @(X, y) fitcnet(X, y, 'LayerSizes', capas, 'Lambda', Lm, 'Standardize', true)};
+end
+
+function m = ajustaLogistica(X, y, L, estandariza, solver)
+% Regresión logística ridge; si estandariza, la media y la desviación salen
+% sólo de los datos de entrenamiento X. solver = '' deja el de MATLAB.
+if estandariza
+    m.mu = mean(X); m.de = std(X); m.de(m.de == 0) = 1;
+else
+    m.mu = zeros(1, size(X, 2)); m.de = ones(1, size(X, 2));
+end
+args = {'Learner', 'logistic', 'Regularization', 'ridge', 'Lambda', L};
+if ~isempty(solver), args = [args {'Solver', solver}]; end
+m.mdl = fitclinear((X - m.mu) ./ m.de, y, args{:});
+end
+
+function [pred, puntaje] = predLogistica(m, X)
+[pred, puntaje] = predict(m.mdl, (X - m.mu) ./ m.de);
+end
+
+function pAj = ajusteHolm(p)
+% p ajustados de Holm: p_aj(k) = max_{j<=k} min(1, (n - j + 1) · p(j)), p de menor a mayor
+n = numel(p); [ps, o] = sort(p(:)); pAj = zeros(n, 1); ac = 0;
+for j = 1:n, ac = max(ac, min(1, (n - j + 1) * ps(j))); pAj(o(j)) = ac; end
+end
+
+function [XO, XOn, yO, brazos, conCopia] = datosFuga(imdsTrain, imdsTest, conf, XA, Xcnn)
+% Datos para medir la fuga (como en la sección 17a): características de las 1,920
+% fotos originales de desarrollo, y los índices de los tres conjuntos de
+% entrenamiento: original, limpio + copias de fotos de prueba, y limpio.
+B = load('sargazo_caracteristicas.mat', 'bag');
+net = squeezenet; capa = 'fire9-concat'; tam = net.Layers(1).InputSize(1:2);
+ds = imageDatastore(fullfile(pwd, 'dataset', 'train'), 'IncludeSubfolders', true, ...
+    'LabelSource', 'foldernames', 'FileExtensions', {'.jpg', '.jpeg', '.png'});
+ds.ReadFcn = @leerImagen; yO = ds.Labels;
+ruta = rutaRelativa(ds.Files); rutaB = rutaRelativa(imdsTest.Files); n = numel(ruta);
+[limpia, lugar] = ismember(ruta, rutaRelativa(imdsTrain.Files)); q = find(~limpia); dsQ = subset(ds, q);
+Xs = double(encode(B.bag, dsQ, 'Verbose', false)); Xs(~isfinite(Xs)) = 0;
+XO = zeros(n, 248);  XO(limpia, :) = XA(lugar(limpia), :);    XO(q, :) = [Xs extraerColor(dsQ.Files)];
+XOn = zeros(n, 512); XOn(limpia, :) = Xcnn(lugar(limpia), :); XOn(q, :) = rasgosCNN(net, capa, dsQ, tam);
+hO = cellfun(@huella, ds.Files, 'UniformOutput', false); hB = cellfun(@huella, imdsTest.Files, 'UniformOutput', false);
+tp = conf.tipo == "entrenamiento-prueba";
+gemelas = ["nosargassum/nosargassum_26.jpg"; "sargassum/sargassum_169.jpg"; "sargassum/sargassum_266.jpg"; ...
+    "sargassum/sargassum_354.jpg"; "sargassum/sargassum_740.jpg"; "sargassum/sargassum_919.jpg"; ...
+    "sargassum/sargassum_131.jpg"; "sargassum/sargassum_861.jpg"];
+prueba = ["nosargassum/nosargassum_132.jpg"; "sargassum/sargassum_217.jpg"; "sargassum/sargassum_239.jpg"; ...
+    "sargassum/sargassum_43.jpg"; "sargassum/sargassum_74.jpg"; "sargassum/sargassum_137.png"; "sargassum/sargassum_119.jpg"];
+esCopia  = ismember(hO, hB) | ismember(ruta, rutaRelativa(conf.archivoA(tp))) | ismember(ruta, "dataset/train/" + gemelas);
+conCopia = ismember(hB, hO) | ismember(rutaB, rutaRelativa(conf.archivoB(tp))) | ismember(rutaB, "dataset/validation/" + prueba);
+f = find(limpia); [~, o] = sort(lugar(limpia)); idx = f(o);
+brazos = {(1:n)', [idx; find(esCopia)], idx};
 end

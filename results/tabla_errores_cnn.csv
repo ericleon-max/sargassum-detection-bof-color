@@ -1,0 +1,42 @@
+id,archivo,real,predicho,puntaje,noche,tenia_copia,acierta_RF_SURF_color,causa_a_ojo
+1,dataset/validation/sargassum/sargassum_165.jpg,sargassum,nosargassum,-1.24823791806854,0,0,0,sargazo flotando o como alfombra
+2,dataset/validation/sargassum/sargassum_114.jpg,sargassum,nosargassum,-1.10486124059055,0,1,1,sargazo flotando o como alfombra
+3,dataset/validation/sargassum/sargassum_32.jpg,sargassum,nosargassum,-0.967771150283633,0,0,1,"poco sargazo, pedazos pequenos o en una esquina"
+4,dataset/validation/sargassum/sargassum_87.png,sargassum,nosargassum,-0.549053054509455,0,1,0,sargazo flotando o como alfombra
+5,dataset/validation/sargassum/sargassum_80.jpg,sargassum,nosargassum,-0.534575725555985,0,0,1,luz o colores poco comunes
+6,dataset/validation/sargassum/sargassum_51.jpg,sargassum,nosargassum,-0.464998357386733,0,0,0,"poco sargazo, pedazos pequenos o en una esquina"
+7,dataset/validation/sargassum/sargassum_201.jpg,sargassum,nosargassum,-0.459333285978515,0,0,1,"sargazo en la orilla, sin causa clara"
+8,dataset/validation/sargassum/sargassum_131.jpg,sargassum,nosargassum,-0.435100951562713,0,0,1,"sargazo en la orilla, sin causa clara"
+9,dataset/validation/sargassum/sargassum_120.jpg,sargassum,nosargassum,-0.42658773657193,0,0,1,luz o colores poco comunes
+10,dataset/validation/sargassum/sargassum_30.jpg,sargassum,nosargassum,-0.400989472122348,0,0,0,luz o colores poco comunes
+11,dataset/validation/sargassum/sargassum_149.jpg,sargassum,nosargassum,-0.366301528250999,0,0,1,sargazo flotando o como alfombra
+12,dataset/validation/sargassum/sargassum_85.jpg,sargassum,nosargassum,-0.356015704359725,0,0,0,"poco sargazo, pedazos pequenos o en una esquina"
+13,dataset/validation/sargassum/sargassum_222.jpg,sargassum,nosargassum,-0.268162375723886,0,0,0,"sargazo en la orilla, sin causa clara"
+14,dataset/validation/sargassum/sargassum_234.jpeg,sargassum,nosargassum,-0.245049007766989,0,0,1,"sargazo en la orilla, sin causa clara"
+15,dataset/validation/sargassum/sargassum_86.jpg,sargassum,nosargassum,-0.228658492669234,0,0,0,"sargazo en la orilla, sin causa clara"
+16,dataset/validation/sargassum/sargassum_163.jpeg,sargassum,nosargassum,-0.204787632573311,0,0,1,sargazo flotando o como alfombra
+17,dataset/validation/sargassum/sargassum_161.jpg,sargassum,nosargassum,-0.201177261497544,0,0,1,"sargazo en la orilla, sin causa clara"
+18,dataset/validation/sargassum/sargassum_0.jpg,sargassum,nosargassum,-0.157998565538377,0,0,0,"poco sargazo, pedazos pequenos o en una esquina (dudoso)"
+19,dataset/validation/sargassum/sargassum_21.jpg,sargassum,nosargassum,-0.147959916578802,0,0,0,lixiviados (agua cafe)
+20,dataset/validation/sargassum/sargassum_184.jpg,sargassum,nosargassum,-0.141887124474556,0,0,1,lixiviados (agua cafe)
+21,dataset/validation/sargassum/sargassum_133.jpg,sargassum,nosargassum,-0.123476543129061,0,0,0,luz o colores poco comunes
+22,dataset/validation/sargassum/sargassum_55.jpg,sargassum,nosargassum,-0.0893855534736337,0,0,1,"sargazo en la orilla, sin causa clara"
+23,dataset/validation/sargassum/sargassum_111.jpg,sargassum,nosargassum,-0.0874635698662538,0,0,1,foto de muy cerca y oscura
+24,dataset/validation/sargassum/sargassum_135.jpeg,sargassum,nosargassum,-0.0494003376911493,0,0,1,lixiviados (agua cafe)
+25,dataset/validation/sargassum/sargassum_115.jpeg,sargassum,nosargassum,-0.0420988389417284,0,0,1,lixiviados (agua cafe)
+26,dataset/validation/sargassum/sargassum_124.jpg,sargassum,nosargassum,-0.027696850110834,0,0,0,"sargazo en la orilla, sin causa clara (muy seco)"
+27,dataset/validation/sargassum/sargassum_137.png,sargassum,nosargassum,-0.0210865758397458,0,1,1,lixiviados (agua cafe)
+28,dataset/validation/sargassum/sargassum_57.jpg,sargassum,nosargassum,-0.0165226021594216,0,0,1,sargazo flotando o como alfombra
+29,dataset/validation/sargassum/sargassum_193.jpg,sargassum,nosargassum,-0.008602621351272,0,1,1,lixiviados (agua cafe) probable
+30,dataset/validation/sargassum/sargassum_231.jpg,sargassum,nosargassum,-0.00673546778995347,0,1,1,foto de muy cerca
+31,dataset/validation/sargassum/sargassum_47.jpg,sargassum,nosargassum,-0.00640752808213928,0,0,0,"poco sargazo, pedazos pequenos o en una esquina"
+32,dataset/validation/nosargassum/nosargassum_129.jpg,nosargassum,sargassum,0.804511405491439,0,0,0,rocas
+33,dataset/validation/nosargassum/nosargassum_116.jpg,nosargassum,sargassum,0.555723696831037,0,0,1,etiqueta dudosa: parece haber sargazo
+34,dataset/validation/nosargassum/nosargassum_59.jpg,nosargassum,sargassum,0.351022544116538,0,0,1,sin causa clara
+35,dataset/validation/nosargassum/nosargassum_100.jpg,nosargassum,sargassum,0.239840521426981,0,0,1,mar o arena oscura al atardecer
+36,dataset/validation/nosargassum/nosargassum_15.jpg,nosargassum,sargassum,0.14278204127254,0,0,1,rocas
+37,dataset/validation/nosargassum/nosargassum_192.jpg,nosargassum,sargassum,0.137627503430964,0,0,1,etiqueta dudosa: parece haber sargazo
+38,dataset/validation/nosargassum/nosargassum_4.jpg,nosargassum,sargassum,0.0480181157196633,0,0,0,rocas
+39,dataset/validation/nosargassum/nosargassum_42.jpg,nosargassum,sargassum,0.0338499821798945,0,0,1,mar o arena oscura al atardecer
+40,dataset/validation/nosargassum/nosargassum_208.jpg,nosargassum,sargassum,0.0193973376514737,0,0,0,palapas cafes
+41,dataset/validation/nosargassum/nosargassum_71.jpg,nosargassum,sargassum,0.00241145605799695,0,0,0,rocas y agua oscura al atardecer

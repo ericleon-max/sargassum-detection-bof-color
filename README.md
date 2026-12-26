@@ -1,6 +1,6 @@
 # Sargassum detection in citizen beach images (SURF, color and pretrained CNN features)
 
-MATLAB code and results for the manuscript **"Sargassum Detection in Citizen Beach Images: A Leakage Audit and a Comparison of Color Descriptors, SURF and Pretrained CNN Features"** (preprint, version 1.2) (E. D. Leon Gonzalez, O. A. Aguirre Castro, E. Inzunza González; UABC, 2026).
+MATLAB code and results for the manuscript **"Sargassum Detection in Citizen Beach Images: A Leakage Audit and a Comparison of Color Descriptors, SURF and Pretrained CNN Features"** (preprint, version 1.3) (E. D. Leon Gonzalez, O. A. Aguirre Castro, E. Inzunza González; UABC, 2026).
 
 The script classifies each beach image as **sargassum / no sargassum**. It describes each image with three kinds of features: a bag of 200 SURF visual words, 48 color features, and 512 features from a pretrained SqueezeNet CNN used without retraining. It compares five classifiers: logistic regression (baseline), SVM (RBF), k-NN, Random Forest and an MLP neural network.
 
@@ -19,6 +19,14 @@ Cross-validation F1 (5 folds, development set): about 79% (SURF only) → 89.3 �
 89.2 ± 2.1% with color only; 92.9 ± 1.8% with SqueezeNet features (SVM). In a repeated cross-validation (5 × 10 folds),
 color only and SURF + color did not differ (Nadeau–Bengio corrected t-test). SqueezeNet + SVM was significantly better than
 both color models on the test set (exact McNemar test, Holm-adjusted p = 0.014). Times measured on an Intel Core i7-8750H CPU, without a GPU.
+
+**Effect of the copies.** Training 15 models with the copies of test images raised the accuracy on the 41 affected
+test images from 84.7% to 93.5% on average, but on the whole test set by only 0.7 points (`results/tabla_fuga_corregida.csv`).
+
+**Note on the logistic regression.** With more than 100 features, `fitclinear` changes its default solver from BFGS to SGD.
+The manuscript uses the results of section 18 (L-BFGS and standardized features for all the sets), which replace the logistic
+regression rows of `tabla_cv_5metricas.csv`, `tabla_prueba_5metricas.csv`, `tabla_solo_color_5metricas.csv`, `tabla_cnn_*.csv`,
+`tabla_cv_repetida.csv`, `tabla_mcnemar*.csv` and `tabla_fuga.csv`.
 
 **Integrity audit.** Before training, 47 exact duplicates (MD5), 49 near-duplicates (copies resized,
 recompressed, recolored or cropped; confirmed one by one by visual review) and 2 images without usable
@@ -55,6 +63,8 @@ and `casi_duplicados_surf_revisados.csv`.
 | 13-14 | SURF examples; color-only full grid | `F15`, `F16`, `tabla_solo_color_5metricas.csv` |
 | 15 | Review analyses: size-only baseline, night images, GPS metadata, test images with copies, color only on the test set, refit errors, repeated CV (5 × 10), test–test near-duplicates | `tabla_solo_color_prueba.csv`, `tabla_cv_repetida.csv`, `casi_duplicados_prueba_candidatos.csv`, `F18`, `F0_revision_prueba_*.png` |
 | 16 | Experiment 3: pretrained CNN features (SqueezeNet), same grid and folds, test, ROC, timing, McNemar | `tabla_rejilla_cnn.csv`, `tabla_ajuste_cnn.csv`, `tabla_cnn_cv_5metricas.csv`, `tabla_cnn_prueba.csv`, `tabla_mcnemar_cnn.csv`, `F19` |
+| 17 | Effect of the copies on 15 models (10 seeds), errors and threshold of SqueezeNet + SVM, solver of the logistic regression, McNemar with the same classifier. Runs after sections 1-2, 2A and 2B if the `.mat` files of sections 4, 8 and 16 exist | `tabla_fuga.csv`, `tabla_errores_cnn.csv`, `tabla_umbral_cnn.csv`, `tabla_logistica_variantes.csv`, `tabla_mcnemar_mismo_clasificador.csv`, `F20`, `F21`, `F0_errores_cnn_*.png` |
+| 18 | Corrected logistic regression (final version for the manuscript). Needs the first cell (`rng(42)`) and sections 1-2, 2A, 2B, 3, 4 and 5B, in that order, to recover the same folds | `tabla_logistica_corregida.csv`, `tabla_rejilla_logistica_corregida.csv`, `tabla_logistica_cv_repetida.csv`, `tabla_mcnemar_corregida.csv`, `tabla_mcnemar_mismo_clasificador_corregida.csv`, `tabla_fuga_corregida.csv`, `tabla_curvas_roc.csv`, `F22` |
 
 ## Repository structure
 

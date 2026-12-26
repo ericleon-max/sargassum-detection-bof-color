@@ -1,0 +1,139 @@
+
+>>>> Sección 1-2: corriendo... (22:09:37)
+Entrenamiento (dataset/train) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     960 
+    sargassum       960 
+
+Prueba (dataset/validation) · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     240 
+    sargassum       240 
+
+Entrenamiento: 1920 fotos · Prueba: 480 fotos
+Fotos de train que también están en validation: 24
+Copias repetidas dentro de train: 23
+Fotos repetidas dentro de validation: 0
+Entrenamiento sin repetidas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     935 
+    sargassum       938 
+
+==== Sección 1-2 TERMINADA en 6 s (22:09:42) ====
+
+
+>>>> Sección 2A: corriendo... (22:10:05)
+Miniaturas calculadas en 43 s
+   distancia <= 0.01: 21 parejas
+   distancia <= 0.02: 25 parejas
+   distancia <= 0.03: 48 parejas
+   distancia <= 0.04: 148 parejas
+   distancia <= 0.05: 484 parejas
+   distancia <= 0.06: 1205 parejas
+Hay 1205 parejas; se revisan las 180 más parecidas (distancia <= 0.0420)
+Parejas candidatas a revisar: 180 · entrenamiento-prueba: 83 · entrenamiento-entrenamiento: 97 · etiqueta distinta: 5
+Figuras de revisión guardadas: F0_revision_casi_duplicados_01 a _15.png
+Imágenes casi vacías (desviación < 0.03): 2 · en train: 2 · en prueba: 0
+==== Sección 2A TERMINADA en 155 s (22:12:40) ====
+
+
+>>>> Sección 2B: corriendo... (22:12:51)
+Imágenes inválidas que se quitan · train: 2 · prueba: 0
+Copias de la revisión SURF que se quitan de train: 19
+Parejas candidatas: 180 · confirmadas como la misma foto: 32 · descartadas en la revisión: 148
+  confirmadas entrenamiento-prueba: 13 (fotos de prueba distintas: 12)
+  confirmadas entrenamiento-entrenamiento: 19
+  confirmadas con etiqueta distinta: 0
+  fotos que se quitan de train: 51 (casi duplicadas: 30 · revisión SURF: 19 · inválidas: 2)
+Entrenamiento sin repetidas ni casi duplicadas · fotos por clase:
+       <strong>Label</strong>       <strong>Count</strong>
+    <strong>___________</strong>    <strong>_____</strong>
+
+    nosargassum     926 
+    sargassum       896 
+
+==== Sección 2B TERMINADA en 1 s (22:12:52) ====
+
+
+>>>> Sección 17: corriendo... (22:13:29)
+  CNN: 12 de 12 fotos
+Comprobación del orden (debe ser casi 0): color = 0.0e+00 · CNN = 1.2e-06
+  CNN: 64 de 98 fotos
+Entrenamiento: original = 1920 · con copias = 1867 · limpio = 1822 fotos (esperado 1920 · 1867 · 1822)
+Copias de fotos de prueba = 45 (esperado 45) · fotos de prueba con copia = 41 (esperado 41)
+(a) Color         · Regresión logística  exactitud: original = 0.840 · con copias = 0.838 · limpio = 0.835 (42 s)
+(a) Color         · SVM (RBF)            exactitud: original = 0.867 · con copias = 0.863 · limpio = 0.865 (48 s)
+(a) Color         · k-NN                 exactitud: original = 0.827 · con copias = 0.829 · limpio = 0.825 (49 s)
+(a) Color         · Random Forest        exactitud: original = 0.878 · con copias = 0.878 · limpio = 0.869 (140 s)
+(a) Color         · Red neuronal (MLP)   exactitud: original = 0.873 · con copias = 0.877 · limpio = 0.865 (358 s)
+(a) SURF + color  · Regresión logística  exactitud: original = 0.802 · con copias = 0.805 · limpio = 0.798 (359 s)
+(a) SURF + color  · SVM (RBF)            exactitud: original = 0.888 · con copias = 0.891 · limpio = 0.879 (364 s)
+(a) SURF + color  · k-NN                 exactitud: original = 0.842 · con copias = 0.840 · limpio = 0.827 (366 s)
+(a) SURF + color  · Random Forest        exactitud: original = 0.879 · con copias = 0.877 · limpio = 0.865 (522 s)
+(a) SURF + color  · Red neuronal (MLP)   exactitud: original = 0.885 · con copias = 0.886 · limpio = 0.874 (867 s)
+(a) SqueezeNet    · Regresión logística  exactitud: original = 0.847 · con copias = 0.875 · limpio = 0.869 (869 s)
+(a) SqueezeNet    · SVM (RBF)            exactitud: original = 0.923 · con copias = 0.923 · limpio = 0.915 (879 s)
+(a) SqueezeNet    · k-NN                 exactitud: original = 0.877 · con copias = 0.881 · limpio = 0.877 (884 s)
+(a) SqueezeNet    · Random Forest        exactitud: original = 0.897 · con copias = 0.895 · limpio = 0.886 (1010 s)
+(a) SqueezeNet    · Red neuronal (MLP)   exactitud: original = 0.916 · con copias = 0.916 · limpio = 0.902 (1235 s)
+        <strong>conjunto</strong>             <strong>clasificador</strong>          <strong>todas_original</strong>    <strong>todas_con_copias</strong>    <strong>todas_limpio</strong>    <strong>copias41_original</strong>    <strong>copias41_con_copias</strong>    <strong>copias41_limpio</strong>    <strong>sin_copia439_original</strong>    <strong>sin_copia439_con_copias</strong>    <strong>sin_copia439_limpio</strong>    <strong>dif_original_menos_limpio</strong>    <strong>DE_dif_original</strong>    <strong>dif_copias_menos_limpio</strong>    <strong>DE_dif_copias</strong>    <strong>solo_original_acierta_s42</strong>    <strong>solo_limpio_acierta_s42</strong>
+    <strong>________________</strong>    <strong>_______________________</strong>    <strong>______________</strong>    <strong>________________</strong>    <strong>____________</strong>    <strong>_________________</strong>    <strong>___________________</strong>    <strong>_______________</strong>    <strong>_____________________</strong>    <strong>_______________________</strong>    <strong>___________________</strong>    <strong>_________________________</strong>    <strong>_______________</strong>    <strong>_______________________</strong>    <strong>_____________</strong>    <strong>_________________________</strong>    <strong>_______________________</strong>
+
+    {'Color'       }    {'Regresión logística'}       0.83958             0.8375           0.83542            0.90244               0.87805              0.85366               0.83371                   0.83371                  0.83371                  0.0041667                       0              0.0020833                     0                  3                           1           
+    {'Color'       }    {'SVM (RBF)'          }       0.86667             0.8625           0.86458            0.87805               0.87805              0.87805                0.8656                   0.86105                  0.86333                  0.0020833                       0             -0.0020833                     0                  3                           2           
+    {'Color'       }    {'k-NN'               }       0.82708            0.82917             0.825            0.82927               0.85366              0.78049               0.82688                   0.82688                  0.82916                  0.0020833                       0              0.0041667                     0                  7                           6           
+    {'Color'       }    {'Random Forest'      }       0.87833            0.87792           0.86854            0.97561               0.98537              0.86829               0.86925                   0.86788                  0.86856                  0.0097917               0.0039345               0.009375             0.0040789                 11                           5           
+    {'Color'       }    {'Red neuronal (MLP)' }       0.87333            0.87667           0.86521                  1                     1               0.8561                0.8615                   0.86515                  0.86606                   0.008125               0.0073788               0.011458             0.0066064                 10                           7           
+    {'SURF + color'}    {'Regresión logística'}       0.80188            0.80521           0.79792            0.76585               0.77073              0.77073               0.80524                   0.80843                  0.80046                  0.0039583                0.021437              0.0072917              0.016412                  5                           1           
+    {'SURF + color'}    {'SVM (RBF)'          }       0.88771            0.89146           0.87896            0.97561               0.97561              0.85366                0.8795                    0.8836                  0.88132                    0.00875               0.0013176                 0.0125            0.00098209                  7                           2           
+    {'SURF + color'}    {'k-NN'               }       0.84167            0.83958           0.82708            0.87805               0.82927               0.7561               0.83827                   0.84055                  0.83371                   0.014583                       0                 0.0125                     0                 12                           5           
+    {'SURF + color'}    {'Random Forest'      }       0.87854             0.8775           0.86542                  1                     1              0.83902                0.8672                   0.86606                  0.86788                   0.013125               0.0052933               0.012083             0.0032275                 10                           3           
+    {'SURF + color'}    {'Red neuronal (MLP)' }       0.88542            0.88583           0.87375                  1                     1              0.86829               0.87472                   0.87517                  0.87426                   0.011667               0.0061489               0.012083             0.0074665                 13                           6           
+    {'SqueezeNet'  }    {'Regresión logística'}       0.84729            0.87542           0.86938            0.88293               0.91707              0.86341               0.84396                   0.87153                  0.86993                  -0.022083                0.061912              0.0060417              0.023559                 17                          14           
+    {'SqueezeNet'  }    {'SVM (RBF)'          }       0.92292            0.92292           0.91458                  1                     1              0.87805               0.91572                   0.91572                    0.918                  0.0083333                       0              0.0083333                     0                  6                           2           
+    {'SqueezeNet'  }    {'k-NN'               }       0.87708            0.88125           0.87708            0.90244               0.92683              0.82927               0.87472                   0.87699                  0.88155                          0                       0              0.0041667                     0                  5                           5           
+    {'SqueezeNet'  }    {'Random Forest'      }       0.89708            0.89521           0.88583                  1                     1              0.87805               0.88747                   0.88542                  0.88656                    0.01125               0.0079906               0.009375             0.0088525                 16                           7           
+    {'SqueezeNet'  }    {'Red neuronal (MLP)' }       0.91583            0.91583           0.90208                  1                     1               0.8878               0.90797                   0.90797                  0.90342                    0.01375               0.0057434                0.01375              0.011335                 14                           2           
+
+(a) Promedio de los 15 modelos, original − limpio: todas = +0.006 · 41 con copia = +0.089 · 439 sin copia = -0.002
+(a) Control con semilla 42: RF SURF + color = 416 aciertos (Tabla 9: 416) · SVM SqueezeNet = 439 (Tabla 9: 439)
+(b) SqueezeNet + SVM: 41 errores · FN = 31 · FP = 10 · de noche = 0 · con copia = 5 · también falla RF SURF + color = 16
+Pliegues: nuevos, con rng(42) (la 5B no está en memoria)
+(b) Umbral para sensibilidad 0.00 en VC: puntaje >= +0.000 · prueba: exactitud = 0.915 · precisión = 0.954 · sensibilidad = 0.871 · FP = 10 · FN = 31
+(b) Umbral para sensibilidad 0.90 en VC: puntaje >= +0.011 · prueba: exactitud = 0.915 · precisión = 0.959 · sensibilidad = 0.867 · FP = 9 · FN = 32
+(b) Umbral para sensibilidad 0.95 en VC: puntaje >= -0.119 · prueba: exactitud = 0.885 · precisión = 0.866 · sensibilidad = 0.912 · FP = 34 · FN = 21
+(b) Umbral para sensibilidad 0.98 en VC: puntaje >= -0.580 · prueba: exactitud = 0.819 · precisión = 0.738 · sensibilidad = 0.988 · FP = 84 · FN = 3
+(c) Logística · SURF         · como en el artículo    lambda = 1e-06 · F1 VC = 0.758 ± 0.016 · prueba: exactitud = 0.752 · F1 = 0.769 · AUC = 0.839
+(c) Logística · SURF         · LBFGS                  lambda = 0.0001 · F1 VC = 0.769 ± 0.016 · prueba: exactitud = 0.760 · F1 = 0.769 · AUC = 0.852
+(c) Logística · SURF         · LBFGS + estandarizada  lambda = 0.01 · F1 VC = 0.765 ± 0.017 · prueba: exactitud = 0.750 · F1 = 0.756 · AUC = 0.845
+(c) Logística · Color        · como en el artículo    lambda = 1e-06 · F1 VC = 0.854 ± 0.019 · prueba: exactitud = 0.835 · F1 = 0.832 · AUC = 0.916
+(c) Logística · Color        · LBFGS                  lambda = 1e-06 · F1 VC = 0.854 ± 0.020 · prueba: exactitud = 0.838 · F1 = 0.833 · AUC = 0.916
+(c) Logística · Color        · LBFGS + estandarizada  lambda = 0.0001 · F1 VC = 0.856 ± 0.016 · prueba: exactitud = 0.838 · F1 = 0.834 · AUC = 0.916
+(c) Logística · SURF + color · como en el artículo    lambda = 1e-06 · F1 VC = 0.807 ± 0.017 · prueba: exactitud = 0.802 · F1 = 0.810 · AUC = 0.893
+(c) Logística · SURF + color · LBFGS                  lambda = 0.0001 · F1 VC = 0.852 ± 0.020 · prueba: exactitud = 0.840 · F1 = 0.837 · AUC = 0.932
+(c) Logística · SURF + color · LBFGS + estandarizada  lambda = 0.01 · F1 VC = 0.853 ± 0.018 · prueba: exactitud = 0.856 · F1 = 0.854 · AUC = 0.933
+(c) Logística · SqueezeNet   · como en el artículo    lambda = 0.01 · F1 VC = 0.897 ± 0.016 · prueba: exactitud = 0.887 · F1 = 0.882 · AUC = 0.951
+(c) Logística · SqueezeNet   · LBFGS                  lambda = 0.01 · F1 VC = 0.903 ± 0.007 · prueba: exactitud = 0.875 · F1 = 0.868 · AUC = 0.948
+(c) Logística · SqueezeNet   · LBFGS + estandarizada  lambda = 0.01 · F1 VC = 0.901 ± 0.013 · prueba: exactitud = 0.890 · F1 = 0.886 · AUC = 0.955
+(c) VC repetida · como en el artículo    F1 sólo color − SURF + color = +0.0580 · t = 4.29 · p = 0.0001
+(c) VC repetida · LBFGS                  F1 sólo color − SURF + color = +0.0047 · t = 0.47 · p = 0.6389
+(c) VC repetida · LBFGS + estandarizada  F1 sólo color − SURF + color = +0.0071 · t = 0.71 · p = 0.4840
+         <strong>clasificador</strong>          <strong>aciertos_SURF</strong>    <strong>aciertos_SURF_color</strong>    <strong>solo_SURF_color_acierta</strong>    <strong>solo_SURF_acierta</strong>     <strong>p_valor</strong>        <strong>p_holm</strong>  
+    <strong>_______________________</strong>    <strong>_____________</strong>    <strong>___________________</strong>    <strong>_______________________</strong>    <strong>_________________</strong>    <strong>__________</strong>    <strong>__________</strong>
+
+    {'Regresión logística'}         361                 384                      43                      20             0.0051524     0.0051524
+    {'SVM (RBF)'          }         380                 422                      54                      12            1.6945e-07    8.4725e-07
+    {'k-NN'               }         362                 397                      55                      20            6.4949e-05    0.00013489
+    {'Random Forest'      }         376                 416                      67                      27            4.4964e-05    0.00013489
+    {'Red neuronal (MLP)' }         375                 415                      61                      21            1.1296e-05    4.5184e-05
+
+==== Sección 17 TERMINADA en 1334 s (22:35:56) ====
+
+==== Inicio: memoria limpia y semilla rng(42) fijada (10:54:37) ====
+diary('consola_seccion18.txt')
