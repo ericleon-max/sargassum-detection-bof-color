@@ -18,7 +18,8 @@ The script classifies each beach image as **sargassum / no sargassum**. It descr
 Cross-validation F1 (5 folds, development set): about 79% (SURF only) → 89.3 ± 1.9% (SURF + color, Random Forest);
 89.2 ± 2.1% with color only; 92.9 ± 1.8% with SqueezeNet features (SVM). In a repeated cross-validation (5 × 10 folds),
 color only and SURF + color did not differ (Nadeau–Bengio corrected t-test). SqueezeNet + SVM was significantly better than
-both color models on the test set (exact McNemar test, Holm-adjusted p = 0.014). Times measured on an Intel Core i7-8750H CPU, without a GPU.
+both color models in the repeated cross-validation (Holm-adjusted p = 0.003) and on the test set (exact McNemar test,
+Holm-adjusted p = 0.014 for these two comparisons; 0.057 and 0.0496 if all the McNemar tests are adjusted together). Times measured on an Intel Core i7-8750H CPU, without a GPU.
 
 **Effect of the copies.** Training 15 models with the copies of test images raised the accuracy on the 41 affected
 test images from 84.7% to 93.5% on average, but on the whole test set by only 0.7 points (`results/tabla_fuga_corregida.csv`).
@@ -65,6 +66,7 @@ and `casi_duplicados_surf_revisados.csv`.
 | 16 | Experiment 3: pretrained CNN features (SqueezeNet), same grid and folds, test, ROC, timing, McNemar | `tabla_rejilla_cnn.csv`, `tabla_ajuste_cnn.csv`, `tabla_cnn_cv_5metricas.csv`, `tabla_cnn_prueba.csv`, `tabla_mcnemar_cnn.csv`, `F19` |
 | 17 | Effect of the copies on 15 models (10 seeds), errors and threshold of SqueezeNet + SVM, solver of the logistic regression, McNemar with the same classifier. Runs after sections 1-2, 2A and 2B if the `.mat` files of sections 4, 8 and 16 exist | `tabla_fuga.csv`, `tabla_errores_cnn.csv`, `tabla_umbral_cnn.csv`, `tabla_logistica_variantes.csv`, `tabla_mcnemar_mismo_clasificador.csv`, `F20`, `F21`, `F0_errores_cnn_*.png` |
 | 18 | Corrected logistic regression (final version for the manuscript). Needs the first cell (`rng(42)`) and sections 1-2, 2A, 2B, 3, 4 and 5B, in that order, to recover the same folds | `tabla_logistica_corregida.csv`, `tabla_rejilla_logistica_corregida.csv`, `tabla_logistica_cv_repetida.csv`, `tabla_mcnemar_corregida.csv`, `tabla_mcnemar_mismo_clasificador_corregida.csv`, `tabla_fuga_corregida.csv`, `tabla_curvas_roc.csv`, `F22` |
+| 19 | SqueezeNet against SURF + color and color only in the repeated cross-validation (5 × 10), Nadeau–Bengio test. Runs alone with the `.mat` files of sections 8 and 16; does not use the test set | `tabla_cnn_cv_repetida.csv`, `tabla_cnn_cv_repetida_pliegues.csv` |
 
 ## Repository structure
 

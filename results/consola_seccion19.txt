@@ -1,0 +1,33 @@
+
+>>>> Sección 19: corriendo... (18:19:59)
+  repetición 1 de 10 (183 s)
+  repetición 2 de 10 (375 s)
+  repetición 3 de 10 (483 s)
+  repetición 4 de 10 (597 s)
+  repetición 5 de 10 (730 s)
+  repetición 6 de 10 (929 s)
+  repetición 7 de 10 (1107 s)
+  repetición 8 de 10 (1220 s)
+  repetición 9 de 10 (1331 s)
+  repetición 10 de 10 (1438 s)
+Comprobación de particiones: F1 del k-NN SURF + color = 0.851023 · en la sección 15g = 0.851023
+Color         · Random Forest        F1 = 0.889 ± 0.019 · exactitud = 0.891 ± 0.019
+SURF + color  · Regresión logística  F1 = 0.854 ± 0.019 · exactitud = 0.856 ± 0.019
+SURF + color  · SVM (RBF)            F1 = 0.882 ± 0.016 · exactitud = 0.886 ± 0.015
+SURF + color  · k-NN                 F1 = 0.851 ± 0.018 · exactitud = 0.848 ± 0.019
+SURF + color  · Random Forest        F1 = 0.892 ± 0.018 · exactitud = 0.893 ± 0.018
+SURF + color  · Red neuronal (MLP)   F1 = 0.881 ± 0.019 · exactitud = 0.883 ± 0.018
+SqueezeNet    · Regresión logística  F1 = 0.907 ± 0.013 · exactitud = 0.910 ± 0.013
+SqueezeNet    · SVM (RBF)            F1 = 0.926 ± 0.015 · exactitud = 0.929 ± 0.014
+SqueezeNet    · k-NN                 F1 = 0.904 ± 0.015 · exactitud = 0.906 ± 0.014
+SqueezeNet    · Random Forest        F1 = 0.908 ± 0.015 · exactitud = 0.912 ± 0.014
+SqueezeNet    · Red neuronal (MLP)   F1 = 0.923 ± 0.014 · exactitud = 0.925 ± 0.013
+[principal] SqueezeNet · SVM (RBF) contra SURF + color · Random Forest: dif. F1 = +0.0345 (IC 95 %: +0.0140 a +0.0550) · t = 3.39 · p = 0.00141 · p Holm = 0.00266
+[principal] SqueezeNet · SVM (RBF) contra Color · Random Forest: dif. F1 = +0.0375 (IC 95 %: +0.0153 a +0.0596) · t = 3.40 · p = 0.00133 · p Holm = 0.00266
+[mismo clasificador] SqueezeNet · Regresión logística contra SURF + color · Regresión logística: dif. F1 = +0.0531 (IC 95 %: +0.0348 a +0.0715) · t = 5.81 · p = 0.00000 · p Holm = 0.00000
+[mismo clasificador] SqueezeNet · SVM (RBF) contra SURF + color · SVM (RBF): dif. F1 = +0.0449 (IC 95 %: +0.0285 a +0.0613) · t = 5.50 · p = 0.00000 · p Holm = 0.00001
+[mismo clasificador] SqueezeNet · k-NN contra SURF + color · k-NN: dif. F1 = +0.0526 (IC 95 %: +0.0326 a +0.0726) · t = 5.28 · p = 0.00000 · p Holm = 0.00001
+[mismo clasificador] SqueezeNet · Random Forest contra SURF + color · Random Forest: dif. F1 = +0.0165 (IC 95 %: -0.0008 a +0.0339) · t = 1.91 · p = 0.06157 · p Holm = 0.06157
+[mismo clasificador] SqueezeNet · Red neuronal (MLP) contra SURF + color · Red neuronal (MLP): dif. F1 = +0.0425 (IC 95 %: +0.0247 a +0.0603) · t = 4.79 · p = 0.00002 · p Holm = 0.00003
+==== Sección 19 TERMINADA en 1439 s (18:43:58) ====
+

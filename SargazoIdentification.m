@@ -1851,6 +1851,85 @@ fprintf('(d) Promedio de los 15 modelos, original − limpio: todas = %+.4f · 4
     mean(TF.dif_original_menos_limpio), mean(TF.copias41_original - TF.copias41_limpio), mean(TF.sin_copia439_original - TF.sin_copia439_limpio))  % ← Anote
 fprintf('==== Sección 18 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
 
+%% 19. SQUEEZENET CONTRA SURF + COLOR EN VALIDACIÓN CRUZADA REPETIDA (5 × 10)
+tSeccion = tic; fprintf('\n>>>> Sección 19: corriendo... (%s)\n', datestr(now, 'HH:MM:SS'))
+% Se puede correr SOLA: sólo lee los .mat de las secciones 8 y 16 y no usa la prueba.
+% Mismas 10 particiones que la sección 15g (rng 101 a 110) y prueba t corregida
+% de Nadeau y Bengio: t = media(d) / sqrt((1/50 + 1/4) · var(d)), 49 grados de libertad.
+% Decidido ANTES de ver los resultados:
+%   Comparaciones principales (F1, Holm para 2): SqueezeNet + SVM contra Random
+%   Forest SURF + color, y contra Random Forest sólo color (los modelos elegidos).
+%   Secundarias (F1, Holm para 5): SqueezeNet contra SURF + color con el mismo clasificador.
+% Tarda ~15-20 minutos (lo más lento son el Random Forest y la red neuronal).
+if ~isfile('sargazo_caracteristicas_color.mat') || ~isfile('sargazo_caracteristicas_cnn.mat')
+    error('Faltan los .mat de las secciones 8 y 16 en la carpeta actual.')
+end
+positiva = 'sargassum';
+G2 = load('sargazo_caracteristicas_color.mat', 'SargazoTrain2'); G3 = load('sargazo_caracteristicas_cnn.mat', 'Xcnn');
+X19 = {G2.SargazoTrain2{:, 201:248}, G2.SargazoTrain2{:, 1:248}, G3.Xcnn}; y19 = G2.SargazoTrain2.tipo;
+if size(G3.Xcnn, 1) ~= numel(y19), error('Los .mat no tienen el mismo número de fotos.'); end
+nomC19 = {'Color', 'SURF + color', 'SqueezeNet'};
+mods19 = {modelosFijos(1e-5, 100, 20, 11, 'euclidean', 14, [128 64], 1e-3), ...
+          modelosFijos(1e-1, 1, 'auto', 5, 'cosine', 50, [128 64], 1e-3), ...
+          modelosFijos(1e-1, 100, 20, 5, 'cosine', 14, 32, 1e-4)};
+usa19 = [false false false true false; true(1, 5); true(1, 5)];       % sólo color: nada más el Random Forest
+F19 = nan(3, 5, 50); A19 = F19; n19 = 0; filas19 = cell(0, 6);
+for rep = 1:10
+    rng(100 + rep); cR = cvpartition(y19, 'KFold', 5);
+    for k = 1:5
+        n19 = n19 + 1; tr = training(cR, k); te = test(cR, k);
+        for s = 1:3
+            for m = 1:5
+                if ~usa19(s, m), continue; end
+                if m == 1                                              % logística corregida (sección 18)
+                    mL = ajustaLogistica(X19{s}(tr, :), y19(tr), 1e-1, true, 'lbfgs'); p19 = predLogistica(mL, X19{s}(te, :));
+                else
+                    rng(1000 * rep + k); mdl = mods19{s}{m, 2}(X19{s}(tr, :), y19(tr)); p19 = predict(mdl, X19{s}(te, :));
+                end
+                r = metricas(y19(te), p19, positiva); F19(s, m, n19) = r.F1; A19(s, m, n19) = r.exactitud;
+                filas19(end + 1, :) = {rep, k, nomC19{s}, mods19{s}{m, 1}, r.F1, r.exactitud};       %#ok<SAGROW>
+            end
+        end
+    end
+    fprintf('  repetición %d de 10 (%.0f s)\n', rep, toc(tSeccion))
+end
+writetable(cell2table(filas19, 'VariableNames', {'repeticion', 'pliegue', 'conjunto', 'clasificador', 'F1', 'exactitud'}), ...
+    'tabla_cnn_cv_repetida_pliegues.csv')
+
+% Comprobación: el k-NN con SURF + color no tiene azar; debe coincidir con la sección 15g
+tR = readtable('tabla_cv_repetida.csv', 'TextType', 'string');
+fprintf('Comprobación de particiones: F1 del k-NN SURF + color = %.6f · en la sección 15g = %.6f\n', ...
+    mean(F19(2, 3, :)), tR.F1_media(tR.conjunto == "SURF + color" & tR.clasificador == "k-NN"))     % ← Anote
+for s = 1:3
+    for m = 1:5
+        if usa19(s, m)
+            fprintf('%-13s · %-20s F1 = %.3f ± %.3f · exactitud = %.3f ± %.3f\n', nomC19{s}, mods19{s}{m, 1}, ...
+                mean(F19(s, m, :)), std(F19(s, m, :)), mean(A19(s, m, :)), std(A19(s, m, :)))        % ← Anote
+        end
+    end
+end
+
+% Comparaciones: {tipo, conjunto A, modelo A, conjunto B, modelo B}
+comp19 = {'principal', 3, 2, 2, 4; 'principal', 3, 2, 1, 4; 'mismo clasificador', 3, 1, 2, 1; 'mismo clasificador', 3, 2, 2, 2; ...
+          'mismo clasificador', 3, 3, 2, 3; 'mismo clasificador', 3, 4, 2, 4; 'mismo clasificador', 3, 5, 2, 5};
+nQ = size(comp19, 1); filasQ = cell(nQ, 11); ee = sqrt(1/50 + 1/4); tc = tinv(0.975, 49);
+for q = 1:nQ
+    [tipo19, sA, mA, sB, mB] = comp19{q, :};
+    d = squeeze(F19(sA, mA, :) - F19(sB, mB, :)); dA = squeeze(A19(sA, mA, :) - A19(sB, mB, :));
+    t19 = mean(d) / (ee * std(d)); tA = mean(dA) / (ee * std(dA));
+    filasQ(q, :) = {tipo19, [nomC19{sA} ' · ' mods19{sA}{mA, 1}], [nomC19{sB} ' · ' mods19{sB}{mB, 1}], mean(d), ...
+        mean(d) - tc * ee * std(d), mean(d) + tc * ee * std(d), t19, 2 * tcdf(-abs(t19), 49), NaN, mean(dA), 2 * tcdf(-abs(tA), 49)};
+end
+T19 = cell2table(filasQ, 'VariableNames', {'tipo', 'modelo_A', 'modelo_B', 'dif_F1', 'IC95_bajo', 'IC95_alto', 't_NB', 'p_NB', ...
+    'p_holm', 'dif_exactitud', 'p_NB_exactitud'});
+i19 = strcmp(T19.tipo, 'principal'); T19.p_holm(i19) = ajusteHolm(T19.p_NB(i19)); T19.p_holm(~i19) = ajusteHolm(T19.p_NB(~i19));
+writetable(T19, 'tabla_cnn_cv_repetida.csv')
+for q = 1:nQ
+    fprintf('[%s] %s contra %s: dif. F1 = %+.4f (IC 95 %%: %+.4f a %+.4f) · t = %.2f · p = %.5f · p Holm = %.5f\n', T19.tipo{q}, ...
+        T19.modelo_A{q}, T19.modelo_B{q}, T19.dif_F1(q), T19.IC95_bajo(q), T19.IC95_alto(q), T19.t_NB(q), T19.p_NB(q), T19.p_holm(q))  % ← Anote
+end
+fprintf('==== Sección 19 TERMINADA en %.0f s (%s) ====\n\n', toc(tSeccion), datestr(now, 'HH:MM:SS'))
+
 %% Funciones locales
 function I = leerImagen(archivo)
 % Lee la foto como RGB y la reduce a 640 píxeles en su lado mayor.
